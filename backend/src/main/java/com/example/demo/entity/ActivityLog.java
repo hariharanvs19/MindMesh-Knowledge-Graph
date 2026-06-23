@@ -7,7 +7,9 @@ import jakarta.persistence.Id;
 @Entity
 public class ActivityLog {
     @Id
-    @GeneratedValue(strategy =GenerationType.IDEN)
+    @GeneratedValue(strategy =GenerationType.IDENTITY)
+    private Long id;
+    
 
     
 }
