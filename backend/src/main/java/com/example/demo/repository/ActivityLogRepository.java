@@ -1,5 +1,8 @@
 package com.example.demo.repository;
 
-public interface ActivityLogRepository {
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ActivityLogRepository extends JpaRe {
     
 }
