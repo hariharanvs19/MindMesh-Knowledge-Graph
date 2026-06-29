@@ -17,7 +17,9 @@ public class KnowledgeGraph {
     private String title;
     @Column(length = 2000)
     private String description;
-    @Column()
+    @Column(length = 100)
+    private String domain;
+    @Column(nullable = false,columnDefinition = "DOUBLE DEFAULT")
 
 
 }
