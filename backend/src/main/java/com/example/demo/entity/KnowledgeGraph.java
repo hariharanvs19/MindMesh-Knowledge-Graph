@@ -19,7 +19,10 @@ public class KnowledgeGraph {
     private String description;
     @Column(length = 100)
     private String domain;
-    @Column(nullable = false,columnDefinition = "DOUBLE DEFAULT")
+    @Column(nullable = false,columnDefinition = "DOUBLE DEFAULT 0.0")
+    private Double complexityScore = 0.0;
+    @Column(nullable)
+
 
 
 }
