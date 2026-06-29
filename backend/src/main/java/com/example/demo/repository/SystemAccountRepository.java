@@ -7,6 +7,7 @@ import com.example.demo.entity.SystemAccount;
 
 @Repository
 public interface SystemAccountRepository extends JpaRepository<SystemAccount,Long> {
-    Optional<SystemAccount>findByUsername
+    Optional<SystemAccount> findByUsername(String username)
+    boolean 
     
 }
