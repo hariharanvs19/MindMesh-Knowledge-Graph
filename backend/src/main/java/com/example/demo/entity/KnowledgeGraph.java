@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -31,7 +32,9 @@ public class KnowledgeGraph {
     private LocalDateTime createdAt;
     private LocalDateTime updateAt;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(na)
+    @JoinColumn(name = "owner_id",nullable = false)
+    private SystemAccount owner;
+    @OneToMany(mappedBy = "knowledgeGra")
 
 
 
