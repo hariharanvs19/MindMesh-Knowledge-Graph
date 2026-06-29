@@ -12,6 +12,6 @@ public interface EdgeRepository extends JpaRepository<Edge,Long> {
     List<Edge> findByKnowledgeGraphId(Long knowledgeGraphId);
     List<Edge> findBySourceNodeId(Long sourceNodeId);
     List<Edge> findByTargetNodeId(Long targetNodeId);
-    List<Edge> findByRelationshipType(String relationshipType;)
+    List<Edge> findByRelationshipType(String relationshipType);
     
 }
