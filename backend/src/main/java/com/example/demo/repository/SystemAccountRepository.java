@@ -13,6 +13,7 @@ public interface SystemAccountRepository extends JpaRepository<SystemAccount,Lon
     Optional<SystemAccount> findByUsername(String username);
 
     boolean existByUsername(String username);
-    List<>
+    List<SystemAccount> findByRole(String role);
+    List<SystemAccount> findByStatus(String status)
     
 }
