@@ -3,7 +3,6 @@ package com.example.demo.entity;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import org.springframework.boot.ExitCodeGenerator;
 
 import ch.qos.logback.core.pattern.parser.Node;
 import jakarta.persistence.CascadeType;
@@ -45,7 +44,7 @@ public class KnowledgeGraph {
     private List<Node> nodes;
     @OneToMany(mappedBy = "knowledgeGraph",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Edge> edges;
-    
+
     
     
 
