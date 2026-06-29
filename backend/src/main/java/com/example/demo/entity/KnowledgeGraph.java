@@ -21,7 +21,10 @@ public class KnowledgeGraph {
     private String domain;
     @Column(nullable = false,columnDefinition = "DOUBLE DEFAULT 0.0")
     private Double complexityScore = 0.0;
-    @Column(nullable)
+    @Column(nullable = false,columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean isPublic=false;
+    @Column(nullable = false)
+    private Boolean
 
 
 
