@@ -11,8 +11,6 @@ import com.example.demo.entity.SystemAccount;
 @Repository
 public interface SystemAccountRepository extends JpaRepository<SystemAccount,Long> {
     Optional<SystemAccount> findByUsername(String username);
-
-    boolean existByUsername(String username);
     List<SystemAccount> findByRole(String role);
     List<SystemAccount> findByStatus(String status);
     
