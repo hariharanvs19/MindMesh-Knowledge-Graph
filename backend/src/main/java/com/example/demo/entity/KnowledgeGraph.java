@@ -1,7 +1,9 @@
 package com.example.demo.entity;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
+import ch.qos.logback.core.pattern.parser.Node;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -34,7 +36,9 @@ public class KnowledgeGraph {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id",nullable = false)
     private SystemAccount owner;
-    @OneToMany(mappedBy = "knowledgeGra")
+    @OneToMany(mappedBy = "knowledgeGraph",cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<Node> nodes;
+    @OneToMany()
 
 
 
