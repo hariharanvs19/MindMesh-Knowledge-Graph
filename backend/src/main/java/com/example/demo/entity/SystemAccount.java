@@ -16,6 +16,10 @@ public class SystemAccount {
     @Column(unique = true,nullable = false,length = 100)
     private String username;
     @Column(name = "password_hash",nullable = false)
+    private String passwordHash;
+    @Column(nullable = false)
+    private String role;
+    @Column(nullable = )
     
     @Column(name=)
     
