@@ -44,7 +44,8 @@ public class KnowledgeGraph {
     @OneToMany(mappedBy = "knowledgeGraph",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Node> nodes;
     @OneToMany(mappedBy = "knowledgeGraph",cascade = CascadeType.ALL,orphanRemoval = true)
-    private List<
+    private List<Edge> edges;
+    
     
     
 
