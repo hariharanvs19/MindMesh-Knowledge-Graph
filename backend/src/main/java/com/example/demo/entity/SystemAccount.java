@@ -12,6 +12,8 @@ public class SystemAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "pass")
+    @Column(name = "password_hash",nullable = false,length = 100)
+    private String username;
+    @Column(name=)
     
 }
