@@ -21,6 +21,9 @@ public class SystemAccount {
     private String role;
     @Column(nullable = false)
     private String status;
+    public SystemAccount(){
+        
+    }
     public SystemAccount(Long id, String username, String passwordHash, String role, String status) {
         this.id = id;
         this.username = username;
