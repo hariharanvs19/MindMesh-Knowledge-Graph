@@ -14,6 +14,6 @@ List<KnowledgeGraph> findByTitle(String title);
 List<KnowledgeGraph> findByDomain(String domain);
 List<KnowledgeGraph> findByOwnerId(Long ownerId);
 List<KnowledgeGraph> findByIsPublicTrue();
-List<KnowledgeGraph> findyCreateAtAfter(LocalDateTime date);
+List<KnowledgeGraph> findByCreateAtAfter(LocalDateTime date);
     
 }
