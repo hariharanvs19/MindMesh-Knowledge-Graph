@@ -18,7 +18,6 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "knowledgeGraphs")
-
 public class KnowledgeGraph {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
