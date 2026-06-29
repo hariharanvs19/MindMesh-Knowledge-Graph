@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -15,7 +16,10 @@ public class Edge {
     @Column(nullable = false)
     private Long sourceNodeId;
     @Column(nullable = false)
-    
+    private Long targetNodeId;
+    @Column(nullable = false)
+    private String relationshipType;
+    @ManyToOne(fetch = )
 
     
 }
