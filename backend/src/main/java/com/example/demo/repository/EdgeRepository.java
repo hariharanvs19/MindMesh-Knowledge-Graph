@@ -9,6 +9,8 @@ import com.example.demo.entity.Edge;
 
 @Repository
 public interface EdgeRepository extends JpaRepository<Edge,Long> {
-    List<Edge> findByKnowledgeGraphId(Long knowledgeGraphIdLong)
+    List<Edge> findByKnowledgeGraphId(Long knowledgeGraphId);
+    List<Edge> findBySourceNodeId(Long sourceNodeId);
+    List<Edge> findByTarget
     
 }
