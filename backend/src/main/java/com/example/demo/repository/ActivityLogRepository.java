@@ -14,6 +14,6 @@ import com.example.demo.entity.ActivityLog;
 public interface ActivityLogRepository extends JpaRepository<ActivityLog,Long> {
     Page<ActivityLog>findByUserId(Long userId,Pageable pageable);
     Page<ActivityLog>findAll(Pageable pageable);
-    List<ActivityLog>findGraphId(Long graphI)
+    List<ActivityLog>findGraphId(Long graphId);
     
 }
