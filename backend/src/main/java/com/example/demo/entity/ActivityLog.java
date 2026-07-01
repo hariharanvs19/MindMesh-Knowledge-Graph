@@ -1,5 +1,7 @@
 package com.example.demo.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,7 +20,20 @@ public class ActivityLog {
     @Column(nullable = false)
     private String action;
     @Column(nullable = false)
-    
+    private LocalDateTime timestamp;
+    @Column(nullable = false)
+    private String details;
+    public ActivityLog(Long id, Long graphId, Long userId, String action, LocalDateTime timestamp, String details) {
+        Id = id;
+        this.graphId = graphId;
+        this.userId = userId;
+        this.action = action;
+        this.timestamp = timestamp;
+        this.details = details;
+    }
+    public ActivityLog(){
+        
+    }
     
 
     
