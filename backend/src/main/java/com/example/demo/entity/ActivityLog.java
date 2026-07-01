@@ -12,6 +12,12 @@ public class ActivityLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
     @Column(nullable=false)
+    private Long graphId;
+    @Column(nullable = false)
+    private Long userId;
+    @Column(nullable = false)
+    private String action;
+    @Column(nullable = false)
     
     
 
