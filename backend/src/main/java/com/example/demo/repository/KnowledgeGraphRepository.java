@@ -10,6 +10,8 @@ import com.example.demo.entity.KnowledgeGraph;
 
 @Repository
 public interface KnowledgeGraphRepository extends JpaRepository<KnowledgeGraph,Long> {
-Page<KnowledgeGraph> findByOwnerId(Long ownerId,Pageable )
+Page<KnowledgeGraph> findByOwnerId(Long ownerId,Pageable pageable);
+page<KnowledgeGraph> findByIsPublicTrue(Pageable pageable);
+@Qeu
     
 }
