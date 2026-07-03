@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
-public class AuthService {
+public interface AuthService {
+    LoginResponseDTO login(LoginRequestDTO request)
+
     
-    
-}
+} 
