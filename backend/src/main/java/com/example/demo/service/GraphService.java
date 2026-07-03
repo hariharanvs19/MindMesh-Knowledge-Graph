@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
-public class GraphService {
+public interface GraphService {
+    KnowledgeGraphDTO createGraph
+
     
-}
+} 
