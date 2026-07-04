@@ -53,7 +53,9 @@ public class GraphService {
         graph.setTitle(dto.getTitle());
         graph.setDescription(dto.getDescription());
         graph.setDomain(dto.getDomain());
-        graph.setPublic(dto.isPublic());
+
+        // Correct setter
+        graph.setIsPublic(dto.getIsPublic());
 
         return graphRepository.save(graph);
     }
@@ -72,14 +74,12 @@ public class GraphService {
     }
 
     // Calculate Complexity
-    public double calculateComplexity(Long id) {
+    public Double calculateComplexity(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Graph not found"));
 
-        double score = graph.getComplexityScore();
-
-        return score;
+        return graph.getComplexityScore();
     }
 
 }
