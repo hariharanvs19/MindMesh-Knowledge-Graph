@@ -24,7 +24,7 @@ public class GraphService {
         return graphRepository.findAll(pageable);
     }
 
-    // Get public graphs
+    // Get all public graphs
     public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
         return graphRepository.findByIsPublicTrue(pageable);
     }
@@ -48,14 +48,14 @@ public class GraphService {
     public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Graph not found"));
+                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
 
         graph.setTitle(dto.getTitle());
         graph.setDescription(dto.getDescription());
         graph.setDomain(dto.getDomain());
 
-        // Correct setter
-        graph.setIsPublic(dto.getIsPublic());
+        // DTO -> Entity
+        graph.setIsPublic(dto.isPublic());
 
         return graphRepository.save(graph);
     }
@@ -63,12 +63,15 @@ public class GraphService {
     // Delete graph
     public String deleteGraph(Long id) {
 
-        graphRepository.deleteById(id);
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
 
-        return "KnowledgeGraph deleted successfully";
+        graphRepository.delete(graph);
+
+        return "Knowledge Graph deleted successfully.";
     }
 
-    // Search graph
+    // Search graphs
     public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
         return graphRepository.findAll(pageable);
     }
@@ -77,7 +80,7 @@ public class GraphService {
     public Double calculateComplexity(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Graph not found"));
+                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
 
         return graph.getComplexityScore();
     }
