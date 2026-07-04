@@ -1,7 +1,85 @@
 package com.example.demo.service;
 
-public interface GraphService {
-    
+import java.util.Optional;
 
-    
-} 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.GraphDto;
+import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.repository.KnowledgeGraphRepository;
+
+@Service
+public class GraphService {
+
+    private final KnowledgeGraphRepository graphRepository;
+
+    public GraphService(KnowledgeGraphRepository graphRepository) {
+        this.graphRepository = graphRepository;
+    }
+
+    // Get all graphs
+    public Page<KnowledgeGraph> getAllGraphs(Pageable pageable) {
+        return graphRepository.findAll(pageable);
+    }
+
+    // Get public graphs
+    public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
+        return graphRepository.findByIsPublicTrue(pageable);
+    }
+
+    // Get graphs by owner
+    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
+        return graphRepository.findByOwnerId(ownerId, pageable);
+    }
+
+    // Get graph by id
+    public Optional<KnowledgeGraph> getGraphById(Long id) {
+        return graphRepository.findById(id);
+    }
+
+    // Create graph
+    public KnowledgeGraph createGraph(KnowledgeGraph graph) {
+        return graphRepository.save(graph);
+    }
+
+    // Update graph
+    public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
+
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Graph not found"));
+
+        graph.setTitle(dto.getTitle());
+        graph.setDescription(dto.getDescription());
+        graph.setDomain(dto.getDomain());
+        graph.setPublic(dto.isPublic());
+
+        return graphRepository.save(graph);
+    }
+
+    // Delete graph
+    public String deleteGraph(Long id) {
+
+        graphRepository.deleteById(id);
+
+        return "KnowledgeGraph deleted successfully";
+    }
+
+    // Search graph
+    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
+        return graphRepository.findAll(pageable);
+    }
+
+    // Calculate Complexity
+    public double calculateComplexity(Long id) {
+
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Graph not found"));
+
+        double score = graph.getComplexityScore();
+
+        return score;
+    }
+
+}
