@@ -21,12 +21,13 @@ public class AuthService {
     public AuthService(SystemAccountRepository accountRepository,
                        JwtUtil jwtUtil,
                        BCryptPasswordEncoder passwordEncoder) {
+
         this.accountRepository = accountRepository;
         this.jwtUtil = jwtUtil;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Register User
+    // Register
     public String register(AuthRequestDto request) {
 
         Optional<SystemAccount> existingUser =
@@ -40,7 +41,13 @@ public class AuthService {
 
         account.setUsername(request.getUsername());
         account.setPasswordHash(passwordEncoder.encode(request.getPassword()));
-        account.setRole(request.getRole());
+
+        if (request.getRole() == null || request.getRole().isBlank()) {
+            account.setRole("USER");
+        } else {
+            account.setRole(request.getRole());
+        }
+
         account.setStatus("ACTIVE");
 
         accountRepository.save(account);
@@ -48,20 +55,26 @@ public class AuthService {
         return "User Registered Successfully";
     }
 
-    // Login User
+    // Login
     public AuthResponseDto login(AuthRequestDto request) {
 
-        SystemAccount account = accountRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new RuntimeException("Invalid Username"));
+        SystemAccount account = accountRepository
+                .findByUsername(request.getUsername())
+                .orElseThrow(() ->
+                        new RuntimeException("Invalid Username"));
 
-        if (!passwordEncoder.matches(request.getPassword(),
+        if (!passwordEncoder.matches(
+                request.getPassword(),
                 account.getPasswordHash())) {
+
             throw new RuntimeException("Invalid Password");
         }
 
         String token = jwtUtil.generateToken(account.getUsername());
 
-        return new AuthResponseDto(token);
+        return new AuthResponseDto(
+                token,
+                account.getUsername(),
+                account.getRole());
     }
-
 }

@@ -1,12 +1,18 @@
 package com.example.demo.dto;
 
 public class AuthRequestDto {
+
     private String username;
     private String password;
+    private String role;
 
-    public AuthRequestDto(String username, String password) {
+    public AuthRequestDto() {
+    }
+
+    public AuthRequestDto(String username, String password, String role) {
         this.username = username;
         this.password = password;
+        this.role = role;
     }
 
     public String getUsername() {
@@ -25,8 +31,11 @@ public class AuthRequestDto {
         this.password = password;
     }
 
-    public AuthRequestDto(){
-        
+    public String getRole() {
+        return role;
     }
 
+    public void setRole(String role) {
+        this.role = role;
+    }
 }

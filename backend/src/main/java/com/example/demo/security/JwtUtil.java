@@ -4,7 +4,6 @@ import java.security.Key;
 import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -22,32 +21,31 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes());
     }
 
-    
-    public String generateToken(UserDetails userDetails) {
+    // Generate Token
+    public String generateToken(String username) {
 
         return Jwts.builder()
-                .setSubject(userDetails.getUsername())
+                .setSubject(username)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 24 * 60 * 60 * 1000))
+                .setExpiration(new Date(System.currentTimeMillis() + 86400000))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    
+    // Extract Username
     public String extractUsername(String token) {
         return extractAllClaims(token).getSubject();
     }
 
-    
-    public boolean validateToken(String token, UserDetails userDetails) {
+    // Validate Token
+    public boolean validateToken(String token, String username) {
 
-        String username = extractUsername(token);
-
-        return username.equals(userDetails.getUsername())
-                && !extractAllClaims(token).getExpiration().before(new Date());
+        return username.equals(extractUsername(token))
+                && !extractAllClaims(token)
+                .getExpiration()
+                .before(new Date());
     }
 
-    
     private Claims extractAllClaims(String token) {
 
         return Jwts.parserBuilder()
@@ -56,5 +54,4 @@ public class JwtUtil {
                 .parseClaimsJws(token)
                 .getBody();
     }
-
 }
