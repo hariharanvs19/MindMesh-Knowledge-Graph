@@ -4,6 +4,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.event.GraphComplexityCalculatedEvent;
 import com.example.demo.repository.EdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.NodeRepository;
