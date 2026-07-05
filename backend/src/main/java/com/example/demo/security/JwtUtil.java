@@ -5,6 +5,7 @@ import java.security.Key;
 import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -24,7 +25,7 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    // Generate JWT Token
+    // Generate Token using username
     public String generateToken(String username) {
 
         Date now = new Date();
@@ -36,6 +37,11 @@ public class JwtUtil {
                 .setExpiration(expiry)
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
+    }
+
+    // Generate Token using UserDetails
+    public String generateToken(UserDetails userDetails) {
+        return generateToken(userDetails.getUsername());
     }
 
     // Extract Username
@@ -53,14 +59,20 @@ public class JwtUtil {
         return extractExpiration(token).before(new Date());
     }
 
-    // Validate Token
+    // Validate Token using username
     public boolean validateToken(String token, String username) {
         return username.equals(extractUsername(token))
                 && !isTokenExpired(token);
     }
 
+    // Validate Token using UserDetails
+    public boolean validateToken(String token, UserDetails userDetails) {
+        return validateToken(token, userDetails.getUsername());
+    }
+
     // Extract Claims
     private Claims extractAllClaims(String token) {
+
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
                 .build()
