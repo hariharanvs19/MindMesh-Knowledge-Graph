@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import com.example.demo.dto.EdgeDto;
 import com.example.demo.entity.Edge;
 import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.entity.Node;
 import com.example.demo.repository.EdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.NodeRepository;
@@ -16,43 +15,44 @@ import com.example.demo.repository.NodeRepository;
 public class EdgeService {
 
     private final EdgeRepository edgeRepository;
-    private final NodeRepository nodeRepository;
     private final KnowledgeGraphRepository graphRepository;
+    private final NodeRepository nodeRepository;
 
     public EdgeService(EdgeRepository edgeRepository,
-                       NodeRepository nodeRepository,
-                       KnowledgeGraphRepository graphRepository) {
-
+                       KnowledgeGraphRepository graphRepository,
+                       NodeRepository nodeRepository) {
         this.edgeRepository = edgeRepository;
-        this.nodeRepository = nodeRepository;
         this.graphRepository = graphRepository;
+        this.nodeRepository = nodeRepository;
     }
 
     // Create Edge
     public Edge createEdge(EdgeDto dto) {
 
+        // Check whether graph exists
         KnowledgeGraph graph = graphRepository.findById(dto.getGraphId())
-                .orElseThrow(() -> new RuntimeException("Graph not found"));
+                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
 
-        Node source = nodeRepository.findById(dto.getSourceNodeId())
-                .orElseThrow(() -> new RuntimeException("Source node not found"));
+        // Validate source node
+        nodeRepository.findById(dto.getSourceNodeId())
+                .orElseThrow(() -> new RuntimeException("Source Node not found"));
 
-        Node target = nodeRepository.findById(dto.getTargetNodeId())
-                .orElseThrow(() -> new RuntimeException("Target node not found"));
+        // Validate target node
+        nodeRepository.findById(dto.getTargetNodeId())
+                .orElseThrow(() -> new RuntimeException("Target Node not found"));
 
         Edge edge = new Edge();
 
         edge.setKnowledgeGraph(graph);
-        edge.setSourceNode(source);
-        edge.setTargetNode(target);
+        edge.setSourceNodeId(dto.getSourceNodeId());
+        edge.setTargetNodeId(dto.getTargetNodeId());
         edge.setRelationshipType(dto.getRelationshipType());
 
         return edgeRepository.save(edge);
     }
 
-    // Retrieve edges by graph
+    // Get all edges of a graph
     public List<Edge> getEdgesByGraph(Long graphId) {
-
         return edgeRepository.findByKnowledgeGraphId(graphId);
     }
 
