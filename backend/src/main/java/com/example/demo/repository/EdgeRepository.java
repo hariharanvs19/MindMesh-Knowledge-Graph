@@ -1,15 +1,16 @@
 package com.example.demo.repository;
 
-import com.example.demo.entity.Edge;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.demo.entity.Edge;
 
 @Repository
 public interface EdgeRepository extends JpaRepository<Edge, Long> {
 
-    List<Edge> findByKnowledgeGraphId(Long knowledgeGraphId);
+    List<Edge> findByKnowledgeGraph_Id(Long knowledgeGraphId);
 
     List<Edge> findBySourceNodeId(Long sourceNodeId);
 
@@ -17,5 +18,6 @@ public interface EdgeRepository extends JpaRepository<Edge, Long> {
 
     List<Edge> findByRelationshipType(String relationshipType);
 
-    long countByKnowledgeGraphId(Long knowledgeGraphId);
+    long countByKnowledgeGraph_Id(Long knowledgeGraphId);
+
 }

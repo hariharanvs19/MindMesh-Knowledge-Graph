@@ -18,13 +18,13 @@ public class NodeService {
 
     // Retrieve all nodes of a graph
     public List<Node> getNodesByGraph(Long graphId) {
-        return nodeRepository.findByKnowledgeGraphId(graphId);
+        return nodeRepository.findByKnowledgeGraph_Id(graphId);
     }
 
     // Validate node layout and offset overlapping nodes
     public List<Node> validateLayout(Long graphId) {
 
-        List<Node> nodes = nodeRepository.findByKnowledgeGraphId(graphId);
+        List<Node> nodes = nodeRepository.findByKnowledgeGraph_Id(graphId);
 
         for (int i = 0; i < nodes.size(); i++) {
 

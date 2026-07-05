@@ -1,22 +1,25 @@
 package com.example.demo.repository;
 
-import com.example.demo.entity.Node;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.example.demo.entity.Node;
 
 @Repository
 public interface NodeRepository extends JpaRepository<Node, Long> {
 
     List<Node> findByLabel(String label);
 
-    List<Node> findByKnowledgeGraphId(Long knowledgeGraphId);
+    // Correct
+    List<Node> findByKnowledgeGraph_Id(Long knowledgeGraphId);
 
     List<Node> findByXPosition(Double xPosition);
 
     List<Node> findByYPosition(Double yPosition);
 
-    
-    long countByKnowledgeGraphId(Long knowledgeGraphId);
+    // Correct
+    long countByKnowledgeGraph_Id(Long knowledgeGraphId);
+
 }
