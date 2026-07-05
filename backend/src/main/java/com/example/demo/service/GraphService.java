@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.KnowledgeGraphRepository;
 
 @Service
@@ -24,7 +25,7 @@ public class GraphService {
         return graphRepository.findAll(pageable);
     }
 
-    // Get all public graphs
+    // Get public graphs
     public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
         return graphRepository.findByIsPublicTrue(pageable);
     }
@@ -32,6 +33,11 @@ public class GraphService {
     // Get graphs by owner
     public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
         return graphRepository.findByOwner_Id(ownerId, pageable);
+    }
+
+    // Search graphs
+    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
+        return graphRepository.findAll(pageable);
     }
 
     // Get graph by id
@@ -48,13 +54,11 @@ public class GraphService {
     public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(id));
 
         graph.setTitle(dto.getTitle());
         graph.setDescription(dto.getDescription());
         graph.setDomain(dto.getDomain());
-
-        // DTO -> Entity
         graph.setIsPublic(dto.isPublic());
 
         return graphRepository.save(graph);
@@ -63,26 +67,21 @@ public class GraphService {
     // Delete graph
     public String deleteGraph(Long id) {
 
-        KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
+        if (!graphRepository.existsById(id)) {
+            throw new ResourceNotFoundException(id);
+        }
 
-        graphRepository.delete(graph);
+        graphRepository.deleteById(id);
 
-        return "Knowledge Graph deleted successfully.";
+        return "Knowledge Graph deleted successfully";
     }
 
-    // Search graphs
-    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
-        return graphRepository.findAll(pageable);
-    }
-
-    // Calculate Complexity
+    // Calculate complexity
     public Double calculateComplexity(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Knowledge Graph not found"));
+                .orElseThrow(() -> new ResourceNotFoundException(id));
 
         return graph.getComplexityScore();
     }
-
 }
