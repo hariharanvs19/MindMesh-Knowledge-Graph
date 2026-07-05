@@ -10,7 +10,13 @@ import java.util.List;
 public interface NodeRepository extends JpaRepository<Node, Long> {
 
     List<Node> findByLabel(String label);
+
     List<Node> findByKnowledgeGraphId(Long knowledgeGraphId);
+
     List<Node> findByXPosition(Double xPosition);
+
     List<Node> findByYPosition(Double yPosition);
+
+    
+    long countByKnowledgeGraphId(Long knowledgeGraphId);
 }
