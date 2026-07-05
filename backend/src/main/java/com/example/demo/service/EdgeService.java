@@ -53,7 +53,7 @@ public class EdgeService {
 
     // Get all edges of a graph
     public List<Edge> getEdgesByGraph(Long graphId) {
-        return edgeRepository.findByKnowledgeGraphId(graphId);
+        return edgeRepository.findByKnowledgeGraph_Id(graphId);
     }
 
 }

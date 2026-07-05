@@ -37,8 +37,8 @@ public class GraphOrchestratorService {
         KnowledgeGraph graph = graphRepository.findById(graphId)
                 .orElseThrow(() -> new RuntimeException("Graph not found"));
 
-        long nodeCount = nodeRepository.countByKnowledgeGraphId(graphId);
-        long edgeCount = edgeRepository.countByKnowledgeGraphId(graphId);
+        long nodeCount = nodeRepository.countByKnowledgeGraph_Id(graphId);
+        long edgeCount = edgeRepository.countByKnowledgeGraph_Id(graphId);
 
         double complexityScore = (nodeCount * 1.5) + (edgeCount * 2.0);
 
