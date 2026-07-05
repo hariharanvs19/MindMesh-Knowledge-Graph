@@ -15,7 +15,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 @Entity
-@Table(name = "knowledgeGraphs")
+@Table(name = "knowledge_Graphs")
 public class KnowledgeGraph {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

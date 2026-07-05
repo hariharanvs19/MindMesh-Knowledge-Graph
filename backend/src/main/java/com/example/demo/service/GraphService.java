@@ -31,7 +31,7 @@ public class GraphService {
 
     // Get graphs by owner
     public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
-        return graphRepository.findByOwnerId(ownerId, pageable);
+        return graphRepository.findByOwner_Id(ownerId, pageable);
     }
 
     // Get graph by id

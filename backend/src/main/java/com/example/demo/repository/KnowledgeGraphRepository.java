@@ -11,12 +11,12 @@ import com.example.demo.entity.KnowledgeGraph;
 @Repository
 public interface KnowledgeGraphRepository extends JpaRepository<KnowledgeGraph, Long> {
 
-    Page<KnowledgeGraph> findByOwnerId(Long ownerId, Pageable pageable);
+    Page<KnowledgeGraph> findByOwner_Id(Long ownerId, Pageable pageable);
 
     Page<KnowledgeGraph> findByIsPublicTrue(Pageable pageable);
 
     @Query("SELECT kg FROM KnowledgeGraph kg WHERE kg.isPublic = true")
     Page<KnowledgeGraph> findAllPublicGraphs(Pageable pageable);
 
-    boolean existsByOwnerIdAndTitleIgnoreCase(Long ownerId, String title);
+    boolean existsByOwner_IdAndTitleIgnoreCase(Long ownerId, String title);
 }
