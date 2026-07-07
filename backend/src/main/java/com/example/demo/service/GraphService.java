@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -25,14 +26,14 @@ public class GraphService {
         return graphRepository.findAll(pageable);
     }
 
+    // Get user's graphs
+    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
+        return graphRepository.findByOwner_Id(ownerId, pageable);
+    }
+
     // Get public graphs
     public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
         return graphRepository.findByIsPublicTrue(pageable);
-    }
-
-    // Get graphs by owner
-    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
-        return graphRepository.findByOwner_Id(ownerId, pageable);
     }
 
     // Search graphs
@@ -47,6 +48,23 @@ public class GraphService {
 
     // Create graph
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
+
+        if (graph.getOwner() != null
+                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
+                        graph.getOwner().getId(),
+                        graph.getTitle())) {
+
+            throw new IllegalStateException("Graph title already exists.");
+        }
+
+        if (graph.getCreatedAt() == null) {
+            graph.setCreatedAt(LocalDateTime.now());
+        }
+
+        if (graph.getComplexityScore() == null) {
+            graph.setComplexityScore(0.0);
+        }
+
         return graphRepository.save(graph);
     }
 
@@ -56,10 +74,19 @@ public class GraphService {
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
+        if (!graph.getTitle().equalsIgnoreCase(dto.getTitle())
+                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
+                        graph.getOwner().getId(),
+                        dto.getTitle())) {
+
+            throw new IllegalStateException("Graph title already exists.");
+        }
+
         graph.setTitle(dto.getTitle());
         graph.setDescription(dto.getDescription());
         graph.setDomain(dto.getDomain());
         graph.setIsPublic(dto.isPublic());
+        graph.setUpdateAt(LocalDateTime.now());
 
         return graphRepository.save(graph);
     }
@@ -67,16 +94,15 @@ public class GraphService {
     // Delete graph
     public String deleteGraph(Long id) {
 
-        if (!graphRepository.existsById(id)) {
-            throw new ResourceNotFoundException(id);
-        }
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(id));
 
-        graphRepository.deleteById(id);
+        graphRepository.delete(graph);
 
-        return "KnowledgeGraph deleted successfully";
+        return "KnowledgeGraph deleted successfully.";
     }
 
-    // Calculate complexity
+    // Get complexity score
     public Double calculateComplexity(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
