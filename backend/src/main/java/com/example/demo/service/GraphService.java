@@ -99,7 +99,7 @@ public class GraphService {
 
         graphRepository.delete(graph);
 
-        return "Knowledge Graph deleted successfully.";
+        return "KnowledgeGraph deleted successfully.";
     }
 
     // Get complexity score
