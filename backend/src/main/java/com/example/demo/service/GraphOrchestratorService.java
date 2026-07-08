@@ -14,19 +14,19 @@ import com.example.demo.event.GraphComplexityCalculatedEvent;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.EdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.NodeRepository;
+import com.example.demo.repository.ConceptNodeRepository;
 
 @Service
 public class GraphOrchestratorService {
 
     private final KnowledgeGraphRepository graphRepository;
-    private final NodeRepository nodeRepository;
+    private final ConceptNodeRepository nodeRepository;
     private final EdgeRepository edgeRepository;
     private final ApplicationEventPublisher eventPublisher;
 
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
-            NodeRepository nodeRepository,
+            ConceptNodeRepository nodeRepository,
             EdgeRepository edgeRepository,
             ApplicationEventPublisher eventPublisher) {
 

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.entity.Node;
 
 @Repository
-public interface NodeRepository extends JpaRepository<Node, Long> {
+public interface ConceptNodeRepository extends JpaRepository<Node, Long> {
 
     List<Node> findByLabel(String label);
 
