@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.entity.Edge;
 
 @Repository
-public interface EdgeRepository extends JpaRepository<Edge, Long> {
+public interface SemanticEdgeRepository extends JpaRepository<Edge, Long> {
 
     List<Edge> findByKnowledgeGraph_Id(Long knowledgeGraphId);
 

@@ -12,7 +12,7 @@ import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.event.GraphComplexityCalculatedEvent;
 import com.example.demo.exception.ResourceNotFoundException;
-import com.example.demo.repository.EdgeRepository;
+import com.example.demo.repository.SemanticEdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.ConceptNodeRepository;
 
@@ -21,13 +21,13 @@ public class GraphOrchestratorService {
 
     private final KnowledgeGraphRepository graphRepository;
     private final ConceptNodeRepository nodeRepository;
-    private final EdgeRepository edgeRepository;
+    private final SemanticEdgeRepository edgeRepository;
     private final ApplicationEventPublisher eventPublisher;
 
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
             ConceptNodeRepository nodeRepository,
-            EdgeRepository edgeRepository,
+            SemanticEdgeRepository edgeRepository,
             ApplicationEventPublisher eventPublisher) {
 
         this.graphRepository = graphRepository;
