@@ -14,19 +14,23 @@ import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.service.ActivityLogService;
 import com.example.demo.service.GraphOrchestratorService;
+import com.example.demo.service.GraphService;
 
 @RestController
 @RequestMapping("/api/graphs")
 @CrossOrigin(origins = "*")
 public class GraphController {
 
+    private final GraphService graphService;
     private final GraphOrchestratorService orchestratorService;
     private final ActivityLogService activityLogService;
 
     public GraphController(
+            GraphService graphService,
             GraphOrchestratorService orchestratorService,
             ActivityLogService activityLogService) {
 
+        this.graphService = graphService;
         this.orchestratorService = orchestratorService;
         this.activityLogService = activityLogService;
     }
@@ -37,7 +41,7 @@ public class GraphController {
             @Valid @RequestBody KnowledgeGraph graph) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(orchestratorService.createGraph(graph));
+                .body(graphService.createGraph(graph));
     }
 
     @GetMapping
@@ -46,7 +50,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                orchestratorService.getAllGraphs(pageable));
+                graphService.getAllGraphs(pageable));
     }
 
     @GetMapping("/{id}")
@@ -54,7 +58,7 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> getGraphById(
             @PathVariable Long id) {
 
-        KnowledgeGraph graph = orchestratorService.getGraphById(id)
+        KnowledgeGraph graph = graphService.getGraphById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
         return ResponseEntity.ok(graph);
@@ -67,7 +71,7 @@ public class GraphController {
             @Valid @RequestBody GraphDto dto) {
 
         return ResponseEntity.ok(
-                orchestratorService.updateGraph(id, dto));
+                graphService.updateGraph(id, dto));
     }
 
     @DeleteMapping("/{id}")
@@ -76,7 +80,7 @@ public class GraphController {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                orchestratorService.deleteGraph(id));
+                graphService.deleteGraph(id));
     }
 
     @GetMapping("/my")
@@ -86,7 +90,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                orchestratorService.getMyGraphs(ownerId, pageable));
+                graphService.getMyGraphs(ownerId, pageable));
     }
 
     @GetMapping("/public")
@@ -95,7 +99,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                orchestratorService.getPublicGraphs(pageable));
+                graphService.getPublicGraphs(pageable));
     }
 
     @GetMapping("/search")
@@ -104,7 +108,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                orchestratorService.searchGraphs(pageable));
+                graphService.searchGraphs(pageable));
     }
 
     @PostMapping("/{id}/calculate-complexity")
