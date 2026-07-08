@@ -39,19 +39,16 @@ public class GraphController {
 
         KnowledgeGraph savedGraph = orchestratorService.createGraph(graph);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
+        return ResponseEntity.status(HttpStatus.CREATED)
                 .body(savedGraph);
     }
 
     // Get All Graphs
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN','DOMAIN')")
-    public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(
-            Pageable pageable) {
+    public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(Pageable pageable) {
 
-        return ResponseEntity.ok(
-                orchestratorService.getAllGraphs(pageable));
+        return ResponseEntity.ok(orchestratorService.getAllGraphs(pageable));
     }
 
     // Get My Graphs
@@ -67,7 +64,7 @@ public class GraphController {
 
     // Get Public Graphs
     @GetMapping("/public")
-    @PreAuthorize("permitAll()")
+    @PreAuthorize("hasAnyRole('ADMIN','DOMAIN')")
     public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(
             Pageable pageable) {
 
@@ -91,8 +88,7 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> getGraphById(
             @PathVariable Long id) {
 
-        KnowledgeGraph graph = orchestratorService
-                .getGraphById(id)
+        KnowledgeGraph graph = orchestratorService.getGraphById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
         return ResponseEntity.ok(graph);
@@ -105,10 +101,8 @@ public class GraphController {
             @PathVariable Long id,
             @Valid @RequestBody GraphDto dto) {
 
-        KnowledgeGraph updatedGraph =
-                orchestratorService.updateGraph(id, dto);
-
-        return ResponseEntity.ok(updatedGraph);
+        return ResponseEntity.ok(
+                orchestratorService.updateGraph(id, dto));
     }
 
     // Delete Graph
@@ -117,9 +111,8 @@ public class GraphController {
     public ResponseEntity<String> deleteGraph(
             @PathVariable Long id) {
 
-        String message = orchestratorService.deleteGraph(id);
-
-        return ResponseEntity.ok(message);
+        return ResponseEntity.ok(
+                orchestratorService.deleteGraph(id));
     }
 
     // Calculate Complexity
