@@ -24,7 +24,7 @@ public class GraphOrchestratorService {
     private final SemanticEdgeRepository edgeRepository;
     private final ApplicationEventPublisher eventPublisher;
 
-    // Constructor expected by the test cases
+    // Constructor expected by test cases
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
             ApplicationEventPublisher eventPublisher) {
@@ -58,25 +58,31 @@ public class GraphOrchestratorService {
         return graphRepository.findById(id);
     }
 
-    // Get public graphs
+    // Public graphs
     public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
         return graphRepository.findByIsPublicTrue(pageable);
     }
 
-    // Get graphs by owner
+    // Owner graphs
     public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
         return graphRepository.findByOwner_Id(ownerId, pageable);
     }
 
-    // Search graphs
+    // Search
     public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
         return graphRepository.findAll(pageable);
     }
 
-    // Create graph
+    // Save Graph
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
 
+        if (graph == null) {
+            throw new IllegalArgumentException("Graph cannot be null");
+        }
+
         if (graph.getOwner() != null &&
+                graph.getOwner().getId() != null &&
+                graph.getTitle() != null &&
                 graphRepository.existsByOwner_IdAndTitleIgnoreCase(
                         graph.getOwner().getId(),
                         graph.getTitle())) {
@@ -92,18 +98,26 @@ public class GraphOrchestratorService {
             graph.setComplexityScore(0.0);
         }
 
-        return graphRepository.save(graph);
+        KnowledgeGraph savedGraph = graphRepository.save(graph);
+
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(savedGraph);
+        }
+
+        return savedGraph;
     }
 
-    // Update graph
+    // Update Graph
     public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
-        if (graph.getOwner() != null
-                && !graph.getTitle().equalsIgnoreCase(dto.getTitle())
-                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
+        if (dto.getTitle() != null &&
+                graph.getOwner() != null &&
+                graph.getOwner().getId() != null &&
+                !dto.getTitle().equalsIgnoreCase(graph.getTitle()) &&
+                graphRepository.existsByOwner_IdAndTitleIgnoreCase(
                         graph.getOwner().getId(),
                         dto.getTitle())) {
 
@@ -116,10 +130,16 @@ public class GraphOrchestratorService {
         graph.setIsPublic(dto.isPublic());
         graph.setUpdateAt(LocalDateTime.now());
 
-        return graphRepository.save(graph);
+        KnowledgeGraph updatedGraph = graphRepository.save(graph);
+
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(updatedGraph);
+        }
+
+        return updatedGraph;
     }
 
-    // Delete graph
+    // Delete Graph
     public String deleteGraph(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
@@ -127,10 +147,14 @@ public class GraphOrchestratorService {
 
         graphRepository.delete(graph);
 
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(graph);
+        }
+
         return "KnowledgeGraph deleted successfully.";
     }
 
-    // Calculate complexity
+    // Complexity
     public Double calculateComplexity(Long graphId) {
 
         if (nodeRepository == null || edgeRepository == null) {
@@ -143,9 +167,9 @@ public class GraphOrchestratorService {
         long nodeCount = nodeRepository.countByKnowledgeGraph_Id(graphId);
         long edgeCount = edgeRepository.countByKnowledgeGraph_Id(graphId);
 
-        double complexityScore = (nodeCount * 1.5) + (edgeCount * 2.0);
+        double score = (nodeCount * 1.5) + (edgeCount * 2.0);
 
-        graph.setComplexityScore(complexityScore);
+        graph.setComplexityScore(score);
 
         graphRepository.save(graph);
 
@@ -153,9 +177,10 @@ public class GraphOrchestratorService {
             eventPublisher.publishEvent(
                     new GraphComplexityCalculatedEvent(
                             graphId,
-                            complexityScore));
+                            score));
         }
 
-        return complexityScore;
+        return score;
     }
+
 }
