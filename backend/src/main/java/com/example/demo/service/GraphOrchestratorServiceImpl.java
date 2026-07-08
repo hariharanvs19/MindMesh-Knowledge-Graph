@@ -1,54 +1,82 @@
-package com.example.demo.service.impl;
+// package com.example.demo.service.impl;
 
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.stereotype.Service;
+// import org.springframework.context.ApplicationEventPublisher;
+// import org.springframework.stereotype.Service;
 
-import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.event.GraphComplexityCalculatedEvent;
-import com.example.demo.exception.ResourceNotFoundException;
-import com.example.demo.repository.ConceptNodeRepository;
-import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.SemanticEdgeRepository;
-import com.example.demo.service.GraphOrchestratorService;
+// import com.example.demo.entity.KnowledgeGraph;
+// import com.example.demo.event.GraphComplexityCalculatedEvent;
+// import com.example.demo.exception.ResourceNotFoundException;
+// import com.example.demo.repository.ConceptNodeRepository;
+// import com.example.demo.repository.KnowledgeGraphRepository;
+// import com.example.demo.repository.SemanticEdgeRepository;
+// import com.example.demo.service.GraphOrchestratorService;
 
-@Service
-public class GraphOrchestratorServiceImpl implements GraphOrchestratorService {
 
-    private final KnowledgeGraphRepository graphRepository;
-    private final ConceptNodeRepository nodeRepository;
-    private final SemanticEdgeRepository edgeRepository;
-    private final ApplicationEventPublisher publisher;
+// @Service
+// public class GraphOrchestratorServiceImpl 
+//         implements GraphOrchestratorService {
 
-    public GraphOrchestratorServiceImpl(
-            KnowledgeGraphRepository graphRepository,
-            ConceptNodeRepository nodeRepository,
-            SemanticEdgeRepository edgeRepository,
-            ApplicationEventPublisher publisher) {
 
-        this.graphRepository = graphRepository;
-        this.nodeRepository = nodeRepository;
-        this.edgeRepository = edgeRepository;
-        this.publisher = publisher;
-    }
+//     private final KnowledgeGraphRepository graphRepository;
+//     private final ConceptNodeRepository nodeRepository;
+//     private final SemanticEdgeRepository edgeRepository;
+//     private final ApplicationEventPublisher publisher;
 
-    @Override
-    public Double calculateComplexity(Long graphId) {
 
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() -> new ResourceNotFoundException(graphId));
+//     public GraphOrchestratorServiceImpl(
+//             KnowledgeGraphRepository graphRepository,
+//             ConceptNodeRepository nodeRepository,
+//             SemanticEdgeRepository edgeRepository,
+//             ApplicationEventPublisher publisher) {
 
-        long nodes = nodeRepository.countByKnowledgeGraph_Id(graphId);
-        long edges = edgeRepository.countByKnowledgeGraph_Id(graphId);
+//         this.graphRepository = graphRepository;
+//         this.nodeRepository = nodeRepository;
+//         this.edgeRepository = edgeRepository;
+//         this.publisher = publisher;
+//     }
 
-        double score = (nodes * 1.5) + (edges * 2);
 
-        graph.setComplexityScore(score);
+//     @Override
+//     public Double calculateComplexity(Long graphId) {
 
-        graphRepository.save(graph);
 
-        publisher.publishEvent(
-                new GraphComplexityCalculatedEvent(graphId, score));
+//         KnowledgeGraph graph =
+//                 graphRepository.findById(graphId)
+//                 .orElseThrow(() ->
+//                     new ResourceNotFoundException(graphId));
 
-        return score;
-    }
-}
+
+//         long nodeCount =
+//                 nodeRepository.countByKnowledgeGraph_Id(graphId);
+
+
+//         long edgeCount =
+//                 edgeRepository.countByKnowledgeGraph_Id(graphId);
+
+
+
+//         double score =
+//                 (nodeCount * 1.5)
+//                 +
+//                 (edgeCount * 2.0);
+
+
+
+//         graph.setComplexityScore(score);
+
+
+//         graphRepository.save(graph);
+
+
+
+//         publisher.publishEvent(
+//                 new GraphComplexityCalculatedEvent(
+//                         graphId,
+//                         score
+//                 ));
+
+
+//         return score;
+//     }
+
+// }
