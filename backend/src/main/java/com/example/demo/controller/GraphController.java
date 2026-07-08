@@ -14,45 +14,25 @@ import org.springframework.web.bind.annotation.*;
 import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.service.GraphOrchestratorService;
+import com.example.demo.service.GraphService;
 
 @RestController
 @RequestMapping("/api/graphs")
 public class GraphController {
 
-    private final GraphOrchestratorService graphService;
+    private final GraphService graphService;
+    private final GraphOrchestratorService graphOrchestratorService;
 
-    public GraphController(GraphOrchestratorService graphService) {
+    public GraphController(GraphService graphService,
+            GraphOrchestratorService graphOrchestratorService) {
+
         this.graphService = graphService;
+        this.graphOrchestratorService = graphOrchestratorService;
     }
 
-    /**
-     * Get all graphs
-     */
-    @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(Pageable pageable) {
-
-        return ResponseEntity.ok(graphService.getAllGraphs(pageable));
-    }
-
-    /**
-     * Get graph by id
-     */
-    @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
-
-        Optional<KnowledgeGraph> graph = graphService.getGraphById(id);
-
-        return graph.map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-    /**
-     * Create graph
-     */
+    // Create Knowledge Graph
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
 
@@ -62,71 +42,93 @@ public class GraphController {
                 .body(savedGraph);
     }
 
-    /**
-     * Update graph
-     */
-    @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<KnowledgeGraph> updateGraph(
-            @PathVariable Long id,
-            @Valid @RequestBody GraphDto dto) {
-
-        KnowledgeGraph updatedGraph = graphService.updateGraph(id, dto);
-
-        return ResponseEntity.ok(updatedGraph);
-    }
-
-    /**
-     * Delete graph
-     */
-    @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
-
-        String message = graphService.deleteGraph(id);
-
-        return ResponseEntity.ok(message);
-    }
-
-    /**
-     * Get public graphs
-     */
-    @GetMapping("/public")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(Pageable pageable) {
-
-        return ResponseEntity.ok(graphService.getPublicGraphs(pageable));
-    }
-
-    /**
-     * Get user's graphs
-     */
+    // Get User Graphs
     @GetMapping("/my")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Page<KnowledgeGraph>> getMyGraphs(
             @RequestParam Long ownerId,
             Pageable pageable) {
 
-        return ResponseEntity.ok(graphService.getMyGraphs(ownerId, pageable));
+        return ResponseEntity.ok(
+                graphService.getMyGraphs(ownerId, pageable));
     }
 
-    /**
-     * Search graphs
-     */
+    // Public Graphs
+    @GetMapping("/public")
+    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                graphService.getPublicGraphs(pageable));
+    }
+
+    // Search Graphs
     @GetMapping("/search")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Page<KnowledgeGraph>> searchGraphs(Pageable pageable) {
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Page<KnowledgeGraph>> searchGraphs(
+            Pageable pageable) {
 
-        return ResponseEntity.ok(graphService.searchGraphs(pageable));
+        return ResponseEntity.ok(
+                graphService.searchGraphs(pageable));
     }
 
-    /**
-     * Calculate complexity
-     */
-    @PostMapping("/{id}/calculate-complexity")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Double> calculateComplexity(@PathVariable Long id) {
+    // Get Single Graph
+    @GetMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<KnowledgeGraph> getGraphById(
+            @PathVariable Long id) {
 
-        return ResponseEntity.ok(graphService.calculateComplexity(id));
+        Optional<KnowledgeGraph> graph =
+                graphService.getGraphById(id);
+
+        return graph.map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Update Graph
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    public ResponseEntity<KnowledgeGraph> updateGraph(
+            @PathVariable Long id,
+            @Valid @RequestBody GraphDto dto) {
+
+        return ResponseEntity.ok(
+                graphService.updateGraph(id, dto));
+    }
+
+    // Delete Graph
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    public ResponseEntity<String> deleteGraph(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                graphService.deleteGraph(id));
+    }
+
+    // Calculate Complexity
+    @PostMapping("/{id}/calculate-complexity")
+    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    public ResponseEntity<Double> calculateComplexity(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                graphOrchestratorService.calculateComplexity(id));
+    }
+
+    // User Activity
+    @GetMapping("/activity")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<String> getUserActivity() {
+
+        return ResponseEntity.ok("User activity logs");
+    }
+
+    // Admin Activity
+    @GetMapping("/activity/all")
+    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    public ResponseEntity<String> getAllActivity() {
+
+        return ResponseEntity.ok("All platform activity logs");
     }
 }
