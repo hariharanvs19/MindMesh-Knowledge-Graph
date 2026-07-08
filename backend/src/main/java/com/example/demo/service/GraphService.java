@@ -100,7 +100,7 @@ public class GraphService {
 
         graphRepository.deleteById(id);
 
-        return "KnowledgeGraph deleted successfully";
+        return "KnowledgeGraph deleted successfully.";
     }
 
     // Calculate complexity
