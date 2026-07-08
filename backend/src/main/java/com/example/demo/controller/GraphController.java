@@ -14,24 +14,20 @@ import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.service.ActivityLogService;
 import com.example.demo.service.GraphOrchestratorService;
-import com.example.demo.service.GraphService;
 
 @RestController
 @RequestMapping("/api/graphs")
 @CrossOrigin(origins = "*")
 public class GraphController {
 
-    private final GraphService graphService;
-    private final GraphOrchestratorService graphOrchestratorService;
+    private final GraphOrchestratorService orchestratorService;
     private final ActivityLogService activityLogService;
 
     public GraphController(
-            GraphService graphService,
-            GraphOrchestratorService graphOrchestratorService,
+            GraphOrchestratorService orchestratorService,
             ActivityLogService activityLogService) {
 
-        this.graphService = graphService;
-        this.graphOrchestratorService = graphOrchestratorService;
+        this.orchestratorService = orchestratorService;
         this.activityLogService = activityLogService;
     }
 
@@ -41,14 +37,16 @@ public class GraphController {
             @Valid @RequestBody KnowledgeGraph graph) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(graphService.createGraph(graph));
+                .body(orchestratorService.createGraph(graph));
     }
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN','DOMAIN')")
-    public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(Pageable pageable) {
+    public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(
+            Pageable pageable) {
 
-        return ResponseEntity.ok(graphService.getAllGraphs(pageable));
+        return ResponseEntity.ok(
+                orchestratorService.getAllGraphs(pageable));
     }
 
     @GetMapping("/{id}")
@@ -56,7 +54,7 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> getGraphById(
             @PathVariable Long id) {
 
-        KnowledgeGraph graph = graphService.getGraphById(id)
+        KnowledgeGraph graph = orchestratorService.getGraphById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
         return ResponseEntity.ok(graph);
@@ -66,10 +64,10 @@ public class GraphController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<KnowledgeGraph> updateGraph(
             @PathVariable Long id,
-            @RequestBody GraphDto dto) {
+            @Valid @RequestBody GraphDto dto) {
 
         return ResponseEntity.ok(
-                graphService.updateGraph(id, dto));
+                orchestratorService.updateGraph(id, dto));
     }
 
     @DeleteMapping("/{id}")
@@ -78,7 +76,7 @@ public class GraphController {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                graphService.deleteGraph(id));
+                orchestratorService.deleteGraph(id));
     }
 
     @GetMapping("/my")
@@ -88,7 +86,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                graphService.getMyGraphs(ownerId, pageable));
+                orchestratorService.getMyGraphs(ownerId, pageable));
     }
 
     @GetMapping("/public")
@@ -97,7 +95,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                graphService.getPublicGraphs(pageable));
+                orchestratorService.getPublicGraphs(pageable));
     }
 
     @GetMapping("/search")
@@ -106,7 +104,7 @@ public class GraphController {
             Pageable pageable) {
 
         return ResponseEntity.ok(
-                graphService.searchGraphs(pageable));
+                orchestratorService.searchGraphs(pageable));
     }
 
     @PostMapping("/{id}/calculate-complexity")
@@ -115,7 +113,7 @@ public class GraphController {
             @PathVariable Long id) {
 
         return ResponseEntity.ok(
-                graphOrchestratorService.calculateComplexity(id));
+                orchestratorService.calculateComplexity(id));
     }
 
     @GetMapping("/activity")
