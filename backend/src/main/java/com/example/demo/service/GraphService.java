@@ -49,10 +49,10 @@ public class GraphService {
     // Create graph
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
 
-        if (graph.getOwner() != null
-                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
-                        graph.getOwner().getId(),
-                        graph.getTitle())) {
+        if (graph.getOwner() != null &&
+            graphRepository.existsByOwner_IdAndTitleIgnoreCase(
+                    graph.getOwner().getId(),
+                    graph.getTitle())) {
 
             throw new IllegalStateException("Graph title already exists.");
         }
@@ -94,15 +94,16 @@ public class GraphService {
     // Delete graph
     public String deleteGraph(Long id) {
 
-        KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(id));
+        if (!graphRepository.existsById(id)) {
+            throw new ResourceNotFoundException(id);
+        }
 
-        graphRepository.delete(graph);
+        graphRepository.deleteById(id);
 
-        return "KnowledgeGraph deleted successfully.";
+        return "KnowledgeGraph deleted successfully";
     }
 
-    // Get complexity score
+    // Calculate complexity
     public Double calculateComplexity(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)

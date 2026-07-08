@@ -13,69 +13,33 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.service.GraphService;
+import com.example.demo.service.GraphOrchestratorService;
 
 @RestController
 @RequestMapping("/api/graphs")
 public class GraphController {
 
-    private final GraphService graphService;
+    private final GraphOrchestratorService graphService;
 
-    public GraphController(GraphService graphService) {
+    public GraphController(GraphOrchestratorService graphService) {
         this.graphService = graphService;
     }
 
-    // ==========================================================
-    // GET ALL GRAPHS
-    // GET /api/graphs
-    // Access : Authenticated
-    // ==========================================================
+    /**
+     * Get all graphs
+     */
     @GetMapping
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Page<KnowledgeGraph>> getAllGraphs(Pageable pageable) {
+
         return ResponseEntity.ok(graphService.getAllGraphs(pageable));
     }
 
-    // ==========================================================
-    // GET MY GRAPHS
-    // GET /api/graphs/my
-    // Access : Authenticated
-    // ==========================================================
-    @GetMapping("/my")
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Page<KnowledgeGraph>> getMyGraphs(
-            @RequestParam Long ownerId,
-            Pageable pageable) {
-
-        return ResponseEntity.ok(graphService.getMyGraphs(ownerId, pageable));
-    }
-
-    // ==========================================================
-    // GET PUBLIC GRAPHS
-    // GET /api/graphs/public
-    // Access : Public
-    // ==========================================================
-    @GetMapping("/public")
-    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(Pageable pageable) {
-        return ResponseEntity.ok(graphService.getPublicGraphs(pageable));
-    }
-
-    // ==========================================================
-    // SEARCH
-    // GET /api/graphs/search
-    // ==========================================================
-    @GetMapping("/search")
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Page<KnowledgeGraph>> searchGraphs(Pageable pageable) {
-        return ResponseEntity.ok(graphService.searchGraphs(pageable));
-    }
-
-    // ==========================================================
-    // GET GRAPH BY ID
-    // GET /api/graphs/{id}
-    // ==========================================================
+    /**
+     * Get graph by id
+     */
     @GetMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
 
         Optional<KnowledgeGraph> graph = graphService.getGraphById(id);
@@ -84,12 +48,11 @@ public class GraphController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // ==========================================================
-    // CREATE GRAPH
-    // POST /api/graphs
-    // ==========================================================
+    /**
+     * Create graph
+     */
     @PostMapping
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
 
@@ -99,12 +62,11 @@ public class GraphController {
                 .body(savedGraph);
     }
 
-    // ==========================================================
-    // UPDATE GRAPH
-    // PUT /api/graphs/{id}
-    // ==========================================================
+    /**
+     * Update graph
+     */
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<KnowledgeGraph> updateGraph(
             @PathVariable Long id,
             @Valid @RequestBody GraphDto dto) {
@@ -114,50 +76,57 @@ public class GraphController {
         return ResponseEntity.ok(updatedGraph);
     }
 
-    // ==========================================================
-    // DELETE GRAPH
-    // DELETE /api/graphs/{id}
-    // ==========================================================
+    /**
+     * Delete graph
+     */
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
 
-        String response = graphService.deleteGraph(id);
+        String message = graphService.deleteGraph(id);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(message);
     }
 
-    // ==========================================================
-    // CALCULATE COMPLEXITY
-    // POST /api/graphs/{id}/calculate-complexity
-    // ==========================================================
+    /**
+     * Get public graphs
+     */
+    @GetMapping("/public")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(Pageable pageable) {
+
+        return ResponseEntity.ok(graphService.getPublicGraphs(pageable));
+    }
+
+    /**
+     * Get user's graphs
+     */
+    @GetMapping("/my")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Page<KnowledgeGraph>> getMyGraphs(
+            @RequestParam Long ownerId,
+            Pageable pageable) {
+
+        return ResponseEntity.ok(graphService.getMyGraphs(ownerId, pageable));
+    }
+
+    /**
+     * Search graphs
+     */
+    @GetMapping("/search")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Page<KnowledgeGraph>> searchGraphs(Pageable pageable) {
+
+        return ResponseEntity.ok(graphService.searchGraphs(pageable));
+    }
+
+    /**
+     * Calculate complexity
+     */
     @PostMapping("/{id}/calculate-complexity")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<Double> calculateComplexity(
-            @PathVariable Long id) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Double> calculateComplexity(@PathVariable Long id) {
 
         return ResponseEntity.ok(graphService.calculateComplexity(id));
-    }
-
-    // ==========================================================
-    // USER ACTIVITY
-    // GET /api/graphs/activity
-    // ==========================================================
-    @GetMapping("/activity")
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<String> getUserActivity() {
-
-        return ResponseEntity.ok("User activity logs");
-    }
-
-    // ==========================================================
-    // ALL ACTIVITY
-    // GET /api/graphs/activity/all
-    // ==========================================================
-    @GetMapping("/activity/all")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<String> getAllActivity() {
-
-        return ResponseEntity.ok("All platform activity logs");
     }
 }
