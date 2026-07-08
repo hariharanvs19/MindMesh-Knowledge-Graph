@@ -9,18 +9,17 @@ import com.example.demo.entity.Edge;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.repository.SemanticEdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.ConceptNodeRepositoryNodeRepository;
-
+import com.example.demo.repository.ConceptNodeRepository;
 @Service
 public class EdgeService {
 
-    private final EdgeRepository edgeRepository;
+    private final SemanticEdgeRepository edgeRepository;
     private final KnowledgeGraphRepository graphRepository;
-    private final NodeRepository nodeRepository;
+    private final ConceptNodeRepository nodeRepository;
 
-    public EdgeService(EdgeRepository edgeRepository,
+    public EdgeService(SemanticEdgeRepository edgeRepository,
                        KnowledgeGraphRepository graphRepository,
-                       NodeRepository nodeRepository) {
+                       ConceptNodeRepository nodeRepository) {
         this.edgeRepository = edgeRepository;
         this.graphRepository = graphRepository;
         this.nodeRepository = nodeRepository;
