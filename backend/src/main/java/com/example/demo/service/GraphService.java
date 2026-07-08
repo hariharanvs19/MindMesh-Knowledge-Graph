@@ -12,17 +12,17 @@ public interface GraphService {
 
     KnowledgeGraph createGraph(KnowledgeGraph graph);
 
-    Page<KnowledgeGraph> getAllGraphs(Pageable pageable);
-
-    Optional<KnowledgeGraph> getGraphById(Long id);
-
     KnowledgeGraph updateGraph(Long id, GraphDto dto);
 
     String deleteGraph(Long id);
 
-    Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable);
+    Optional<KnowledgeGraph> getGraphById(Long id);
+
+    Page<KnowledgeGraph> getAllGraphs(Pageable pageable);
 
     Page<KnowledgeGraph> getPublicGraphs(Pageable pageable);
+
+    Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable);
 
     Page<KnowledgeGraph> searchGraphs(Pageable pageable);
 }
