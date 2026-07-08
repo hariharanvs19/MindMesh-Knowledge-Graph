@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.dto.EdgeDto;
 import com.example.demo.entity.Edge;
 import com.example.demo.service.EdgeService;
 
@@ -19,16 +20,14 @@ public class EdgeController {
         this.edgeService = edgeService;
     }
 
-    // Create semantic edge
     @PostMapping
-    public ResponseEntity<Edge> createEdge(
-            @RequestBody Edge edge) {
+    public ResponseEntity<Edge> createEdge(@RequestBody EdgeDto dto) {
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(edgeService.createEdge(edge));
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(edgeService.createEdge(dto));
     }
 
-    // Get all edges for graph
     @GetMapping("/graph/{graphId}")
     public ResponseEntity<List<Edge>> getEdgesByGraph(
             @PathVariable Long graphId) {
