@@ -1,16 +1,13 @@
 package com.example.demo.service;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
-
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.event.GraphComplexityCalculatedEvent;
+import com.example.demo.event.GraphCreatedEvent;
+import com.example.demo.event.GraphDeletedEvent;
+import com.example.demo.event.GraphUpdatedEvent;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.EdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
@@ -22,123 +19,75 @@ public class GraphOrchestratorService {
     private final KnowledgeGraphRepository graphRepository;
     private final NodeRepository nodeRepository;
     private final EdgeRepository edgeRepository;
-    private final ApplicationEventPublisher eventPublisher;
+    private final ApplicationEventPublisher publisher;
 
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
             NodeRepository nodeRepository,
             EdgeRepository edgeRepository,
-            ApplicationEventPublisher eventPublisher) {
+            ApplicationEventPublisher publisher) {
 
         this.graphRepository = graphRepository;
         this.nodeRepository = nodeRepository;
         this.edgeRepository = edgeRepository;
-        this.eventPublisher = eventPublisher;
+        this.publisher = publisher;
     }
 
-    // Get all graphs
-    public Page<KnowledgeGraph> getAllGraphs(Pageable pageable) {
-        return graphRepository.findAll(pageable);
+    // ================= CREATE =================
+
+    public KnowledgeGraph save(KnowledgeGraph graph) {
+
+        KnowledgeGraph saved = graphRepository.save(graph);
+
+        publisher.publishEvent(new GraphCreatedEvent(saved));
+
+        return saved;
     }
 
-    // Get graph by id
-    public Optional<KnowledgeGraph> getGraphById(Long id) {
-        return graphRepository.findById(id);
+    // ================= UPDATE =================
+
+    public KnowledgeGraph update(KnowledgeGraph graph) {
+
+        KnowledgeGraph updated = graphRepository.save(graph);
+
+        publisher.publishEvent(new GraphUpdatedEvent(updated));
+
+        return updated;
     }
 
-    // Get public graphs
-    public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
-        return graphRepository.findByIsPublicTrue(pageable);
-    }
+    // ================= DELETE =================
 
-    // Get graphs by owner
-    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
-        return graphRepository.findByOwner_Id(ownerId, pageable);
-    }
-
-    // Search graphs
-    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
-        return graphRepository.findAll(pageable);
-    }
-
-    // Create graph
-    public KnowledgeGraph createGraph(KnowledgeGraph graph) {
-
-        if (graph.getOwner() != null &&
-                graphRepository.existsByOwner_IdAndTitleIgnoreCase(
-                        graph.getOwner().getId(),
-                        graph.getTitle())) {
-
-            throw new IllegalStateException("Graph title already exists.");
-        }
-
-        if (graph.getCreatedAt() == null) {
-            graph.setCreatedAt(LocalDateTime.now());
-        }
-
-        if (graph.getComplexityScore() == null) {
-            graph.setComplexityScore(0.0);
-        }
-
-        return graphRepository.save(graph);
-    }
-
-    // Update graph
-    public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
+    public void delete(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
-        if (!graph.getTitle().equalsIgnoreCase(dto.getTitle())
-                && graph.getOwner() != null
-                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
-                        graph.getOwner().getId(),
-                        dto.getTitle())) {
+        graphRepository.delete(graph);
 
-            throw new IllegalStateException("Graph title already exists.");
-        }
-
-        graph.setTitle(dto.getTitle());
-        graph.setDescription(dto.getDescription());
-        graph.setDomain(dto.getDomain());
-        graph.setIsPublic(dto.isPublic());
-        graph.setUpdateAt(LocalDateTime.now());
-
-        return graphRepository.save(graph);
+        publisher.publishEvent(new GraphDeletedEvent(graph));
     }
 
-    // Delete graph
-    public String deleteGraph(Long id) {
+    // ================= COMPLEXITY =================
 
-        if (!graphRepository.existsById(id)) {
-            throw new ResourceNotFoundException(id);
-        }
-
-        graphRepository.deleteById(id);
-
-        return "KnowledgeGraph deleted successfully";
-    }
-
-    // Calculate complexity
     public Double calculateComplexity(Long graphId) {
 
         KnowledgeGraph graph = graphRepository.findById(graphId)
                 .orElseThrow(() -> new ResourceNotFoundException(graphId));
 
-        long nodeCount = nodeRepository.countByKnowledgeGraph_Id(graphId);
-        long edgeCount = edgeRepository.countByKnowledgeGraph_Id(graphId);
+        long nodes = nodeRepository.countByKnowledgeGraph_Id(graphId);
+        long edges = edgeRepository.countByKnowledgeGraph_Id(graphId);
 
-        double complexityScore = (nodeCount * 1.5) + (edgeCount * 2.0);
+        double score = (nodes * 1.5) + (edges * 2.0);
 
-        graph.setComplexityScore(complexityScore);
+        graph.setComplexityScore(score);
 
         graphRepository.save(graph);
 
-        eventPublisher.publishEvent(
+        publisher.publishEvent(
                 new GraphComplexityCalculatedEvent(
                         graphId,
-                        complexityScore));
+                        score));
 
-        return complexityScore;
+        return score;
     }
 }
