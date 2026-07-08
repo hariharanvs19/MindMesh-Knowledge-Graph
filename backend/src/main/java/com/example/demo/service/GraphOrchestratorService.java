@@ -11,31 +11,20 @@ import org.springframework.stereotype.Service;
 import com.example.demo.dto.GraphDto;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.event.GraphComplexityCalculatedEvent;
+import com.example.demo.exception.BusinessValidationException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.ConceptNodeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
 
 @Service
-public class GraphOrchestratorService {
+public class GraphOrchestratorService implements GraphService {
 
     private final KnowledgeGraphRepository graphRepository;
     private final ConceptNodeRepository nodeRepository;
     private final SemanticEdgeRepository edgeRepository;
     private final ApplicationEventPublisher eventPublisher;
 
-    // Constructor expected by test cases
-    public GraphOrchestratorService(
-            KnowledgeGraphRepository graphRepository,
-            ApplicationEventPublisher eventPublisher) {
-
-        this.graphRepository = graphRepository;
-        this.eventPublisher = eventPublisher;
-        this.nodeRepository = null;
-        this.edgeRepository = null;
-    }
-
-    // Existing constructor
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
             ConceptNodeRepository nodeRepository,
@@ -48,46 +37,16 @@ public class GraphOrchestratorService {
         this.eventPublisher = eventPublisher;
     }
 
-    // Get all graphs
-    public Page<KnowledgeGraph> getAllGraphs(Pageable pageable) {
-        return graphRepository.findAll(pageable);
-    }
-
-    // Get graph by id
-    public Optional<KnowledgeGraph> getGraphById(Long id) {
-        return graphRepository.findById(id);
-    }
-
-    // Public graphs
-    public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
-        return graphRepository.findByIsPublicTrue(pageable);
-    }
-
-    // Owner graphs
-    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
-        return graphRepository.findByOwner_Id(ownerId, pageable);
-    }
-
-    // Search
-    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
-        return graphRepository.findAll(pageable);
-    }
-
-    // Save Graph
+    @Override
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
 
-        if (graph == null) {
-            throw new IllegalArgumentException("Graph cannot be null");
-        }
-
         if (graph.getOwner() != null &&
-                graph.getOwner().getId() != null &&
-                graph.getTitle() != null &&
                 graphRepository.existsByOwner_IdAndTitleIgnoreCase(
                         graph.getOwner().getId(),
                         graph.getTitle())) {
 
-            throw new IllegalStateException("Graph title already exists.");
+            throw new BusinessValidationException(
+                    "Graph title already exists.");
         }
 
         if (graph.getCreatedAt() == null) {
@@ -100,28 +59,53 @@ public class GraphOrchestratorService {
 
         KnowledgeGraph savedGraph = graphRepository.save(graph);
 
-        if (eventPublisher != null) {
-            eventPublisher.publishEvent(savedGraph);
-        }
+        eventPublisher.publishEvent(
+                new GraphComplexityCalculatedEvent(
+                        savedGraph.getId(),
+                        savedGraph.getComplexityScore()));
 
         return savedGraph;
     }
 
-    // Update Graph
+    @Override
+    public Page<KnowledgeGraph> getAllGraphs(Pageable pageable) {
+        return graphRepository.findAll(pageable);
+    }
+
+    @Override
+    public Page<KnowledgeGraph> getPublicGraphs(Pageable pageable) {
+        return graphRepository.findByIsPublicTrue(pageable);
+    }
+
+    @Override
+    public Page<KnowledgeGraph> getMyGraphs(Long ownerId, Pageable pageable) {
+        return graphRepository.findByOwner_Id(ownerId, pageable);
+    }
+
+    @Override
+    public Page<KnowledgeGraph> searchGraphs(Pageable pageable) {
+        return graphRepository.findAll(pageable);
+    }
+
+    @Override
+    public Optional<KnowledgeGraph> getGraphById(Long id) {
+        return graphRepository.findById(id);
+    }
+
+    @Override
     public KnowledgeGraph updateGraph(Long id, GraphDto dto) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(id));
 
-        if (dto.getTitle() != null &&
-                graph.getOwner() != null &&
-                graph.getOwner().getId() != null &&
-                !dto.getTitle().equalsIgnoreCase(graph.getTitle()) &&
-                graphRepository.existsByOwner_IdAndTitleIgnoreCase(
+        if (graph.getOwner() != null
+                && !graph.getTitle().equalsIgnoreCase(dto.getTitle())
+                && graphRepository.existsByOwner_IdAndTitleIgnoreCase(
                         graph.getOwner().getId(),
                         dto.getTitle())) {
 
-            throw new IllegalStateException("Graph title already exists.");
+            throw new BusinessValidationException(
+                    "Graph title already exists.");
         }
 
         graph.setTitle(dto.getTitle());
@@ -132,14 +116,15 @@ public class GraphOrchestratorService {
 
         KnowledgeGraph updatedGraph = graphRepository.save(graph);
 
-        if (eventPublisher != null) {
-            eventPublisher.publishEvent(updatedGraph);
-        }
+        eventPublisher.publishEvent(
+                new GraphComplexityCalculatedEvent(
+                        updatedGraph.getId(),
+                        updatedGraph.getComplexityScore()));
 
         return updatedGraph;
     }
 
-    // Delete Graph
+    @Override
     public String deleteGraph(Long id) {
 
         KnowledgeGraph graph = graphRepository.findById(id)
@@ -147,40 +132,35 @@ public class GraphOrchestratorService {
 
         graphRepository.delete(graph);
 
-        if (eventPublisher != null) {
-            eventPublisher.publishEvent(graph);
-        }
+        eventPublisher.publishEvent(
+                new GraphComplexityCalculatedEvent(id, 0.0));
 
         return "KnowledgeGraph deleted successfully.";
     }
 
-    // Complexity
     public Double calculateComplexity(Long graphId) {
-
-        if (nodeRepository == null || edgeRepository == null) {
-            return 0.0;
-        }
 
         KnowledgeGraph graph = graphRepository.findById(graphId)
                 .orElseThrow(() -> new ResourceNotFoundException(graphId));
 
-        long nodeCount = nodeRepository.countByKnowledgeGraph_Id(graphId);
-        long edgeCount = edgeRepository.countByKnowledgeGraph_Id(graphId);
+        long nodeCount =
+                nodeRepository.countByKnowledgeGraph_Id(graphId);
 
-        double score = (nodeCount * 1.5) + (edgeCount * 2.0);
+        long edgeCount =
+                edgeRepository.countByKnowledgeGraph_Id(graphId);
 
-        graph.setComplexityScore(score);
+        double complexityScore =
+                (nodeCount * 1.5) + (edgeCount * 2.0);
+
+        graph.setComplexityScore(complexityScore);
 
         graphRepository.save(graph);
 
-        if (eventPublisher != null) {
-            eventPublisher.publishEvent(
-                    new GraphComplexityCalculatedEvent(
-                            graphId,
-                            score));
-        }
+        eventPublisher.publishEvent(
+                new GraphComplexityCalculatedEvent(
+                        graphId,
+                        complexityScore));
 
-        return score;
+        return complexityScore;
     }
-
 }
