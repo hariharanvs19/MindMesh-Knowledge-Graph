@@ -5,14 +5,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.Node;
-import com.example.demo.repository.NodeRepository;
+import com.example.demo.repository.ConceptNodeRepository;
 
 @Service
 public class NodeService {
 
-    private final NodeRepository nodeRepository;
+    private final ConceptNodeRepository nodeRepository;
 
-    public NodeService(NodeRepository nodeRepository) {
+    public NodeService(ConceptNodeRepository nodeRepository) {
         this.nodeRepository = nodeRepository;
     }
 
