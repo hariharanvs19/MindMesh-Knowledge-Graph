@@ -11,6 +11,7 @@ import com.example.demo.service.AuthService;
 
 @RestController
 @RequestMapping("/api/auth")
+@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final AuthService authService;
@@ -19,15 +20,16 @@ public class AuthController {
         this.authService = authService;
     }
 
+    // Registration
     @PostMapping("/register")
-    @PreAuthorize("permitAll()")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> register(@RequestBody AuthRequestDto request) {
 
-        return new ResponseEntity<>(
-                authService.register(request),
-                HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(authService.register(request));
     }
 
+    // Login
     @PostMapping("/login")
     @PreAuthorize("permitAll()")
     public ResponseEntity<AuthResponseDto> login(
@@ -36,8 +38,9 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(request));
     }
 
+    // Health Check
     @GetMapping("/ping")
-    @PreAuthorize("permitAll()")
+    @PreAuthorize("hasAnyRole('ADMIN','DOMAIN')")
     public String ping() {
         return "Service Running";
     }
