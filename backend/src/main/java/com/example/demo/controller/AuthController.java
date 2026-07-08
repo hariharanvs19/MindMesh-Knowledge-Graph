@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.dto.AuthRequestDto;
@@ -19,6 +20,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<String> register(@RequestBody AuthRequestDto request) {
 
         return new ResponseEntity<>(
@@ -27,6 +29,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<AuthResponseDto> login(
             @RequestBody AuthRequestDto request) {
 
@@ -34,6 +37,7 @@ public class AuthController {
     }
 
     @GetMapping("/ping")
+    @PreAuthorize("permitAll()")
     public String ping() {
         return "Service Running";
     }
