@@ -72,8 +72,7 @@ public class GraphController {
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
         String message = graphService.deleteGraph(id);
-        // Ensure plain text response, not JSON
-        return ResponseEntity.ok().body(message);
+        return ResponseEntity.ok().body(message); // plain text, not JSON
     }
 
     // GET /api/graphs/my → 200 OK
