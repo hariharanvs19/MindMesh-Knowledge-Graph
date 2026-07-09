@@ -10,7 +10,7 @@ import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
 
 /**
- * GraphOrchestratorService interface + implementation in one file.
+ * GraphOrchestratorService interface + implementation.
  */
 public interface GraphOrchestratorService {
     Double calculateComplexity(Long graphId);
