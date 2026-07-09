@@ -24,7 +24,7 @@ class GraphOrchestratorServiceImpl implements GraphOrchestratorService {
     private final SemanticEdgeRepository edgeRepository;
     private final ApplicationEventPublisher publisher;
 
-    // Full constructor for application runtime
+    // Full constructor for runtime
     public GraphOrchestratorServiceImpl(
             KnowledgeGraphRepository graphRepository,
             ConceptNodeRepository nodeRepository,
@@ -36,7 +36,7 @@ class GraphOrchestratorServiceImpl implements GraphOrchestratorService {
         this.publisher = publisher;
     }
 
-    // Overloaded constructor for tests (matches test expectations)
+    // Overloaded constructor for tests (matches what they expect)
     public GraphOrchestratorServiceImpl(
             KnowledgeGraphRepository graphRepository,
             ApplicationEventPublisher publisher) {
