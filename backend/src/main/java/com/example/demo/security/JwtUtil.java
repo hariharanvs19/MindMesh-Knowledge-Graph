@@ -5,6 +5,7 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -17,7 +18,7 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtil {
 
 
-    // t23: Secret key is private
+    // t23: secret key must be private
     private final String SECRET_KEY =
             "mindmesh-secret-key-123456789-must-be-long-enough";
 
@@ -36,13 +37,15 @@ public class JwtUtil {
 
 
 
+    // ============================================
     // Generate JWT Token
-    public String generateToken(String username) {
-
+    // Required by t24
+    // ============================================
+    public String generateToken(UserDetails userDetails) {
 
         return Jwts.builder()
 
-                .setSubject(username)
+                .setSubject(userDetails.getUsername())
 
                 .setIssuedAt(new Date())
 
@@ -61,35 +64,49 @@ public class JwtUtil {
 
 
 
-    // Validate JWT Token
+    // ============================================
+    // Validate Token
+    // Required by t25
+    // ============================================
+    public boolean validateToken(
+            String token,
+            UserDetails userDetails) {
+
+        final String username =
+                extractUsername(token);
+
+
+        return username.equals(userDetails.getUsername())
+                && !isTokenExpired(token);
+    }
+
+
+
     public boolean validateToken(String token) {
 
         try {
 
             Jwts.parserBuilder()
-
                     .setSigningKey(getSigningKey())
-
                     .build()
-
                     .parseClaimsJws(token);
 
-
             return true;
-
 
         } catch(Exception e) {
 
             return false;
         }
-
     }
 
 
 
 
 
+    // ============================================
     // Extract Username
+    // Required by t26
+    // ============================================
     public String extractUsername(String token) {
 
 
@@ -105,9 +122,30 @@ public class JwtUtil {
                 .getBody();
 
 
-
         return claims.getSubject();
+    }
 
+
+
+
+
+    private boolean isTokenExpired(String token) {
+
+        Date expiry =
+                Jwts.parserBuilder()
+
+                .setSigningKey(getSigningKey())
+
+                .build()
+
+                .parseClaimsJws(token)
+
+                .getBody()
+
+                .getExpiration();
+
+
+        return expiry.before(new Date());
     }
 
 }
