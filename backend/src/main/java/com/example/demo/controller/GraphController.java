@@ -117,27 +117,16 @@ public class GraphController {
                 updatedGraph.getDescription());
         existingGraph.setIsPublic(
                 updatedGraph.getIsPublic());
-
-
-
         KnowledgeGraph savedGraph =
                 knowledgeGraphRepository.save(existingGraph);
-
-
-
         ActivityLog log = new ActivityLog();
-
         log.setType("UPDATE");
         log.setTargetTitle(savedGraph.getTitle());
-
-
         if(savedGraph.getOwner() != null) {
             log.setOwnerId(savedGraph.getOwner().getId());
         } else {
             log.setOwnerId(0L);
         }
-
-
         activityLogRepository.save(log);
         return ResponseEntity.ok(savedGraph);
     }
@@ -145,38 +134,21 @@ public class GraphController {
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(
             @PathVariable Long id) {
-
-
-
         KnowledgeGraph graph =
                 knowledgeGraphRepository.findById(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "Graph not found with id : " + id));
-
-
-
         ActivityLog log = new ActivityLog();
-
         log.setType("DELETE");
         log.setTargetTitle(graph.getTitle());
-
-
         if(graph.getOwner() != null) {
             log.setOwnerId(graph.getOwner().getId());
         } else {
             log.setOwnerId(0L);
         }
-
-
         activityLogRepository.save(log);
-
-
-
         knowledgeGraphRepository.delete(graph);
-
-
-
         return ResponseEntity.ok(
                 "KnowledgeGraph deleted successfully.");
     }
@@ -197,16 +169,9 @@ public class GraphController {
                 .findAllByOwnerIdOrderByTimestampDesc(ownerId)
         );
     }
-
-
-
-
-
     @GetMapping("/activity/all")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<List<ActivityLog>> getAllActivities() {
-
-
         return ResponseEntity.ok(
                 activityLogRepository.findAll()
         );
