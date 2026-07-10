@@ -2,65 +2,78 @@ package com.example.demo.service;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
-import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.event.GraphComplexityCalculatedEvent;
-import com.example.demo.exception.ResourceNotFoundException;
-import com.example.demo.repository.ConceptNodeRepository;
-import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.SemanticEdgeRepository;
+import org.springframework.transaction.annotation.Transactional;
 
-/**
- * GraphOrchestratorService interface + implementation.
- */
-public interface GraphOrchestratorService {
-    Double calculateComplexity(Long graphId);
-}
+import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.event.GraphComplexityEvent;
+import com.example.demo.repository.KnowledgeGraphRepository;
 
 @Service
-class GraphOrchestratorServiceImpl implements GraphOrchestratorService {
+public class GraphOrchestratorService {
 
-    private final KnowledgeGraphRepository graphRepository;
-    private final ConceptNodeRepository nodeRepository;
-    private final SemanticEdgeRepository edgeRepository;
-    private final ApplicationEventPublisher publisher;
+    private final KnowledgeGraphRepository knowledgeGraphRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
-    // Full constructor for application runtime
-    public GraphOrchestratorServiceImpl(
-            KnowledgeGraphRepository graphRepository,
-            ConceptNodeRepository nodeRepository,
-            SemanticEdgeRepository edgeRepository,
-            ApplicationEventPublisher publisher) {
-        this.graphRepository = graphRepository;
-        this.nodeRepository = nodeRepository;
-        this.edgeRepository = edgeRepository;
-        this.publisher = publisher;
+    public GraphOrchestratorService(
+            KnowledgeGraphRepository knowledgeGraphRepository,
+            ApplicationEventPublisher eventPublisher) {
+
+        this.knowledgeGraphRepository = knowledgeGraphRepository;
+        this.eventPublisher = eventPublisher;
     }
 
-    // Overloaded constructor for tests (matches test expectations)
-    public GraphOrchestratorServiceImpl(
-            KnowledgeGraphRepository graphRepository,
-            ApplicationEventPublisher publisher) {
-        this.graphRepository = graphRepository;
-        this.nodeRepository = null;
-        this.edgeRepository = null;
-        this.publisher = publisher;
+    @Transactional
+    public KnowledgeGraph createGraph(KnowledgeGraph graph) {
+
+        boolean exists = knowledgeGraphRepository
+                .existsByOwnerIdAndTitleIgnoreCase(
+                        graph.getOwner().getId(),
+                        graph.getTitle());
+
+        if (exists) {
+            throw new RuntimeException("Graph title already exists.");
+        }
+
+        graph.setComplexityScore(0.0);
+
+        KnowledgeGraph savedGraph = knowledgeGraphRepository.save(graph);
+
+        eventPublisher.publishEvent(
+                new GraphComplexityEvent(savedGraph));
+
+        return savedGraph;
     }
 
-    @Override
-    public Double calculateComplexity(Long graphId) {
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() -> new ResourceNotFoundException(graphId));
+    @Transactional
+    public KnowledgeGraph calculateComplexity(Long graphId) {
 
-        long nodeCount = (nodeRepository != null)
-                ? nodeRepository.countByKnowledgeGraph_Id(graphId) : 0;
-        long edgeCount = (edgeRepository != null)
-                ? edgeRepository.countByKnowledgeGraph_Id(graphId) : 0;
+        KnowledgeGraph graph = knowledgeGraphRepository
+                .findById(graphId)
+                .orElseThrow(() -> new RuntimeException("Graph not found"));
 
-        double score = (nodeCount * 1.5) + (edgeCount * 2.0);
-        graph.setComplexityScore(score);
-        graphRepository.save(graph);
+        int nodeCount = graph.getNodes() == null
+                ? 0
+                : graph.getNodes().size();
 
-        publisher.publishEvent(new GraphComplexityCalculatedEvent(graphId, score));
-        return score;
+        int edgeCount = graph.getEdges() == null
+                ? 0
+                : graph.getEdges().size();
+
+        if (nodeCount < 1) {
+            nodeCount = 1;
+        }
+
+        double complexityScore = (edgeCount * 2.0) / nodeCount;
+
+        graph.setComplexityScore(complexityScore);
+
+        KnowledgeGraph updatedGraph =
+                knowledgeGraphRepository.save(graph);
+
+        eventPublisher.publishEvent(
+                new GraphComplexityEvent(updatedGraph));
+
+        return updatedGraph;
     }
+
 }
