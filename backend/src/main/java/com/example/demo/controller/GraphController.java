@@ -142,21 +142,11 @@ public class GraphController {
         } else {
             log.setOwnerId(0L);
         }
-
-
         activityLogRepository.save(log);
-
-
-
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedGraph);
     }
-
-
-
-
-
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> updateGraph(
