@@ -1,28 +1,34 @@
 package com.example.demo.controller;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.service.InsightService;
+
 @RestController
 @RequestMapping("/api/insights")
+@CrossOrigin(origins = "*")
 public class InsightController {
 
-    public InsightController() {
+    private final InsightService insightService;
+
+    public InsightController(InsightService insightService) {
+        this.insightService = insightService;
     }
 
+    // ============================================
+    // GET : /api/insights/stats
+    // Returns Platform Statistics
+    // ============================================
     @GetMapping("/stats")
-    public ResponseEntity<Map<String, Object>> getPlatformStats() {
+    public ResponseEntity<Map<String, Object>> getPlatformStatistics() {
 
-        Map<String, Object> stats = new HashMap<>();
+        Map<String, Object> statistics =
+                insightService.getPlatformStats();
 
-        stats.put("totalGraphs", 0);
-        stats.put("totalUsers", 0);
-        stats.put("publicGraphs", 0);
-        stats.put("activeCollaborations", 0);
-
-        return ResponseEntity.ok(stats);
+        return ResponseEntity.ok(statistics);
     }
+
 }

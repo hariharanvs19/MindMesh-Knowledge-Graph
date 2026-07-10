@@ -1,16 +1,14 @@
 package com.example.demo.controller;
 
-import java.util.List;
-
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.demo.entity.CollaborationInvite;
+import com.example.demo.entity.CollaborationInvite.InviteStatus;
 import com.example.demo.service.CollaborationService;
 
 @RestController
 @RequestMapping("/api/collab")
+@CrossOrigin(origins = "*")
 public class CollaborationController {
 
     private final CollaborationService collaborationService;
@@ -19,98 +17,43 @@ public class CollaborationController {
         this.collaborationService = collaborationService;
     }
 
-    /**
-     * Send Collaboration Invite
-     */
-    @PostMapping("/invite")
-    public ResponseEntity<CollaborationInvite> sendInvite(
-            @RequestBody CollaborationInvite invite) {
-
-        CollaborationInvite savedInvite =
-                collaborationService.sendInvite(invite);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedInvite);
-    }
-
-    /**
-     * Respond to Invitation
-     */
+    // Respond to Collaboration Invite
     @PostMapping("/respond")
-    public ResponseEntity<CollaborationInvite> respondInvitation(
-            @RequestParam Long inviteId,
-            @RequestParam String status) {
+    public ResponseEntity<String> respondToInvite(
+            @RequestBody RespondInviteRequest request) {
 
-        CollaborationInvite invite =
-                collaborationService.respondToInvite(inviteId, status);
+        collaborationService.respondToInvite(
+                request.getInviteId(),
+                request.getStatus());
 
-        return ResponseEntity.ok(invite);
+        return ResponseEntity.ok("Invitation response updated successfully.");
     }
 
-    /**
-     * Get Invitations Received
-     */
-    @GetMapping("/received/{receiverId}")
-    public ResponseEntity<List<CollaborationInvite>> getReceivedInvites(
-            @PathVariable Long receiverId) {
+    // ==========================
+    // Request DTO
+    // ==========================
+    public static class RespondInviteRequest {
 
-        return ResponseEntity.ok(
-                collaborationService.getReceivedInvites(receiverId));
-    }
+        private Long inviteId;
+        private InviteStatus status;
 
-    /**
-     * Get Invitations Sent
-     */
-    @GetMapping("/sent/{senderId}")
-    public ResponseEntity<List<CollaborationInvite>> getSentInvites(
-            @PathVariable Long senderId) {
+        public RespondInviteRequest() {
+        }
 
-        return ResponseEntity.ok(
-                collaborationService.getSentInvites(senderId));
-    }
+        public Long getInviteId() {
+            return inviteId;
+        }
 
-    /**
-     * Get Invitations for Graph
-     */
-    @GetMapping("/graph/{graphId}")
-    public ResponseEntity<List<CollaborationInvite>> getGraphInvites(
-            @PathVariable Long graphId) {
+        public void setInviteId(Long inviteId) {
+            this.inviteId = inviteId;
+        }
 
-        return ResponseEntity.ok(
-                collaborationService.getGraphInvites(graphId));
-    }
+        public InviteStatus getStatus() {
+            return status;
+        }
 
-    /**
-     * Get Invitation By Id
-     */
-    @GetMapping("/{inviteId}")
-    public ResponseEntity<CollaborationInvite> getInviteById(
-            @PathVariable Long inviteId) {
-
-        return ResponseEntity.ok(
-                collaborationService.getInviteById(inviteId));
-    }
-
-    /**
-     * Get Invitations By Status
-     */
-    @GetMapping("/status/{status}")
-    public ResponseEntity<List<CollaborationInvite>> getInvitesByStatus(
-            @PathVariable String status) {
-
-        return ResponseEntity.ok(
-                collaborationService.getInvitesByStatus(status));
-    }
-
-    /**
-     * Delete Invitation
-     */
-    @DeleteMapping("/{inviteId}")
-    public ResponseEntity<String> deleteInvite(
-            @PathVariable Long inviteId) {
-
-        collaborationService.deleteInvite(inviteId);
-
-        return ResponseEntity.ok("Collaboration invite deleted successfully");
+        public void setStatus(InviteStatus status) {
+            this.status = status;
+        }
     }
 }

@@ -2,37 +2,43 @@ package com.example.demo.controller;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.example.demo.dto.EdgeDto;
-import com.example.demo.entity.SematicEdge;
-import com.example.demo.service.EdgeService;
+import com.example.demo.entity.SemanticEdge;
+import com.example.demo.repository.SemanticEdgeRepository;
 
 @RestController
 @RequestMapping("/api/edges")
+@CrossOrigin(origins = "*")
 public class EdgeController {
 
-    private final EdgeService edgeService;
+    private final SemanticEdgeRepository semanticEdgeRepository;
 
-    public EdgeController(EdgeService edgeService) {
-        this.edgeService = edgeService;
+    public EdgeController(SemanticEdgeRepository semanticEdgeRepository) {
+        this.semanticEdgeRepository = semanticEdgeRepository;
     }
 
-    @PostMapping
-    public ResponseEntity<SematicEdge> createEdge(@RequestBody EdgeDto dto) {
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(edgeService.createEdge(dto));
-    }
-
+    // GET : Retrieve all edges of a graph
     @GetMapping("/graph/{graphId}")
-    public ResponseEntity<List<SematicEdge>> getEdgesByGraph(
+    public ResponseEntity<List<SemanticEdge>> getEdgesByGraph(
             @PathVariable Long graphId) {
 
-        return ResponseEntity.ok(
-                edgeService.getEdgesByGraph(graphId));
+        List<SemanticEdge> edges =
+                semanticEdgeRepository.findAllByGraphId(graphId);
+
+        return ResponseEntity.ok(edges);
     }
+
+    // POST : Create a new edge
+    @PostMapping
+    public ResponseEntity<SemanticEdge> createEdge(
+            @RequestBody SemanticEdge edge) {
+
+        SemanticEdge savedEdge =
+                semanticEdgeRepository.save(edge);
+
+        return ResponseEntity.ok(savedEdge);
+    }
+
 }
