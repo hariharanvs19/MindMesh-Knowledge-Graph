@@ -205,16 +205,8 @@ public class GraphController {
 
 
         activityLogRepository.save(log);
-
-
-
         return ResponseEntity.ok(savedGraph);
     }
-
-
-
-
-
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(
@@ -254,33 +246,19 @@ public class GraphController {
         return ResponseEntity.ok(
                 "KnowledgeGraph deleted successfully.");
     }
-
-
-
-
-
     @PostMapping("/{id}/calculate-complexity")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> calculateComplexity(
             @PathVariable Long id) {
-
-
         return ResponseEntity.ok(
                 graphOrchestratorService.calculateComplexity(id)
         );
     }
-
-
-
-
-
     @GetMapping("/activity")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<ActivityLog>> getUserActivities(
             @RequestParam Long ownerId) {
-
-
-        return ResponseEntity.ok(
+                return ResponseEntity.ok(
                 activityLogRepository
                 .findAllByOwnerIdOrderByTimestampDesc(ownerId)
         );
