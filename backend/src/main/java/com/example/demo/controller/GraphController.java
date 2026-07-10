@@ -42,7 +42,6 @@ public class GraphController {
 
 
 
-    // GET ALL
     @GetMapping
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
@@ -54,12 +53,10 @@ public class GraphController {
 
 
 
-    // SEARCH
     @GetMapping("/search")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> searchGraphs(
             @RequestParam String query) {
-
 
         return ResponseEntity.ok(
                 knowledgeGraphRepository
@@ -70,29 +67,23 @@ public class GraphController {
 
 
 
-    // PUBLIC GRAPHS
     @GetMapping("/public")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<Page<KnowledgeGraph>> publicGraphs(
-
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
-
         return ResponseEntity.ok(
                 knowledgeGraphRepository
-                .findAllPublicGraphs(
-                        PageRequest.of(page, size))
+                .findAllPublicGraphs(PageRequest.of(page, size))
         );
     }
 
 
 
-    // USER GRAPHS
     @GetMapping("/my")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<Page<KnowledgeGraph>> myGraphs(
-
             @RequestParam Long ownerId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
@@ -108,7 +99,7 @@ public class GraphController {
 
 
 
-    // GET BY ID
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<KnowledgeGraph> getGraph(
@@ -128,7 +119,7 @@ public class GraphController {
 
 
 
-    // CREATE
+
     @PostMapping
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> createGraph(
@@ -144,7 +135,14 @@ public class GraphController {
 
         log.setType("CREATE");
         log.setTargetTitle(savedGraph.getTitle());
-        log.setOwnerId(savedGraph.getOwner().getId());
+
+
+        if(savedGraph.getOwner() != null) {
+            log.setOwnerId(savedGraph.getOwner().getId());
+        } else {
+            log.setOwnerId(0L);
+        }
+
 
         activityLogRepository.save(log);
 
@@ -158,7 +156,7 @@ public class GraphController {
 
 
 
-    // UPDATE
+
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> updateGraph(
@@ -166,6 +164,7 @@ public class GraphController {
             @PathVariable Long id,
 
             @Valid @RequestBody KnowledgeGraph updatedGraph) {
+
 
 
         KnowledgeGraph existingGraph =
@@ -176,9 +175,14 @@ public class GraphController {
 
 
 
-        existingGraph.setTitle(updatedGraph.getTitle());
-        existingGraph.setDescription(updatedGraph.getDescription());
-        existingGraph.setIsPublic(updatedGraph.getIsPublic());
+        existingGraph.setTitle(
+                updatedGraph.getTitle());
+
+        existingGraph.setDescription(
+                updatedGraph.getDescription());
+
+        existingGraph.setIsPublic(
+                updatedGraph.getIsPublic());
 
 
 
@@ -191,7 +195,14 @@ public class GraphController {
 
         log.setType("UPDATE");
         log.setTargetTitle(savedGraph.getTitle());
-        log.setOwnerId(savedGraph.getOwner().getId());
+
+
+        if(savedGraph.getOwner() != null) {
+            log.setOwnerId(savedGraph.getOwner().getId());
+        } else {
+            log.setOwnerId(0L);
+        }
+
 
         activityLogRepository.save(log);
 
@@ -203,12 +214,12 @@ public class GraphController {
 
 
 
-    // DELETE
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(
-
             @PathVariable Long id) {
+
 
 
         KnowledgeGraph graph =
@@ -223,7 +234,14 @@ public class GraphController {
 
         log.setType("DELETE");
         log.setTargetTitle(graph.getTitle());
-        log.setOwnerId(graph.getOwner().getId());
+
+
+        if(graph.getOwner() != null) {
+            log.setOwnerId(graph.getOwner().getId());
+        } else {
+            log.setOwnerId(0L);
+        }
+
 
         activityLogRepository.save(log);
 
@@ -240,11 +258,10 @@ public class GraphController {
 
 
 
-    // COMPLEXITY CALCULATION
+
     @PostMapping("/{id}/calculate-complexity")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> calculateComplexity(
-
             @PathVariable Long id) {
 
 
@@ -257,11 +274,9 @@ public class GraphController {
 
 
 
-    // USER ACTIVITY
     @GetMapping("/activity")
     @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<ActivityLog>> getUserActivities(
-
             @RequestParam Long ownerId) {
 
 
@@ -275,7 +290,6 @@ public class GraphController {
 
 
 
-    // ALL ACTIVITY
     @GetMapping("/activity/all")
     @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<List<ActivityLog>> getAllActivities() {
