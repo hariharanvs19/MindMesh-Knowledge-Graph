@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.dto.EdgeDto;
-import com.example.demo.entity.Edge;
+import com.example.demo.entity.SematicEdge;
 import com.example.demo.service.EdgeService;
 
 @RestController
@@ -21,7 +21,7 @@ public class EdgeController {
     }
 
     @PostMapping
-    public ResponseEntity<Edge> createEdge(@RequestBody EdgeDto dto) {
+    public ResponseEntity<SematicEdge> createEdge(@RequestBody EdgeDto dto) {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -29,7 +29,7 @@ public class EdgeController {
     }
 
     @GetMapping("/graph/{graphId}")
-    public ResponseEntity<List<Edge>> getEdgesByGraph(
+    public ResponseEntity<List<SematicEdge>> getEdgesByGraph(
             @PathVariable Long graphId) {
 
         return ResponseEntity.ok(

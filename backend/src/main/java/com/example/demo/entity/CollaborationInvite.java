@@ -10,36 +10,49 @@ public class CollaborationInvite {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Graph
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "graph_id", nullable = false)
     private KnowledgeGraph graph;
 
-    // Sender
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sender_id", nullable = false)
     private SystemAccount sender;
 
-    // Receiver
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "receiver_id", nullable = false)
     private SystemAccount receiver;
 
-    // READ / WRITE
-    @Column(nullable = false, length = 20)
-    private String accessLevel;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "access_level", nullable = false)
+    private AccessLevel accessLevel;
 
-    // PENDING / ACCEPTED / REJECTED
-    @Column(nullable = false, length = 20)
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private InviteStatus status = InviteStatus.PENDING;
+
+    // Enum for Access Level
+    public enum AccessLevel {
+        READ,
+        WRITE
+    }
+
+    // Enum for Invite Status
+    public enum InviteStatus {
+        PENDING,
+        ACCEPTED,
+        REJECTED
+    }
 
     // Default Constructor
     public CollaborationInvite() {
     }
 
     // Parameterized Constructor
-    public CollaborationInvite(Long id, KnowledgeGraph graph, SystemAccount sender,
-                               SystemAccount receiver, String accessLevel, String status) {
+    public CollaborationInvite(Long id, KnowledgeGraph graph,
+                               SystemAccount sender,
+                               SystemAccount receiver,
+                               AccessLevel accessLevel,
+                               InviteStatus status) {
         this.id = id;
         this.graph = graph;
         this.sender = sender;
@@ -48,8 +61,7 @@ public class CollaborationInvite {
         this.status = status;
     }
 
-    // Getters & Setters
-
+    // Getter and Setter for id
     public Long getId() {
         return id;
     }
@@ -58,6 +70,7 @@ public class CollaborationInvite {
         this.id = id;
     }
 
+    // Getter and Setter for graph
     public KnowledgeGraph getGraph() {
         return graph;
     }
@@ -66,6 +79,7 @@ public class CollaborationInvite {
         this.graph = graph;
     }
 
+    // Getter and Setter for sender
     public SystemAccount getSender() {
         return sender;
     }
@@ -74,6 +88,7 @@ public class CollaborationInvite {
         this.sender = sender;
     }
 
+    // Getter and Setter for receiver
     public SystemAccount getReceiver() {
         return receiver;
     }
@@ -82,19 +97,30 @@ public class CollaborationInvite {
         this.receiver = receiver;
     }
 
-    public String getAccessLevel() {
+    // Getter and Setter for accessLevel
+    public AccessLevel getAccessLevel() {
         return accessLevel;
     }
 
-    public void setAccessLevel(String accessLevel) {
+    public void setAccessLevel(AccessLevel accessLevel) {
         this.accessLevel = accessLevel;
     }
 
-    public String getStatus() {
+    // Getter and Setter for status
+    public InviteStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(InviteStatus status) {
         this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "CollaborationInvite{" +
+                "id=" + id +
+                ", accessLevel=" + accessLevel +
+                ", status=" + status +
+                '}';
     }
 }

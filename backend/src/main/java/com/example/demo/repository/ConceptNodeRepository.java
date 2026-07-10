@@ -5,14 +5,14 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.example.demo.entity.Node;
+import com.example.demo.entity.ConceptNode;
 
 @Repository
-public interface ConceptNodeRepository extends JpaRepository<Node, Long> {
+public interface ConceptNodeRepository extends JpaRepository<ConceptNode, Long> {
 
-    List<Node> findByLabel(String label);
+    List<ConceptNode> findByLabel(String label);
 
-    List<Node> findByKnowledgeGraph_Id(Long knowledgeGraphId);
+    List<ConceptNode> findByKnowledgeGraph_Id(Long knowledgeGraphId);
 
     long countByKnowledgeGraph_Id(Long knowledgeGraphId);
 

@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.EdgeDto;
-import com.example.demo.entity.Edge;
+import com.example.demo.entity.SematicEdge;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.repository.SemanticEdgeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
@@ -26,7 +26,7 @@ public class EdgeService {
     }
 
     // Create Edge
-    public Edge createEdge(EdgeDto dto) {
+    public SematicEdge createEdge(EdgeDto dto) {
 
         // Check whether graph exists
         KnowledgeGraph graph = graphRepository.findById(dto.getGraphId())
@@ -40,7 +40,7 @@ public class EdgeService {
         nodeRepository.findById(dto.getTargetNodeId())
                 .orElseThrow(() -> new RuntimeException("Target Node not found"));
 
-        Edge edge = new Edge();
+        SematicEdge edge = new SematicEdge();
 
         edge.setKnowledgeGraph(graph);
         edge.setSourceNodeId(dto.getSourceNodeId());
@@ -51,7 +51,7 @@ public class EdgeService {
     }
 
     // Get all edges of a graph
-    public List<Edge> getEdgesByGraph(Long graphId) {
+    public List<SematicEdge> getEdgesByGraph(Long graphId) {
         return edgeRepository.findByKnowledgeGraph_Id(graphId);
     }
 

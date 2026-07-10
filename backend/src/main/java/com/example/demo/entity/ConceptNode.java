@@ -1,47 +1,161 @@
 package com.example.demo.entity;
 
-import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "nodes")
-public class Node {
+@Table(name = "concept_nodes")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+public class ConceptNode {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "graph_id", nullable = false)
+    @JsonIgnore
+    private KnowledgeGraph graph;
+
     @Column(nullable = false)
     private String label;
 
-    private Double xPosition;
-    private Double yPosition;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "content_type")
+    private ContentType contentType = ContentType.TEXT;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "knowledge_graph_id", nullable = false)
-    private KnowledgeGraph knowledgeGraph;
+    @Column(name = "raw_content", columnDefinition = "TEXT")
+    private String rawContent;
 
-    // Constructors
-    public Node() {}
+    @Column(name = "x_coordinate", nullable = false)
+    private Double xCoordinate;
 
-    public Node(String label, Double xPosition, Double yPosition, KnowledgeGraph knowledgeGraph) {
-        this.label = label;
-        this.xPosition = xPosition;
-        this.yPosition = yPosition;
-        this.knowledgeGraph = knowledgeGraph;
+    @Column(name = "y_coordinate", nullable = false)
+    private Double yCoordinate;
+
+    @Column(name = "color_hex", length = 7)
+    private String colorHex = "#2563eb";
+
+    // Enum
+    public enum ContentType {
+        TEXT,
+        IMAGE,
+        URL
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
+    // Default Constructor
+    public ConceptNode() {
+    }
 
-    public String getLabel() { return label; }
-    public void setLabel(String label) { this.label = label; }
+    // Parameterized Constructor
+    public ConceptNode(Long id, KnowledgeGraph graph, String label,
+                       ContentType contentType, String rawContent,
+                       Double xCoordinate, Double yCoordinate,
+                       String colorHex) {
+        this.id = id;
+        this.graph = graph;
+        this.label = label;
+        this.contentType = contentType;
+        this.rawContent = rawContent;
+        this.xCoordinate = xCoordinate;
+        this.yCoordinate = yCoordinate;
+        this.colorHex = colorHex;
+    }
 
-    public Double getXPosition() { return xPosition; }
-    public void setXPosition(Double xPosition) { this.xPosition = xPosition; }
+    // Getter and Setter for id
+    public Long getId() {
+        return id;
+    }
 
-    public Double getYPosition() { return yPosition; }
-    public void setYPosition(Double yPosition) { this.yPosition = yPosition; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public KnowledgeGraph getKnowledgeGraph() { return knowledgeGraph; }
-    public void setKnowledgeGraph(KnowledgeGraph knowledgeGraph) { this.knowledgeGraph = knowledgeGraph; }
+    // Getter and Setter for graph
+    public KnowledgeGraph getGraph() {
+        return graph;
+    }
+
+    public void setGraph(KnowledgeGraph graph) {
+        this.graph = graph;
+    }
+
+    // Getter and Setter for label
+    public String getLabel() {
+        return label;
+    }
+
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    // Getter and Setter for contentType
+    public ContentType getContentType() {
+        return contentType;
+    }
+
+    public void setContentType(ContentType contentType) {
+        this.contentType = contentType;
+    }
+
+    // Getter and Setter for rawContent
+    public String getRawContent() {
+        return rawContent;
+    }
+
+    public void setRawContent(String rawContent) {
+        this.rawContent = rawContent;
+    }
+
+    // Getter and Setter for xCoordinate
+    public Double getXCoordinate() {
+        return xCoordinate;
+    }
+
+    public void setXCoordinate(Double xCoordinate) {
+        this.xCoordinate = xCoordinate;
+    }
+
+    // Getter and Setter for yCoordinate
+    public Double getYCoordinate() {
+        return yCoordinate;
+    }
+
+    public void setYCoordinate(Double yCoordinate) {
+        this.yCoordinate = yCoordinate;
+    }
+
+    // Getter and Setter for colorHex
+    public String getColorHex() {
+        return colorHex;
+    }
+
+    public void setColorHex(String colorHex) {
+        this.colorHex = colorHex;
+    }
+
+    @Override
+    public String toString() {
+        return "ConceptNode{" +
+                "id=" + id +
+                ", label='" + label + '\'' +
+                ", contentType=" + contentType +
+                ", rawContent='" + rawContent + '\'' +
+                ", xCoordinate=" + xCoordinate +
+                ", yCoordinate=" + yCoordinate +
+                ", colorHex='" + colorHex + '\'' +
+                '}';
+    }
 }

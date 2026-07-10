@@ -7,72 +7,101 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "activity_logs")
 public class ActivityLog {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
-    @Column(nullable=false)
-    private Long graphId;
+    private Long id;
+
     @Column(nullable = false)
-    private Long userId;
-    @Column(nullable = false)
-    private String action;
-    @Column(nullable = false)
+    private String type;
+
+    @Column(name = "target_title")
+    private String targetTitle;
+
+    @Column(name = "owner_id")
+    private Long ownerId;
+
+    @Column(name = "timestamp")
     private LocalDateTime timestamp;
-    @Column(nullable = false)
-    private String details;
+
+    // Default Constructor
+    public ActivityLog() {
+    }
+
+    // Parameterized Constructor
+    public ActivityLog(Long id, String type, String targetTitle,
+                       Long ownerId, LocalDateTime timestamp) {
+        this.id = id;
+        this.type = type;
+        this.targetTitle = targetTitle;
+        this.ownerId = ownerId;
+        this.timestamp = timestamp;
+    }
+
+    @PrePersist
+    public void onCreate() {
+        this.timestamp = LocalDateTime.now();
+    }
+
+    // Getter and Setter for id
     public Long getId() {
-        return Id;
+        return id;
     }
+
     public void setId(Long id) {
-        Id = id;
+        this.id = id;
     }
-    public Long getGraphId() {
-        return graphId;
+
+    // Getter and Setter for type
+    public String getType() {
+        return type;
     }
-    public void setGraphId(Long graphId) {
-        this.graphId = graphId;
+
+    public void setType(String type) {
+        this.type = type;
     }
-    public Long getUserId() {
-        return userId;
+
+    // Getter and Setter for targetTitle
+    public String getTargetTitle() {
+        return targetTitle;
     }
-    public void setUserId(Long userId) {
-        this.userId = userId;
+
+    public void setTargetTitle(String targetTitle) {
+        this.targetTitle = targetTitle;
     }
-    public String getAction() {
-        return action;
+
+    // Getter and Setter for ownerId
+    public Long getOwnerId() {
+        return ownerId;
     }
-    public void setAction(String action) {
-        this.action = action;
+
+    public void setOwnerId(Long ownerId) {
+        this.ownerId = ownerId;
     }
+
+    // Getter and Setter for timestamp
     public LocalDateTime getTimestamp() {
         return timestamp;
     }
+
     public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
-    public String getDetails() {
-        return details;
-    }
-    public void setDetails(String details) {
-        this.details = details;
-    }
-    public ActivityLog(Long id, Long graphId, Long userId, String action, LocalDateTime timestamp, String details) {
-        Id = id;
-        this.graphId = graphId;
-        this.userId = userId;
-        this.action = action;
-        this.timestamp = timestamp;
-        this.details = details;
-    }
-    public ActivityLog(){
-        
-    }
-    
 
-    
+    @Override
+    public String toString() {
+        return "ActivityLog{" +
+                "id=" + id +
+                ", type='" + type + '\'' +
+                ", targetTitle='" + targetTitle + '\'' +
+                ", ownerId=" + ownerId +
+                ", timestamp=" + timestamp +
+                '}';
+    }
 }
