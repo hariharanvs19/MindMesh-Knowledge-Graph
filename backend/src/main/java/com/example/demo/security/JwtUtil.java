@@ -1,25 +1,38 @@
 package com.example.demo.security;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
+
+import javax.crypto.SecretKey;
 
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 
 
 @Component
 public class JwtUtil {
 
 
-    // t23: Secret key should be private
-    private final String SECRET_KEY = 
-            "mindmesh-secret-key-123456789";
+    // t23: Secret key is private
+    private final String SECRET_KEY =
+            "mindmesh-secret-key-123456789-must-be-long-enough";
 
 
-    private final long EXPIRATION_TIME = 
+    private final long EXPIRATION_TIME =
             1000 * 60 * 60;
+
+
+
+    private SecretKey getSigningKey() {
+
+        return Keys.hmacShaKeyFor(
+                SECRET_KEY.getBytes(StandardCharsets.UTF_8)
+        );
+    }
 
 
 
@@ -39,8 +52,8 @@ public class JwtUtil {
                                 + EXPIRATION_TIME))
 
                 .signWith(
-                        SignatureAlgorithm.HS256,
-                        SECRET_KEY)
+                        getSigningKey(),
+                        SignatureAlgorithm.HS256)
 
                 .compact();
     }
@@ -51,14 +64,15 @@ public class JwtUtil {
     // Validate JWT Token
     public boolean validateToken(String token) {
 
-
         try {
 
-            Jwts.parser()
+            Jwts.parserBuilder()
 
-                .setSigningKey(SECRET_KEY)
+                    .setSigningKey(getSigningKey())
 
-                .parseClaimsJws(token);
+                    .build()
+
+                    .parseClaimsJws(token);
 
 
             return true;
@@ -68,6 +82,7 @@ public class JwtUtil {
 
             return false;
         }
+
     }
 
 
@@ -79,9 +94,11 @@ public class JwtUtil {
 
 
         Claims claims =
-                Jwts.parser()
+                Jwts.parserBuilder()
 
-                .setSigningKey(SECRET_KEY)
+                .setSigningKey(getSigningKey())
+
+                .build()
 
                 .parseClaimsJws(token)
 
@@ -92,6 +109,5 @@ public class JwtUtil {
         return claims.getSubject();
 
     }
-
 
 }
