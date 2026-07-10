@@ -1,7 +1,11 @@
 package com.example.demo.controller;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.entity.CollaborationInvite.InviteStatus;
 import com.example.demo.service.CollaborationService;
@@ -17,43 +21,20 @@ public class CollaborationController {
         this.collaborationService = collaborationService;
     }
 
-    // Respond to Collaboration Invite
-    @PostMapping("/respond")
+    // ======================================================
+    // GET : /api/collab/respond
+    // Respond to a collaboration invite
+    // Example:
+    // /api/collab/respond?inviteId=1&status=ACCEPTED
+    // ======================================================
+    @GetMapping("/respond")
     public ResponseEntity<String> respondToInvite(
-            @RequestBody RespondInviteRequest request) {
+            @RequestParam Long inviteId,
+            @RequestParam InviteStatus status) {
 
-        collaborationService.respondToInvite(
-                request.getInviteId(),
-                request.getStatus());
+        collaborationService.respondToInvite(inviteId, status);
 
         return ResponseEntity.ok("Invitation response updated successfully.");
     }
 
-    // ==========================
-    // Request DTO
-    // ==========================
-    public static class RespondInviteRequest {
-
-        private Long inviteId;
-        private InviteStatus status;
-
-        public RespondInviteRequest() {
-        }
-
-        public Long getInviteId() {
-            return inviteId;
-        }
-
-        public void setInviteId(Long inviteId) {
-            this.inviteId = inviteId;
-        }
-
-        public InviteStatus getStatus() {
-            return status;
-        }
-
-        public void setStatus(InviteStatus status) {
-            this.status = status;
-        }
-    }
 }
