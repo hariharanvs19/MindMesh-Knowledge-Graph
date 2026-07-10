@@ -39,10 +39,10 @@ public class KnowledgeGraph {
     @JoinColumn(name = "owner_id", nullable = false)
     private SystemAccount owner;
 
-    @Column(name = "is_public")
+    @Column(name = "is_public", nullable = false)
     private Boolean isPublic = false;
 
-    @Column(name = "complexity_score")
+    @Column(name = "complexity_score", nullable = false)
     private Double complexityScore = 0.0;
 
     @Column(name = "created_at")
@@ -54,9 +54,11 @@ public class KnowledgeGraph {
     @OneToMany(mappedBy = "graph", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<SemanticEdge> edges;
 
+
     // Default Constructor
     public KnowledgeGraph() {
     }
+
 
     // Parameterized Constructor
     public KnowledgeGraph(Long id, String title, String description,
@@ -64,6 +66,7 @@ public class KnowledgeGraph {
                           Double complexityScore, LocalDateTime createdAt,
                           List<ConceptNode> nodes,
                           List<SemanticEdge> edges) {
+
         this.id = id;
         this.title = title;
         this.description = description;
@@ -75,12 +78,13 @@ public class KnowledgeGraph {
         this.edges = edges;
     }
 
+
     @PrePersist
     public void onCreate() {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Getter and Setter for id
+
     public Long getId() {
         return id;
     }
@@ -89,7 +93,7 @@ public class KnowledgeGraph {
         this.id = id;
     }
 
-    // Getter and Setter for title
+
     public String getTitle() {
         return title;
     }
@@ -98,7 +102,7 @@ public class KnowledgeGraph {
         this.title = title;
     }
 
-    // Getter and Setter for description
+
     public String getDescription() {
         return description;
     }
@@ -107,7 +111,7 @@ public class KnowledgeGraph {
         this.description = description;
     }
 
-    // Getter and Setter for owner
+
     public SystemAccount getOwner() {
         return owner;
     }
@@ -116,7 +120,7 @@ public class KnowledgeGraph {
         this.owner = owner;
     }
 
-    // Getter and Setter for isPublic
+
     public Boolean getIsPublic() {
         return isPublic;
     }
@@ -125,7 +129,7 @@ public class KnowledgeGraph {
         this.isPublic = isPublic;
     }
 
-    // Getter and Setter for complexityScore
+
     public Double getComplexityScore() {
         return complexityScore;
     }
@@ -134,7 +138,7 @@ public class KnowledgeGraph {
         this.complexityScore = complexityScore;
     }
 
-    // Getter and Setter for createdAt
+
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -143,7 +147,7 @@ public class KnowledgeGraph {
         this.createdAt = createdAt;
     }
 
-    // Getter and Setter for nodes
+
     public List<ConceptNode> getNodes() {
         return nodes;
     }
@@ -152,7 +156,7 @@ public class KnowledgeGraph {
         this.nodes = nodes;
     }
 
-    // Getter and Setter for edges
+
     public List<SemanticEdge> getEdges() {
         return edges;
     }
@@ -160,6 +164,7 @@ public class KnowledgeGraph {
     public void setEdges(List<SemanticEdge> edges) {
         this.edges = edges;
     }
+
 
     @Override
     public String toString() {
