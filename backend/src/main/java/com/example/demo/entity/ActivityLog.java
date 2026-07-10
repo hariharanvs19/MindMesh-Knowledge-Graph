@@ -21,13 +21,13 @@ public class ActivityLog {
     @Column(nullable = false)
     private String type;
 
-    @Column(name = "target_title")
+    @Column(nullable = false)
     private String targetTitle;
 
-    @Column(name = "owner_id")
+    @Column(nullable = false)
     private Long ownerId;
 
-    @Column(name = "timestamp")
+    @Column(nullable = false)
     private LocalDateTime timestamp;
 
     // Default Constructor
