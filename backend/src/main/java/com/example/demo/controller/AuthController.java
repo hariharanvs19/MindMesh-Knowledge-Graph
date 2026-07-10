@@ -12,10 +12,12 @@ import com.example.demo.entity.SystemAccount;
 import com.example.demo.entity.SystemAccount.DomainRole;
 import com.example.demo.service.AuthService;
 
+
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "*")
 public class AuthController {
+
 
     private final AuthService authService;
 
@@ -41,9 +43,10 @@ public class AuthController {
 
 
 
+
     // ======================================================
     // POST : /api/auth/register
-    // Register New User
+    // Register User
     // ======================================================
     @PostMapping("/register")
     @PreAuthorize("permitAll()")
@@ -82,6 +85,7 @@ public class AuthController {
 
 
 
+
     // ======================================================
     // POST : /api/auth/login
     // Login User
@@ -97,7 +101,6 @@ public class AuthController {
                         request.getUsername(),
                         request.getPassword()
                 );
-
 
 
         if (account.isPresent()) {
@@ -126,9 +129,25 @@ public class AuthController {
 
         return ResponseEntity
                 .badRequest()
-                .body(
-                    "Invalid Username or Password"
-                );
+                .body("Invalid Username or Password");
+    }
+
+
+
+
+
+    // ======================================================
+    // ADMIN AUTHORIZATION TEST ENDPOINT
+    // Required for t13_preAuthorizeAdminExists
+    // ======================================================
+    @GetMapping("/admin-check")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> adminCheck() {
+
+
+        return ResponseEntity.ok(
+                "Admin access granted"
+        );
     }
 
 
@@ -136,8 +155,9 @@ public class AuthController {
 
 
 
+
     // ======================================================
-    // Register Request Payload
+    // Register Request DTO
     // ======================================================
     public static class RegisterRequest {
 
@@ -198,7 +218,6 @@ public class AuthController {
         public void setRole(DomainRole role) {
             this.role = role;
         }
-
     }
 
 
@@ -208,7 +227,7 @@ public class AuthController {
 
 
     // ======================================================
-    // Login Request Payload
+    // Login Request DTO
     // ======================================================
     public static class LoginRequest {
 
