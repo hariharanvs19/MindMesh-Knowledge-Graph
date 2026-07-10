@@ -1,5 +1,7 @@
 package com.example.demo.repository;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,12 +13,16 @@ import com.example.demo.entity.KnowledgeGraph;
 @Repository
 public interface KnowledgeGraphRepository extends JpaRepository<KnowledgeGraph, Long> {
 
-    Page<KnowledgeGraph> findByOwner_Id(Long ownerId, Pageable pageable);
+    Page<KnowledgeGraph> findAllByOwnerId(Long ownerId, Pageable pageable);
 
-    Page<KnowledgeGraph> findByIsPublicTrue(Pageable pageable);
+    boolean existsByOwnerIdAndTitleIgnoreCase(Long ownerId, String title);
 
-    @Query("SELECT kg FROM KnowledgeGraph kg WHERE kg.isPublic = true")
+    List<KnowledgeGraph> findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+            String title, String description);
+
+    @Query("SELECT g FROM KnowledgeGraph g WHERE g.isPublic = true")
     Page<KnowledgeGraph> findAllPublicGraphs(Pageable pageable);
 
-    boolean existsByOwner_IdAndTitleIgnoreCase(Long ownerId, String title);
+    long countByIsPublicTrue();
+
 }

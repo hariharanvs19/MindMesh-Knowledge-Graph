@@ -5,19 +5,11 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.example.demo.entity.SematicEdge;
+import com.example.demo.entity.SemanticEdge;
 
 @Repository
-public interface SemanticEdgeRepository extends JpaRepository<SematicEdge, Long> {
+public interface SemanticEdgeRepository extends JpaRepository<SemanticEdge, Long> {
 
-    List<SematicEdge> findByKnowledgeGraph_Id(Long knowledgeGraphId);
-
-    List<SematicEdge> findBySourceNodeId(Long sourceNodeId);
-
-    List<SematicEdge> findByTargetNodeId(Long targetNodeId);
-
-    List<SematicEdge> findByRelationshipType(String relationshipType);
-
-    long countByKnowledgeGraph_Id(Long knowledgeGraphId);
+    List<SemanticEdge> findAllByGraphId(Long graphId);
 
 }
