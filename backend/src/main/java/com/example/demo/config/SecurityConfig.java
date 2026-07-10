@@ -13,28 +13,38 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
 
+    // BCrypt Password Encoder Bean
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
 
+    // Security Filter Chain
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
         http
+            // Disable CSRF for REST API
             .csrf(csrf -> csrf.disable())
 
+            // Enable CORS configuration from WebConfig
             .cors(cors -> {})
 
+            // Authorization rules
             .authorizeHttpRequests(auth -> auth
+
+                    // Public authentication APIs
                     .requestMatchers("/api/auth/**")
                     .permitAll()
 
+                    // Allow other APIs
+                    // Method level security handled by @PreAuthorize
                     .anyRequest()
                     .permitAll()
             );
+
 
         return http.build();
     }
