@@ -1,78 +1,88 @@
 package com.example.demo.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "system_account")
+@Table(name = "accounts")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class SystemAccount {
+
+    public enum DomainRole {
+        KNOWLEDGE_ARCHITECT,
+        RESEARCH_STRATEGIST,
+        VIEW_ANALYST
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 100)
+    @Column(nullable = false, unique = true, length = 50)
     private String username;
 
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+
+    @JsonIgnore
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    @Column(nullable = false)
-    private String role;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "domain_role", nullable = false)
+    private DomainRole domainRole;
 
-    @Column(nullable = false)
-    private String status;
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
 
-    // Default Constructor (Required by JPA)
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
+
+    // Default Constructor
     public SystemAccount() {
     }
 
-    // All-Arguments Constructor
-    public SystemAccount(Long id, String username, String passwordHash, String role, String status) {
+    // All-Args Constructor
+    public SystemAccount(Long id, String username, String email, String passwordHash, DomainRole domainRole, LocalDateTime createdAt) {
         this.id = id;
         this.username = username;
+        this.email = email;
         this.passwordHash = passwordHash;
-        this.role = role;
-        this.status = status;
+        this.domainRole = domainRole;
+        this.createdAt = createdAt;
     }
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
 
-    public String getUsername() {
-        return username;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+    public String getPasswordHash() { return passwordHash; }
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
 
-    public String getPasswordHash() {
-        return passwordHash;
-    }
+    public DomainRole getDomainRole() { return domainRole; }
+    public void setDomainRole(DomainRole domainRole) { this.domainRole = domainRole; }
 
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
+    @Override
+    public String toString() {
+        return "SystemAccount{" +
+                "id=" + id +
+                ", username='" + username + '\'' +
+                ", email='" + email + '\'' +
+                ", domainRole=" + domainRole +
+                ", createdAt=" + createdAt +
+                '}';
     }
 }
