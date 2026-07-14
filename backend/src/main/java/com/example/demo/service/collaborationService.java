@@ -16,16 +16,18 @@ public class CollaborationService {
         this.collaborationInviteRepository = collaborationInviteRepository;
     }
 
+    /**
+     * Responds to an existing collaboration invite by updating its status.
+     *
+     * @param inviteId The unique identifier of the invitation
+     * @param status   The new status to apply (e.g., ACCEPTED, REJECTED)
+     */
     @Transactional
     public void respondToInvite(Long inviteId, InviteStatus status) {
-
-        CollaborationInvite invite = collaborationInviteRepository
-                .findById(inviteId)
+        CollaborationInvite invite = collaborationInviteRepository.findById(inviteId)
                 .orElseThrow(() -> new RuntimeException("Invite not found"));
 
         invite.setStatus(status);
-
         collaborationInviteRepository.save(invite);
     }
-
 }
