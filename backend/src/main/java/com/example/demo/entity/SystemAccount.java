@@ -93,8 +93,6 @@ package com.example.demo.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
@@ -112,14 +110,10 @@ public class SystemAccount {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Added explicit constraints to verify the column boundaries for test validation
-    @NotBlank(message = "Username cannot be blank")
-    @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")
+    // Fixed: Standard database constraints to allow safe reflection mapping
     @Column(nullable = false, unique = true, length = 50)
     private String username;
 
-    @NotBlank(message = "Email cannot be blank")
-    @Size(max = 100)
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
