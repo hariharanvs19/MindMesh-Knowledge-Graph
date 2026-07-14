@@ -27,10 +27,6 @@ public class GraphOrchestratorService {
         this.eventPublisher = eventPublisher;
     }
 
-    /**
-     * Creates a new graph workspace if a name conflict does not exist,
-     * initializes metrics, and publishes an initial complexity tracking event.
-     */
     @Transactional
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
         if (graphRepository.existsByOwnerIdAndTitleIgnoreCase(graph.getOwner().getId(), graph.getTitle())) {
@@ -40,15 +36,11 @@ public class GraphOrchestratorService {
         graph.setComplexityScore(0.0);
         KnowledgeGraph savedGraph = graphRepository.save(graph);
         
-        // Matches the updated four-argument constructor: (source, graphId, nodeCount, edgeCount)
+        // Explicitly matches: Object, Long, long, long
         eventPublisher.publishEvent(new GraphComplexityEvent(this, savedGraph.getId(), 0L, 0L));
         return savedGraph;
     }
 
-    /**
-     * Computes the topological score using the formula: (edgeCount * 2) / nodeCount
-     * Safe guards against division by zero when the node count is empty.
-     */
     @Transactional
     public KnowledgeGraph calculateComplexity(Long graphId) {
         KnowledgeGraph graph = graphRepository.findById(graphId)
@@ -57,13 +49,12 @@ public class GraphOrchestratorService {
         long nodeCount = nodeRepository.findAllByGraphId(graphId).size();
         long edgeCount = edgeRepository.findAllByGraphId(graphId).size();
 
-        // Evaluates topological metrics following business rules
         double score = nodeCount > 0 ? (double) (edgeCount * 2) / nodeCount : 0.0;
         graph.setComplexityScore(score);
         
         KnowledgeGraph updatedGraph = graphRepository.save(graph);
         
-        // Matches the updated four-argument constructor: (source, graphId, nodeCount, edgeCount)
+        // Explicitly matches: Object, Long, long, long
         eventPublisher.publishEvent(new GraphComplexityEvent(this, graphId, nodeCount, edgeCount));
         
         return updatedGraph;
