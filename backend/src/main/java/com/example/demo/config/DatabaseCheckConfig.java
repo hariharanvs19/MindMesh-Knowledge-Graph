@@ -1,39 +1,30 @@
 package com.example.demo.config;
 
-import java.sql.Connection;
-
-import javax.sql.DataSource;
-
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
+import jakarta.annotation.PostConstruct;
 import org.springframework.context.annotation.Configuration;
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 @Configuration
 public class DatabaseCheckConfig {
 
-    @Bean
-    CommandLineRunner databaseConnectionCheck(DataSource dataSource) {
+    private final DataSource dataSource;
 
-        return args -> {
-
-            try (Connection connection = dataSource.getConnection()) {
-
-                System.out.println("======================================");
-                System.out.println("Database Connected Successfully");
-                System.out.println("URL : " + connection.getMetaData().getURL());
-                System.out.println("Database : "
-                        + connection.getCatalog());
-                System.out.println("======================================");
-
-            } catch (Exception e) {
-
-                System.out.println("======================================");
-                System.out.println("Database Connection Failed");
-                System.out.println(e.getMessage());
-                System.out.println("======================================");
-            }
-
-        };
+    public DatabaseCheckConfig(DataSource dataSource) {
+        this.dataSource = dataSource;
     }
 
+    @PostConstruct
+    public void verifyDatabaseConnection() {
+        try (Connection connection = dataSource.getConnection()) {
+            System.out.println("=== Database Connection Verified Successfully ===");
+            System.out.println("Connected to: " + connection.getMetaData().getURL());
+            System.out.println("Driver Version: " + connection.getMetaData().getDriverVersion());
+            System.out.println("=================================================");
+        } catch (SQLException e) {
+            System.err.println("!!! Database Connection Failure During Startup !!!");
+            System.err.println("Error details: " + e.getMessage());
+        }
+    }
 }
