@@ -1,62 +1,44 @@
 package com.example.demo.service;
 
-import java.util.Optional;
-
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-
 import com.example.demo.entity.SystemAccount;
 import com.example.demo.entity.SystemAccount.DomainRole;
 import com.example.demo.repository.SystemAccountRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.Optional;
 
 @Service
 public class AuthService {
 
-    private final SystemAccountRepository systemAccountRepository;
+    private final SystemAccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(SystemAccountRepository systemAccountRepository,
-                       PasswordEncoder passwordEncoder) {
-        this.systemAccountRepository = systemAccountRepository;
+    public AuthService(SystemAccountRepository accountRepository, PasswordEncoder passwordEncoder) {
+        this.accountRepository = accountRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Register a new user
-    public SystemAccount register(String username,
-                                  String email,
-                                  String password,
-                                  DomainRole role) {
-
-        if (systemAccountRepository.findByUsername(username).isPresent()) {
+    @Transactional
+    public SystemAccount register(String username, String email, String password, DomainRole role) {
+        if (accountRepository.findByUsername(username).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
-
+        
+        String encodedPassword = passwordEncoder.encode(password);
+        
         SystemAccount account = new SystemAccount();
         account.setUsername(username);
         account.setEmail(email);
-        account.setPasswordHash(passwordEncoder.encode(password));
+        account.setPasswordHash(encodedPassword);
         account.setDomainRole(role);
-
-        return systemAccountRepository.save(account);
+        
+        return accountRepository.save(account);
     }
 
-    // Login
-    public Optional<SystemAccount> login(String username,
-                                         String password) {
-
-        Optional<SystemAccount> account =
-                systemAccountRepository.findByUsername(username);
-
-        if (account.isPresent()) {
-
-            if (passwordEncoder.matches(password,
-                    account.get().getPasswordHash())) {
-
-                return account;
-            }
-        }
-
-        return Optional.empty();
+    @Transactional(readOnly = true)
+    public Optional<SystemAccount> login(String username, String password) {
+        return accountRepository.findByUsername(username)
+                .filter(account -> passwordEncoder.matches(password, account.getPasswordHash()));
     }
-
 }

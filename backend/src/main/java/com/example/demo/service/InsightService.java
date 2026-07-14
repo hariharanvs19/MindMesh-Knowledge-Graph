@@ -1,62 +1,49 @@
 package com.example.demo.service;
 
+import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.repository.KnowledgeGraphRepository;
+import com.example.demo.repository.SystemAccountRepository;
+import com.example.demo.repository.ConceptNodeRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.SystemAccountRepository;
-
 @Service
 public class InsightService {
 
-    private final KnowledgeGraphRepository knowledgeGraphRepository;
-    private final SystemAccountRepository systemAccountRepository;
+    private final KnowledgeGraphRepository graphRepository;
+    private final SystemAccountRepository accountRepository;
+    private final ConceptNodeRepository nodeRepository;
 
-    public InsightService(KnowledgeGraphRepository knowledgeGraphRepository,
-                          SystemAccountRepository systemAccountRepository) {
-
-        this.knowledgeGraphRepository = knowledgeGraphRepository;
-        this.systemAccountRepository = systemAccountRepository;
+    public InsightService(KnowledgeGraphRepository graphRepository,
+                          SystemAccountRepository accountRepository,
+                          ConceptNodeRepository nodeRepository) {
+        this.graphRepository = graphRepository;
+        this.accountRepository = accountRepository;
+        this.nodeRepository = nodeRepository;
     }
 
     @Transactional(readOnly = true)
     public Map<String, Object> getPlatformStats() {
+        long totalGraphs = graphRepository.count();
+        long totalUsers = accountRepository.count();
+        long publicGraphs = graphRepository.countByIsPublicTrue();
+
+        List<KnowledgeGraph> allGraphs = graphRepository.findAll();
+        double sumComplexity = 0.0;
+        long totalNodes = 0;
+
+        for (KnowledgeGraph g : allGraphs) {
+            sumComplexity += g.getComplexityScore();
+            totalNodes += nodeRepository.findAllByGraphId(g.getId()).size();
+        }
+
+        double avgComplexity = totalGraphs > 0 ? sumComplexity / totalGraphs : 0.0;
+        double networkDensity = totalGraphs > 0 ? (double) totalNodes / totalGraphs : 0.0;
 
         Map<String, Object> stats = new HashMap<>();
-
-        // Total graphs
-        long totalGraphs = knowledgeGraphRepository.count();
-
-        // Total users
-        long totalUsers = systemAccountRepository.count();
-
-        // Public graphs
-        long publicGraphs = knowledgeGraphRepository.countByIsPublicTrue();
-
-        // Fetch all graphs
-        List<KnowledgeGraph> graphs = knowledgeGraphRepository.findAll();
-
-        // Average Complexity
-        double avgComplexity = graphs.stream()
-                .mapToDouble(g -> g.getComplexityScore() == null ? 0.0 : g.getComplexityScore())
-                .average()
-                .orElse(0.0);
-
-        // Total Nodes
-        long totalNodes = graphs.stream()
-                .mapToLong(g -> g.getNodes() == null ? 0 : g.getNodes().size())
-                .sum();
-
-        // Network Density
-        double networkDensity = totalGraphs == 0
-                ? 0.0
-                : (double) totalNodes / totalGraphs;
-
         stats.put("totalGraphs", totalGraphs);
         stats.put("totalUsers", totalUsers);
         stats.put("publicGraphs", publicGraphs);
