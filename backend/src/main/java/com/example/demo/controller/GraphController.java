@@ -157,13 +157,13 @@ public class GraphController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST', 'KNOWLEDGE_ARCHITECT')")
+    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST', 'KNOWLEDGE_ARCHITECT')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
         return ResponseEntity.ok(graphRepository.findAll());
     }
 
     @GetMapping("/search")
-    @PreAuthorize("hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
+    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> searchGraphs(@RequestParam String query) {
         List<KnowledgeGraph> results = graphRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query);
         return ResponseEntity.ok(results);
@@ -175,13 +175,13 @@ public class GraphController {
     }
 
     @GetMapping("/my")
-    @PreAuthorize("hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
+    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
     public ResponseEntity<Page<KnowledgeGraph>> getMyGraphs(@RequestParam Long userId, Pageable pageable) {
         return ResponseEntity.ok(graphRepository.findAllByOwnerId(userId, pageable));
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
+    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")
     public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
@@ -189,7 +189,7 @@ public class GraphController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST') or hasRole('KNOWLEDGE_ARCHITECT')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST') or hasRole('KNOWLEDGE_ARCHITECT')")
     public ResponseEntity<KnowledgeGraph> createGraph(@Valid @RequestBody KnowledgeGraph graph) {
         KnowledgeGraph createdGraph = graphOrchestratorService.createGraph(graph);
 
@@ -199,12 +199,11 @@ public class GraphController {
         log.setOwnerId(createdGraph.getOwner().getId());
         activityLogRepository.save(log);
 
-        // Fixed: Explicit status 201 Created mapping
         return new ResponseEntity<>(createdGraph, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> updateGraph(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
         KnowledgeGraph graph = graphRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
@@ -225,14 +224,14 @@ public class GraphController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
         graphOrchestratorService.deleteGraph(id);
         return ResponseEntity.ok("KnowledgeGraph deleted successfully.");
     }
 
     @PostMapping("/{id}/calculate-complexity")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> calculateComplexity(@PathVariable Long id) {
         KnowledgeGraph updatedGraph = graphOrchestratorService.calculateComplexity(id);
         return ResponseEntity.ok(updatedGraph);
