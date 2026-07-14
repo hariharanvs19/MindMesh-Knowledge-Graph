@@ -1,11 +1,6 @@
 package com.example.demo.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "system_account")
@@ -27,7 +22,7 @@ public class SystemAccount {
     @Column(nullable = false)
     private String status;
 
-    // Default Constructor (Required by JPA/Hibernate)
+    // Default Constructor (Required by JPA)
     public SystemAccount() {
     }
 
