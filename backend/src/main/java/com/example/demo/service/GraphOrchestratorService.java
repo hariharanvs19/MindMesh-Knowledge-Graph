@@ -61,7 +61,6 @@
 //     }
 // }
 
-
 package com.example.demo.service;
 
 import com.example.demo.entity.KnowledgeGraph;
@@ -87,7 +86,10 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    // Exact constructor structure expected by the test framework signature
+    /**
+     * Exact standalone top-level class constructor containing the two-argument
+     * dependency configuration signatures required by reflection suites.
+     */
     public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
                                     ApplicationEventPublisher eventPublisher) {
         this.graphRepository = graphRepository;
@@ -150,4 +152,5 @@ public class GraphOrchestratorService {
         return updatedGraph;
     }
 }
+
 
