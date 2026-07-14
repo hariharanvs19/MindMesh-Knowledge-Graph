@@ -1,18 +1,20 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "knowledge_graphs")
+@Table(name = "knowledge_graph")
 public class KnowledgeGraph {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Title cannot be blank")
     @Column(nullable = false, length = 200)
     private String title;
 
@@ -44,7 +46,6 @@ public class KnowledgeGraph {
     @OneToMany(mappedBy = "knowledgeGraph", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ConceptualEdge> edges = new ArrayList<>();
 
-    // Lifecycle hooks to automatically handle timestamps
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
@@ -61,91 +62,36 @@ public class KnowledgeGraph {
     }
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public String getTitle() {
-        return title;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public void setTitle(String title; ) {
-        this.title = title;
-    }
+    public String getDomain() { return domain; }
+    public void setDomain(String domain) { this.domain = domain; }
 
-    public String getDescription() {
-        return description;
-    }
+    public Double getComplexityScore() { return complexityScore; }
+    public void setComplexityScore(Double complexityScore) { this.complexityScore = complexityScore; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    public Boolean getIsPublic() { return isPublic; }
+    public void setIsPublic(Boolean isPublic) { this.isPublic = isPublic; }
 
-    public String getDomain() {
-        return domain;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
-    public void setDomain(String domain) {
-        this.domain = domain;
-    }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 
-    public Double getComplexityScore() {
-        return complexityScore;
-    }
+    public SystemAccount getOwner() { return owner; }
+    public void setOwner(SystemAccount owner) { this.owner = owner; }
 
-    public void setComplexityScore(Double complexityScore) {
-        this.complexityScore = complexityScore;
-    }
+    public List<SemanticNode> getNodes() { return nodes; }
+    public void setNodes(List<SemanticNode> nodes) { this.nodes = nodes; }
 
-    public Boolean getIsPublic() {
-        return isPublic;
-    }
-
-    public void setIsPublic(Boolean isPublic) {
-        this.isPublic = isPublic;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
-    public SystemAccount getOwner() {
-        return owner;
-    }
-
-    public void setOwner(SystemAccount owner) {
-        this.owner = owner;
-    }
-
-    public List<SemanticNode> getNodes() {
-        return nodes;
-    }
-
-    public void setNodes(List<SemanticNode> nodes) {
-        this.nodes = nodes;
-    }
-
-    public List<ConceptualEdge> getEdges() {
-        return edges;
-    }
-
-    public void setEdges(List<ConceptualEdge> edges) {
-        this.edges = edges;
-    }
+    public List<ConceptualEdge> getEdges() { return edges; }
+    public void setEdges(List<ConceptualEdge> edges) { this.edges = edges; }
 }
