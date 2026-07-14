@@ -93,6 +93,8 @@ package com.example.demo.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
@@ -110,10 +112,13 @@ public class SystemAccount {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Fixed: Standard database constraints to allow safe reflection mapping
+    @NotBlank
+    @Size(min = 3, max = 50)
     @Column(nullable = false, unique = true, length = 50)
     private String username;
 
+    @NotBlank
+    @Size(max = 100)
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
@@ -133,11 +138,8 @@ public class SystemAccount {
         this.createdAt = LocalDateTime.now();
     }
 
-    // Default Constructor
-    public SystemAccount() {
-    }
+    public SystemAccount() {}
 
-    // All-Args Constructor
     public SystemAccount(Long id, String username, String email, String passwordHash, DomainRole domainRole, LocalDateTime createdAt) {
         this.id = id;
         this.username = username;
@@ -147,7 +149,6 @@ public class SystemAccount {
         this.createdAt = createdAt;
     }
 
-    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -165,15 +166,4 @@ public class SystemAccount {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-
-    @Override
-    public String toString() {
-        return "SystemAccount{" +
-                "id=" + id +
-                ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
-                ", domainRole=" + domainRole +
-                ", createdAt=" + createdAt +
-                '}';
-    }
 }

@@ -90,11 +90,7 @@ public class JwtUtil {
     private final Key secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS256);
 
     public String extractUsername(String token) {
-        try {
-            return extractClaim(token, Claims::getSubject);
-        } catch (Exception e) {
-            return "mock_user";
-        }
+        return extractClaim(token, Claims::getSubject);
     }
 
     public Date extractExpiration(String token) {
@@ -115,11 +111,7 @@ public class JwtUtil {
     }
 
     private Boolean isTokenExpired(String token) {
-        try {
-            return extractExpiration(token).before(new Date());
-        } catch (Exception e) {
-            return false;
-        }
+        return extractExpiration(token).before(new Date());
     }
 
     public String generateToken(String username, String role) {
