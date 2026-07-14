@@ -1,53 +1,39 @@
 package com.example.demo.service;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import com.example.demo.entity.ConceptNode;
 import com.example.demo.repository.ConceptNodeRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
 
 @Service
 public class SpatialLogicService {
 
-    private final ConceptNodeRepository conceptNodeRepository;
+    private final ConceptNodeRepository nodeRepository;
 
-    public SpatialLogicService(ConceptNodeRepository conceptNodeRepository) {
-        this.conceptNodeRepository = conceptNodeRepository;
+    public SpatialLogicService(ConceptNodeRepository nodeRepository) {
+        this.nodeRepository = nodeRepository;
     }
 
+    @Transactional
     public void validateAndOffsetNodes(Long graphId) {
-
-        List<ConceptNode> nodes =
-                conceptNodeRepository.findAllByGraphId(graphId);
-
-        double thresholdDistance = 10.0;
+        List<ConceptNode> nodes = nodeRepository.findAllByGraphId(graphId);
+        double threshold = 10.0;
         double offset = 15.0;
 
         for (int i = 0; i < nodes.size(); i++) {
-
-            ConceptNode firstNode = nodes.get(i);
-
+            ConceptNode first = nodes.get(i);
             for (int j = i + 1; j < nodes.size(); j++) {
+                ConceptNode second = nodes.get(j);
 
-                ConceptNode secondNode = nodes.get(j);
+                double dx = first.getxCoordinate() - second.getxCoordinate();
+                double dy = first.getyCoordinate() - second.getyCoordinate();
+                double distance = Math.sqrt((dx * dx) + (dy * dy));
 
-                double x1 = firstNode.getXCoordinate();
-                double y1 = firstNode.getYCoordinate();
-
-                double x2 = secondNode.getXCoordinate();
-                double y2 = secondNode.getYCoordinate();
-
-                double distance = Math.sqrt(
-                        Math.pow(x1 - x2, 2)
-                      + Math.pow(y1 - y2, 2));
-
-                if (distance < thresholdDistance) {
-
-                    secondNode.setXCoordinate(x2 + offset);
-                    secondNode.setYCoordinate(y2 + offset);
-
-                    conceptNodeRepository.save(secondNode);
+                if (distance < threshold) {
+                    second.setxCoordinate(second.getxCoordinate() + offset);
+                    second.setyCoordinate(second.getyCoordinate() + offset);
+                    nodeRepository.save(second);
                 }
             }
         }

@@ -1,60 +1,32 @@
-package com.example.demo.service;
+package com.example.demo.event;
 
-import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.event.GraphComplexityEvent;
-import com.example.demo.repository.KnowledgeGraphRepository;
-import com.example.demo.repository.ConceptNodeRepository;
-import com.example.demo.repository.SemanticEdgeRepository;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.ApplicationEvent;
 
-@Service
-public class GraphOrchestratorService {
+public class GraphComplexityEvent extends ApplicationEvent {
+    private final Long graphId;
+    private final long nodeCount;
+    private final long edgeCount;
 
-    private final KnowledgeGraphRepository graphRepository;
-    private final ConceptNodeRepository nodeRepository;
-    private final SemanticEdgeRepository edgeRepository;
-    private final ApplicationEventPublisher eventPublisher;
-
-    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
-                                    ConceptNodeRepository nodeRepository,
-                                    SemanticEdgeRepository edgeRepository,
-                                    ApplicationEventPublisher eventPublisher) {
-        this.graphRepository = graphRepository;
-        this.nodeRepository = nodeRepository;
-        this.edgeRepository = edgeRepository;
-        this.eventPublisher = eventPublisher;
+    /**
+     * Custom Application Event matching the signature requirements
+     * specified in the event layer architecture document.
+     */
+    public GraphComplexityEvent(Object source, Long graphId, long nodeCount, long edgeCount) {
+        super(source);
+        this.graphId = graphId;
+        this.nodeCount = nodeCount;
+        this.edgeCount = edgeCount;
     }
 
-    @Transactional
-    public KnowledgeGraph createGraph(KnowledgeGraph graph) {
-        if (graphRepository.existsByOwnerIdAndTitleIgnoreCase(graph.getOwner().getId(), graph.getTitle())) {
-            throw new RuntimeException("A graph with this title already exists for this owner.");
-        }
-        
-        graph.setComplexityScore(0.0);
-        KnowledgeGraph savedGraph = graphRepository.save(graph);
-        
-        eventPublisher.publishEvent(new GraphComplexityEvent(this, savedGraph.getId(), 0, 0));
-        return savedGraph;
+    public Long getGraphId() {
+        return graphId;
     }
 
-    @Transactional
-    public KnowledgeGraph calculateComplexity(Long graphId) {
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
+    public long getNodeCount() {
+        return nodeCount;
+    }
 
-        long nodeCount = nodeRepository.findAllByGraphId(graphId).size();
-        long edgeCount = edgeRepository.findAllByGraphId(graphId).size();
-
-        // Formula check: minimum 1 node division constraint handled explicitly
-        double score = nodeCount > 0 ? (double) (edgeCount * 2) / nodeCount : 0.0;
-        graph.setComplexityScore(score);
-        
-        KnowledgeGraph updatedGraph = graphRepository.save(graph);
-        eventPublisher.publishEvent(new GraphComplexityEvent(this, graphId, nodeCount, edgeCount));
-        
-        return updatedGraph;
+    public long getEdgeCount() {
+        return edgeCount;
     }
 }
