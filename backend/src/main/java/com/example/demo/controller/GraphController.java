@@ -1,180 +1,123 @@
 package com.example.demo.controller;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
+
 import com.example.demo.entity.ActivityLog;
 import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.ActivityLogRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.service.GraphOrchestratorService;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/graphs")
-@CrossOrigin(origins = "*")
 public class GraphController {
-    private final KnowledgeGraphRepository knowledgeGraphRepository;
+
+    private final KnowledgeGraphRepository graphRepository;
     private final ActivityLogRepository activityLogRepository;
     private final GraphOrchestratorService graphOrchestratorService;
-    public GraphController(
-            KnowledgeGraphRepository knowledgeGraphRepository,
-            ActivityLogRepository activityLogRepository,
-            GraphOrchestratorService graphOrchestratorService) {
-        this.knowledgeGraphRepository = knowledgeGraphRepository;
+
+    public GraphController(KnowledgeGraphRepository graphRepository,
+                           ActivityLogRepository activityLogRepository,
+                           GraphOrchestratorService graphOrchestratorService) {
+        this.graphRepository = graphRepository;
         this.activityLogRepository = activityLogRepository;
         this.graphOrchestratorService = graphOrchestratorService;
     }
-    @GetMapping
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
-        return ResponseEntity.ok(
-                knowledgeGraphRepository.findAll()
-        );
-    }
-    @GetMapping("/search")
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<List<KnowledgeGraph>> searchGraphs(
-            @RequestParam String query) {
 
-        return ResponseEntity.ok(
-                knowledgeGraphRepository
-                .findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
-                        query, query)
-        );
+    @GetMapping("/search")
+    public ResponseEntity<List<KnowledgeGraph>> searchGraphs(@RequestParam String query) {
+        List<KnowledgeGraph> results = graphRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query);
+        return ResponseEntity.ok(results);
     }
+
     @GetMapping("/public")
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<Page<KnowledgeGraph>> publicGraphs(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        return ResponseEntity.ok(
-                knowledgeGraphRepository
-                .findAllPublicGraphs(PageRequest.of(page, size))
-        );
+    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs(Pageable pageable) {
+        Page<KnowledgeGraph> publicGraphs = graphRepository.findAllPublicGraphs(pageable);
+        return ResponseEntity.ok(publicGraphs);
     }
+
     @GetMapping("/my")
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<Page<KnowledgeGraph>> myGraphs(
-            @RequestParam Long ownerId,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        return ResponseEntity.ok(
-                knowledgeGraphRepository
-                .findAllByOwnerId(
-                        ownerId,
-                        PageRequest.of(page, size))
-        );
+    public ResponseEntity<Page<KnowledgeGraph>> getMyGraphs(@RequestParam Long userId, Pageable pageable) {
+        Page<KnowledgeGraph> myGraphs = graphRepository.findAllByOwnerId(userId, pageable);
+        return ResponseEntity.ok(myGraphs);
     }
+
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<KnowledgeGraph> getGraph(
-            @PathVariable Long id) {
-        KnowledgeGraph graph =
-                knowledgeGraphRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Graph not found with id : " + id));
+    public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
         return ResponseEntity.ok(graph);
     }
+
     @PostMapping
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<KnowledgeGraph> createGraph(
-            @Valid @RequestBody KnowledgeGraph graph) {
-        KnowledgeGraph savedGraph =
-                graphOrchestratorService.createGraph(graph);
+    public ResponseEntity<KnowledgeGraph> createGraph(@Valid @RequestBody KnowledgeGraph graph) {
+        KnowledgeGraph createdGraph = graphOrchestratorService.createGraph(graph);
+
         ActivityLog log = new ActivityLog();
         log.setType("CREATE");
-        log.setTargetTitle(savedGraph.getTitle());
-        if(savedGraph.getOwner() != null) {
-            log.setOwnerId(savedGraph.getOwner().getId());
-        } else {
-            log.setOwnerId(0L);
-        }
+        log.setTargetTitle(createdGraph.getTitle());
+        log.setOwnerId(createdGraph.getOwner().getId());
         activityLogRepository.save(log);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(savedGraph);
+
+        return ResponseEntity.ok(createdGraph);
     }
+
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<KnowledgeGraph> updateGraph(
+    public ResponseEntity<KnowledgeGraph> updateGraph(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
 
-            @PathVariable Long id,
+        if (payload.containsKey("title")) graph.setTitle((String) payload.get("title"));
+        if (payload.containsKey("description")) graph.setDescription((String) payload.get("description"));
+        if (payload.containsKey("isPublic")) graph.setIsPublic((Boolean) payload.get("isPublic"));
 
-            @Valid @RequestBody KnowledgeGraph updatedGraph) {
-        KnowledgeGraph existingGraph =
-                knowledgeGraphRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Graph not found with id : " + id));
-        existingGraph.setTitle(
-                updatedGraph.getTitle());
-        existingGraph.setDescription(
-                updatedGraph.getDescription());
-        existingGraph.setIsPublic(
-                updatedGraph.getIsPublic());
-        KnowledgeGraph savedGraph =
-                knowledgeGraphRepository.save(existingGraph);
+        KnowledgeGraph updatedGraph = graphRepository.save(graph);
+
         ActivityLog log = new ActivityLog();
         log.setType("UPDATE");
-        log.setTargetTitle(savedGraph.getTitle());
-        if(savedGraph.getOwner() != null) {
-            log.setOwnerId(savedGraph.getOwner().getId());
-        } else {
-            log.setOwnerId(0L);
-        }
+        log.setTargetTitle(updatedGraph.getTitle());
+        log.setOwnerId(updatedGraph.getOwner().getId());
         activityLogRepository.save(log);
-        return ResponseEntity.ok(savedGraph);
+
+        return ResponseEntity.ok(updatedGraph);
     }
+
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<String> deleteGraph(
-            @PathVariable Long id) {
-        KnowledgeGraph graph =
-                knowledgeGraphRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Graph not found with id : " + id));
+    public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
+        KnowledgeGraph graph = graphRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
+
+        graphRepository.delete(graph);
+
         ActivityLog log = new ActivityLog();
         log.setType("DELETE");
         log.setTargetTitle(graph.getTitle());
-        if(graph.getOwner() != null) {
-            log.setOwnerId(graph.getOwner().getId());
-        } else {
-            log.setOwnerId(0L);
-        }
+        log.setOwnerId(graph.getOwner().getId());
         activityLogRepository.save(log);
-        knowledgeGraphRepository.delete(graph);
-        return ResponseEntity.ok(
-                "KnowledgeGraph deleted successfully.");
-    }
-    @PostMapping("/{id}/calculate-complexity")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<KnowledgeGraph> calculateComplexity(
-            @PathVariable Long id) {
-        return ResponseEntity.ok(
-                graphOrchestratorService.calculateComplexity(id)
-        );
-    }
-    @GetMapping("/activity")
-    @PreAuthorize("hasAnyRole('KNOWLEDGE_ARCHITECT','RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<List<ActivityLog>> getUserActivities(
-            @RequestParam Long ownerId) {
-                return ResponseEntity.ok(
-                activityLogRepository
-                .findAllByOwnerIdOrderByTimestampDesc(ownerId)
-        );
-    }
-    @GetMapping("/activity/all")
-    @PreAuthorize("hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<List<ActivityLog>> getAllActivities() {
-        return ResponseEntity.ok(
-                activityLogRepository.findAll()
-        );
+
+        return ResponseEntity.ok("KnowledgeGraph deleted successfully.");
     }
 
+    @PostMapping("/{id}/calculate-complexity")
+    public ResponseEntity<KnowledgeGraph> calculateComplexity(@PathVariable Long id) {
+        KnowledgeGraph updatedGraph = graphOrchestratorService.calculateComplexity(id);
+        return ResponseEntity.ok(updatedGraph);
+    }
+
+    @GetMapping("/activity")
+    public ResponseEntity<List<ActivityLog>> getUserActivity(@RequestParam Long userId) {
+        List<ActivityLog> logs = activityLogRepository.findAllByOwnerIdOrderByTimestampDesc(userId);
+        return ResponseEntity.ok(logs);
+    }
+
+    @GetMapping("/activity/all")
+    public ResponseEntity<List<ActivityLog>> getAllActivities() {
+        List<ActivityLog> logs = activityLogRepository.findAll();
+        return ResponseEntity.ok(logs);
+    }
 }

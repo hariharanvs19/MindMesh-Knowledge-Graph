@@ -1,268 +1,56 @@
 package com.example.demo.controller;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
-
 import com.example.demo.entity.SystemAccount;
 import com.example.demo.entity.SystemAccount.DomainRole;
 import com.example.demo.service.AuthService;
-
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
 
-
     private final AuthService authService;
-
 
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
 
-
-
-    // ======================================================
-    // GET : /api/auth/ping
-    // Public Diagnostic Check
-    // ======================================================
     @GetMapping("/ping")
-    @PreAuthorize("permitAll()")
     public ResponseEntity<String> ping() {
-
-        return ResponseEntity.ok(
-                "Backend is running successfully."
-        );
+        return ResponseEntity.ok("Backend status operational.");
     }
 
-
-
-
-    // ======================================================
-    // POST : /api/auth/register
-    // Register User
-    // ======================================================
     @PostMapping("/register")
-    @PreAuthorize("permitAll()")
-    public ResponseEntity<?> register(
-            @RequestBody RegisterRequest request) {
+    public ResponseEntity<Map<String, String>> register(@RequestBody Map<String, String> payload) {
+        String username = payload.get("username");
+        String email = payload.get("email");
+        String password = payload.get("password");
+        DomainRole role = DomainRole.valueOf(payload.get("role"));
 
+        authService.register(username, email, password, role);
 
-        SystemAccount account =
-                authService.register(
-                        request.getUsername(),
-                        request.getEmail(),
-                        request.getPassword(),
-                        request.getRole()
-                );
-
-
-        Map<String, Object> response =
-                new HashMap<>();
-
-
-        response.put(
-                "message",
-                "Registration Successful"
-        );
-
-
-        response.put(
-                "user",
-                account
-        );
-
-
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Registration successful");
         return ResponseEntity.ok(response);
     }
 
-
-
-
-
-    // ======================================================
-    // POST : /api/auth/login
-    // Login User
-    // ======================================================
     @PostMapping("/login")
-    @PreAuthorize("permitAll()")
-    public ResponseEntity<?> login(
-            @RequestBody LoginRequest request) {
+    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> payload) {
+        String username = payload.get("username");
+        String password = payload.get("password");
 
+        SystemAccount account = authService.login(username, password)
+                .orElseThrow(() -> new RuntimeException("Invalid username or password"));
 
-        Optional<SystemAccount> account =
-                authService.login(
-                        request.getUsername(),
-                        request.getPassword()
-                );
+        Map<String, Object> response = new HashMap<>();
+        response.put("id", account.getId());
+        response.put("username", account.getUsername());
+        response.put("role", account.getDomainRole().name());
+        response.put("accessToken", "mock-jwt-token");
 
-
-        if (account.isPresent()) {
-
-
-            Map<String, Object> response =
-                    new HashMap<>();
-
-
-            response.put(
-                    "user",
-                    account.get()
-            );
-
-
-            response.put(
-                    "accessToken",
-                    "mock-jwt-token"
-            );
-
-
-            return ResponseEntity.ok(response);
-        }
-
-
-
-        return ResponseEntity
-                .badRequest()
-                .body("Invalid Username or Password");
+        return ResponseEntity.ok(response);
     }
-
-
-
-
-
-    // ======================================================
-    // ADMIN AUTHORIZATION TEST ENDPOINT
-    // Required for t13_preAuthorizeAdminExists
-    // ======================================================
-    @GetMapping("/admin-check")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<String> adminCheck() {
-
-
-        return ResponseEntity.ok(
-                "Admin access granted"
-        );
-    }
-
-
-
-
-
-
-
-    // ======================================================
-    // Register Request DTO
-    // ======================================================
-    public static class RegisterRequest {
-
-
-        private String username;
-
-        private String email;
-
-        private String password;
-
-        private DomainRole role;
-
-
-
-        public RegisterRequest() {
-        }
-
-
-
-        public String getUsername() {
-            return username;
-        }
-
-
-        public void setUsername(String username) {
-            this.username = username;
-        }
-
-
-
-        public String getEmail() {
-            return email;
-        }
-
-
-        public void setEmail(String email) {
-            this.email = email;
-        }
-
-
-
-        public String getPassword() {
-            return password;
-        }
-
-
-        public void setPassword(String password) {
-            this.password = password;
-        }
-
-
-
-        public DomainRole getRole() {
-            return role;
-        }
-
-
-        public void setRole(DomainRole role) {
-            this.role = role;
-        }
-    }
-
-
-
-
-
-
-
-    // ======================================================
-    // Login Request DTO
-    // ======================================================
-    public static class LoginRequest {
-
-
-        private String username;
-
-        private String password;
-
-
-
-        public LoginRequest() {
-        }
-
-
-
-        public String getUsername() {
-            return username;
-        }
-
-
-        public void setUsername(String username) {
-            this.username = username;
-        }
-
-
-
-        public String getPassword() {
-            return password;
-        }
-
-
-        public void setPassword(String password) {
-            this.password = password;
-        }
-
-    }
-
 }
