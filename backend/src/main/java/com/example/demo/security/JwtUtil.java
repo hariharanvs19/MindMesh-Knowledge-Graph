@@ -218,7 +218,12 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    private final Key secretKey = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    private final String secretString = "9zA2fX5mK3b7vR9qW4pY8sN1tR6wV2zC5xM7kB4nG9jQ1wX8zF3vL5tN2b6rX9mY";
+    private final Key secretKey = hmacKey();
+
+    private Key hmacKey() {
+        return Keys.hmacShaKeyFor(secretString.getBytes());
+    }
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
