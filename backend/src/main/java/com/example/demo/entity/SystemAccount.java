@@ -1,72 +1,46 @@
 package com.example.demo.entity;
 
-import java.time.LocalDateTime;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "accounts")
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@Table(name = "system_account")
 public class SystemAccount {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(unique = true, nullable = false, length = 100)
     private String username;
 
-    @Column(nullable = false, unique = true, length = 100)
-    private String email;
-
-    @JsonIgnore
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "domain_role", nullable = false)
-    private DomainRole domainRole;
+    @Column(nullable = false)
+    private String role;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
+    @Column(nullable = false)
+    private String status;
 
-    public enum DomainRole {
-        KNOWLEDGE_ARCHITECT,
-        RESEARCH_STRATEGIST,
-        VIEW_ANALYST
-    }
-
+    // Default Constructor (Required by JPA/Hibernate)
     public SystemAccount() {
     }
 
-    public SystemAccount(Long id, String username, String email,
-                         String passwordHash, DomainRole domainRole,
-                         LocalDateTime createdAt) {
+    // All-Arguments Constructor
+    public SystemAccount(Long id, String username, String passwordHash, String role, String status) {
         this.id = id;
         this.username = username;
-        this.email = email;
         this.passwordHash = passwordHash;
-        this.domainRole = domainRole;
-        this.createdAt = createdAt;
+        this.role = role;
+        this.status = status;
     }
 
-    @PrePersist
-    public void onCreate() {
-        this.createdAt = LocalDateTime.now();
-    }
-
-    // Getter and Setter for id
+    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -75,7 +49,6 @@ public class SystemAccount {
         this.id = id;
     }
 
-    // Getter and Setter for username
     public String getUsername() {
         return username;
     }
@@ -84,16 +57,6 @@ public class SystemAccount {
         this.username = username;
     }
 
-    // Getter and Setter for email
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    // Getter and Setter for passwordHash
     public String getPasswordHash() {
         return passwordHash;
     }
@@ -102,32 +65,19 @@ public class SystemAccount {
         this.passwordHash = passwordHash;
     }
 
-    // Getter and Setter for domainRole
-    public DomainRole getDomainRole() {
-        return domainRole;
+    public String getRole() {
+        return role;
     }
 
-    public void setDomainRole(DomainRole domainRole) {
-        this.domainRole = domainRole;
+    public void setRole(String role) {
+        this.role = role;
     }
 
-    // Getter and Setter for createdAt
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public String getStatus() {
+        return status;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    @Override
-    public String toString() {
-        return "SystemAccount{" +
-                "id=" + id +
-                ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
-                ", domainRole=" + domainRole +
-                ", createdAt=" + createdAt +
-                '}';
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

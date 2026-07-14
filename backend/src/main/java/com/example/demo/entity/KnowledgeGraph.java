@@ -1,90 +1,66 @@
 package com.example.demo.entity;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "knowledge_graphs")
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class KnowledgeGraph {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 200)
     private String title;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 2000)
     private String description;
+
+    @Column(length = 100)
+    private String domain;
+
+    @Column(name = "complexity_score", nullable = false, columnDefinition = "DOUBLE DEFAULT 0.0")
+    private Double complexityScore = 0.0;
+
+    @Column(name = "is_public", nullable = false, columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean isPublic = false;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", nullable = false)
     private SystemAccount owner;
 
-    @Column(name = "is_public", nullable = false)
-    private Boolean isPublic = false;
+    @OneToMany(mappedBy = "knowledgeGraph", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SemanticNode> nodes = new ArrayList<>();
 
-    @Column(name = "complexity_score", nullable = false)
-    private Double complexityScore = 0.0;
+    @OneToMany(mappedBy = "knowledgeGraph", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ConceptualEdge> edges = new ArrayList<>();
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
+    // Lifecycle hooks to automatically handle timestamps
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
 
-    @OneToMany(mappedBy = "graph", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<ConceptNode> nodes;
-
-    @OneToMany(mappedBy = "graph", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<SemanticEdge> edges;
-
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
+    }
 
     // Default Constructor
     public KnowledgeGraph() {
     }
 
-
-    // Parameterized Constructor
-    public KnowledgeGraph(Long id, String title, String description,
-                          SystemAccount owner, Boolean isPublic,
-                          Double complexityScore, LocalDateTime createdAt,
-                          List<ConceptNode> nodes,
-                          List<SemanticEdge> edges) {
-
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.owner = owner;
-        this.isPublic = isPublic;
-        this.complexityScore = complexityScore;
-        this.createdAt = createdAt;
-        this.nodes = nodes;
-        this.edges = edges;
-    }
-
-
-    @PrePersist
-    public void onCreate() {
-        this.createdAt = LocalDateTime.now();
-    }
-
-
+    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -93,15 +69,13 @@ public class KnowledgeGraph {
         this.id = id;
     }
 
-
     public String getTitle() {
         return title;
     }
 
-    public void setTitle(String title) {
+    public void setTitle(String title; ) {
         this.title = title;
     }
-
 
     public String getDescription() {
         return description;
@@ -111,24 +85,13 @@ public class KnowledgeGraph {
         this.description = description;
     }
 
-
-    public SystemAccount getOwner() {
-        return owner;
+    public String getDomain() {
+        return domain;
     }
 
-    public void setOwner(SystemAccount owner) {
-        this.owner = owner;
+    public void setDomain(String domain) {
+        this.domain = domain;
     }
-
-
-    public Boolean getIsPublic() {
-        return isPublic;
-    }
-
-    public void setIsPublic(Boolean isPublic) {
-        this.isPublic = isPublic;
-    }
-
 
     public Double getComplexityScore() {
         return complexityScore;
@@ -138,6 +101,13 @@ public class KnowledgeGraph {
         this.complexityScore = complexityScore;
     }
 
+    public Boolean getIsPublic() {
+        return isPublic;
+    }
+
+    public void setIsPublic(Boolean isPublic) {
+        this.isPublic = isPublic;
+    }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
@@ -147,34 +117,35 @@ public class KnowledgeGraph {
         this.createdAt = createdAt;
     }
 
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 
-    public List<ConceptNode> getNodes() {
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public SystemAccount getOwner() {
+        return owner;
+    }
+
+    public void setOwner(SystemAccount owner) {
+        this.owner = owner;
+    }
+
+    public List<SemanticNode> getNodes() {
         return nodes;
     }
 
-    public void setNodes(List<ConceptNode> nodes) {
+    public void setNodes(List<SemanticNode> nodes) {
         this.nodes = nodes;
     }
 
-
-    public List<SemanticEdge> getEdges() {
+    public List<ConceptualEdge> getEdges() {
         return edges;
     }
 
-    public void setEdges(List<SemanticEdge> edges) {
+    public void setEdges(List<ConceptualEdge> edges) {
         this.edges = edges;
-    }
-
-
-    @Override
-    public String toString() {
-        return "KnowledgeGraph{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
-                ", isPublic=" + isPublic +
-                ", complexityScore=" + complexityScore +
-                ", createdAt=" + createdAt +
-                '}';
     }
 }
