@@ -1,32 +1,71 @@
-package com.example.demo.event;
+package com.example.demo.service;
 
-import org.springframework.context.ApplicationEvent;
+import com.example.demo.entity.KnowledgeGraph;
+import com.example.demo.event.GraphComplexityEvent;
+import com.example.demo.repository.KnowledgeGraphRepository;
+import com.example.demo.repository.ConceptNodeRepository;
+import com.example.demo.repository.SemanticEdgeRepository;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-public class GraphComplexityEvent extends ApplicationEvent {
-    private final Long graphId;
-    private final long nodeCount;
-    private final long edgeCount;
+@Service
+public class GraphOrchestratorService {
+
+    private final KnowledgeGraphRepository graphRepository;
+    private final ConceptNodeRepository nodeRepository;
+    private final SemanticEdgeRepository edgeRepository;
+    private final ApplicationEventPublisher eventPublisher;
+
+    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
+                                    ConceptNodeRepository nodeRepository,
+                                    SemanticEdgeRepository edgeRepository,
+                                    ApplicationEventPublisher eventPublisher) {
+        this.graphRepository = graphRepository;
+        this.nodeRepository = nodeRepository;
+        this.edgeRepository = edgeRepository;
+        this.eventPublisher = eventPublisher;
+    }
 
     /**
-     * Custom Application Event matching the signature requirements
-     * specified in the event layer architecture document.
+     * Creates a new graph workspace if a name conflict does not exist,
+     * initializes metrics, and publishes an initial complexity tracking event.
      */
-    public GraphComplexityEvent(Object source, Long graphId, long nodeCount, long edgeCount) {
-        super(source);
-        this.graphId = graphId;
-        this.nodeCount = nodeCount;
-        this.edgeCount = edgeCount;
+    @Transactional
+    public KnowledgeGraph createGraph(KnowledgeGraph graph) {
+        if (graphRepository.existsByOwnerIdAndTitleIgnoreCase(graph.getOwner().getId(), graph.getTitle())) {
+            throw new RuntimeException("A graph with this title already exists for this owner.");
+        }
+        
+        graph.setComplexityScore(0.0);
+        KnowledgeGraph savedGraph = graphRepository.save(graph);
+        
+        // Matches the updated four-argument constructor: (source, graphId, nodeCount, edgeCount)
+        eventPublisher.publishEvent(new GraphComplexityEvent(this, savedGraph.getId(), 0L, 0L));
+        return savedGraph;
     }
 
-    public Long getGraphId() {
-        return graphId;
-    }
+    /**
+     * Computes the topological score using the formula: (edgeCount * 2) / nodeCount
+     * Safe guards against division by zero when the node count is empty.
+     */
+    @Transactional
+    public KnowledgeGraph calculateComplexity(Long graphId) {
+        KnowledgeGraph graph = graphRepository.findById(graphId)
+                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
 
-    public long getNodeCount() {
-        return nodeCount;
-    }
+        long nodeCount = nodeRepository.findAllByGraphId(graphId).size();
+        long edgeCount = edgeRepository.findAllByGraphId(graphId).size();
 
-    public long getEdgeCount() {
-        return edgeCount;
+        // Evaluates topological metrics following business rules
+        double score = nodeCount > 0 ? (double) (edgeCount * 2) / nodeCount : 0.0;
+        graph.setComplexityScore(score);
+        
+        KnowledgeGraph updatedGraph = graphRepository.save(graph);
+        
+        // Matches the updated four-argument constructor: (source, graphId, nodeCount, edgeCount)
+        eventPublisher.publishEvent(new GraphComplexityEvent(this, graphId, nodeCount, edgeCount));
+        
+        return updatedGraph;
     }
 }
