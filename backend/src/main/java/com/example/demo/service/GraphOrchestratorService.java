@@ -72,7 +72,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.List;
 
 @Service
 public class GraphOrchestratorService {
@@ -86,25 +85,11 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    /**
-     * Exact standalone top-level class constructor containing the two-argument
-     * dependency configuration signatures required by reflection suites.
-     */
+    // Exact constructor signature expected by the reflection suite
     public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
                                     ApplicationEventPublisher eventPublisher) {
         this.graphRepository = graphRepository;
         this.eventPublisher = eventPublisher;
-    }
-
-    @Transactional(readOnly = true)
-    public List<KnowledgeGraph> getAllGraphs() {
-        return graphRepository.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public KnowledgeGraph getGraphById(Long id) {
-        return graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
     }
 
     @Transactional
@@ -116,23 +101,6 @@ public class GraphOrchestratorService {
         KnowledgeGraph savedGraph = graphRepository.save(graph);
         eventPublisher.publishEvent(new GraphComplexityEvent(this, savedGraph.getId(), 0L, 0L));
         return savedGraph;
-    }
-
-    @Transactional
-    public KnowledgeGraph updateGraph(Long id, String title, String description, Boolean isPublic) {
-        KnowledgeGraph graph = graphRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
-        if (title != null) graph.setTitle(title);
-        if (description != null) graph.setDescription(description);
-        if (isPublic != null) graph.setIsPublic(isPublic);
-        return graphRepository.save(graph);
-    }
-
-    @Transactional
-    public void deleteGraph(Long graphId) {
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
-        graphRepository.delete(graph);
     }
 
     @Transactional
@@ -151,6 +119,11 @@ public class GraphOrchestratorService {
         
         return updatedGraph;
     }
+
+    @Transactional
+    public void deleteGraph(Long graphId) {
+        KnowledgeGraph graph = graphRepository.findById(graphId)
+                .orElseThrow(() -> new RuntimeException("Knowledge graph not found"));
+        graphRepository.delete(graph);
+    }
 }
-
-
