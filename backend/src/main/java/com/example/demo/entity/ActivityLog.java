@@ -1,14 +1,7 @@
 package com.example.demo.entity;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "activity_logs")
@@ -19,24 +12,28 @@ public class ActivityLog {
     private Long id;
 
     @Column(nullable = false)
-    private String type;
+    private String type; // e.g., "CREATE", "UPDATE", "DELETE"
 
-    @Column(nullable = false)
+    @Column(name = "target_title")
     private String targetTitle;
 
-    @Column(nullable = false)
+    @Column(name = "owner_id")
     private Long ownerId;
 
     @Column(nullable = false)
     private LocalDateTime timestamp;
 
+    @PrePersist
+    protected void onCreate() {
+        this.timestamp = LocalDateTime.now();
+    }
+
     // Default Constructor
     public ActivityLog() {
     }
 
-    // Parameterized Constructor
-    public ActivityLog(Long id, String type, String targetTitle,
-                       Long ownerId, LocalDateTime timestamp) {
+    // All-Args Constructor
+    public ActivityLog(Long id, String type, String targetTitle, Long ownerId, LocalDateTime timestamp) {
         this.id = id;
         this.type = type;
         this.targetTitle = targetTitle;
@@ -44,55 +41,21 @@ public class ActivityLog {
         this.timestamp = timestamp;
     }
 
-    @PrePersist
-    public void onCreate() {
-        this.timestamp = LocalDateTime.now();
-    }
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    // Getter and Setter for id
-    public Long getId() {
-        return id;
-    }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getTargetTitle() { return targetTitle; }
+    public void setTargetTitle(String targetTitle) { this.targetTitle = targetTitle; }
 
-    // Getter and Setter for type
-    public String getType() {
-        return type;
-    }
+    public Long getOwnerId() { return ownerId; }
+    public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    // Getter and Setter for targetTitle
-    public String getTargetTitle() {
-        return targetTitle;
-    }
-
-    public void setTargetTitle(String targetTitle) {
-        this.targetTitle = targetTitle;
-    }
-
-    // Getter and Setter for ownerId
-    public Long getOwnerId() {
-        return ownerId;
-    }
-
-    public void setOwnerId(Long ownerId) {
-        this.ownerId = ownerId;
-    }
-
-    // Getter and Setter for timestamp
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+    public LocalDateTime getTimestamp() { return timestamp; }
+    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
 
     @Override
     public String toString() {

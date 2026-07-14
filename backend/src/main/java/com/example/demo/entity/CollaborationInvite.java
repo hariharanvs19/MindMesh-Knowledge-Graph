@@ -6,6 +6,17 @@ import jakarta.persistence.*;
 @Table(name = "collaboration_invites")
 public class CollaborationInvite {
 
+    public enum AccessLevel {
+        READ,
+        WRITE
+    }
+
+    public enum InviteStatus {
+        PENDING,
+        ACCEPTED,
+        REJECTED
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -30,90 +41,38 @@ public class CollaborationInvite {
     @Column(nullable = false)
     private InviteStatus status = InviteStatus.PENDING;
 
-    // Enum for Access Level
-    public enum AccessLevel {
-        READ,
-        WRITE
-    }
-
-    // Enum for Invite Status
-    public enum InviteStatus {
-        PENDING,
-        ACCEPTED,
-        REJECTED
-    }
-
     // Default Constructor
     public CollaborationInvite() {
     }
 
-    // Parameterized Constructor
-    public CollaborationInvite(Long id, KnowledgeGraph graph,
-                               SystemAccount sender,
-                               SystemAccount receiver,
-                               AccessLevel accessLevel,
-                               InviteStatus status) {
+    // All-Args Constructor
+    public CollaborationInvite(Long id, KnowledgeGraph graph, SystemAccount sender, SystemAccount receiver, AccessLevel accessLevel, InviteStatus status) {
         this.id = id;
         this.graph = graph;
         this.sender = sender;
         this.receiver = receiver;
         this.accessLevel = accessLevel;
-        this.status = status;
+        this.status = status != null ? status : InviteStatus.PENDING;
     }
 
-    // Getter and Setter for id
-    public Long getId() {
-        return id;
-    }
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public KnowledgeGraph getGraph() { return graph; }
+    public void setGraph(KnowledgeGraph graph) { this.graph = graph; }
 
-    // Getter and Setter for graph
-    public KnowledgeGraph getGraph() {
-        return graph;
-    }
+    public SystemAccount getSender() { return sender; }
+    public void setSender(SystemAccount sender) { this.sender = sender; }
 
-    public void setGraph(KnowledgeGraph graph) {
-        this.graph = graph;
-    }
+    public SystemAccount getReceiver() { return receiver; }
+    public void setReceiver(SystemAccount receiver) { this.receiver = receiver; }
 
-    // Getter and Setter for sender
-    public SystemAccount getSender() {
-        return sender;
-    }
+    public AccessLevel getAccessLevel() { return accessLevel; }
+    public void setAccessLevel(AccessLevel accessLevel) { this.accessLevel = accessLevel; }
 
-    public void setSender(SystemAccount sender) {
-        this.sender = sender;
-    }
-
-    // Getter and Setter for receiver
-    public SystemAccount getReceiver() {
-        return receiver;
-    }
-
-    public void setReceiver(SystemAccount receiver) {
-        this.receiver = receiver;
-    }
-
-    // Getter and Setter for accessLevel
-    public AccessLevel getAccessLevel() {
-        return accessLevel;
-    }
-
-    public void setAccessLevel(AccessLevel accessLevel) {
-        this.accessLevel = accessLevel;
-    }
-
-    // Getter and Setter for status
-    public InviteStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(InviteStatus status) {
-        this.status = status;
-    }
+    public InviteStatus getStatus() { return status; }
+    public void setStatus(InviteStatus status) { this.status = status; }
 
     @Override
     public String toString() {
