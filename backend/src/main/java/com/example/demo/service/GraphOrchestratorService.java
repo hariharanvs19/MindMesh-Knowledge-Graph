@@ -7,6 +7,7 @@ import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,6 +39,14 @@ public class GraphOrchestratorService {
     public List<KnowledgeGraph> getAllGraphs() {
         return graphRepository.findAll();
     }
+
+    // ******** ADDED ********
+    public List<KnowledgeGraph> getPublicGraphs() {
+        return graphRepository
+                .findAllPublicGraphs(Pageable.unpaged())
+                .getContent();
+    }
+    // ************************
 
     public KnowledgeGraph getGraphById(Long id) {
         return graphRepository.findById(id)
