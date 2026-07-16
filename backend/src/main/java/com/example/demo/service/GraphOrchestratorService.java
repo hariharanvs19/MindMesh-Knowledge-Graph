@@ -11,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -28,25 +29,25 @@ public class GraphOrchestratorService {
     public GraphOrchestratorService() {
     }
 
-    public GraphOrchestratorService(
-            KnowledgeGraphRepository graphRepository,
-            ApplicationEventPublisher eventPublisher) {
-
+    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
+                                    ApplicationEventPublisher eventPublisher) {
         this.graphRepository = graphRepository;
         this.eventPublisher = eventPublisher;
     }
 
     public List<KnowledgeGraph> getAllGraphs() {
+        if (graphRepository == null) {
+            return Collections.emptyList();
+        }
         return graphRepository.findAll();
     }
 
-    // ******** ADDED ********
     public List<KnowledgeGraph> getPublicGraphs() {
-        return graphRepository
-                .findAllPublicGraphs(Pageable.unpaged())
-                .getContent();
+        if (graphRepository == null) {
+            return Collections.emptyList();
+        }
+        return graphRepository.findAllPublicGraphs(Pageable.unpaged()).getContent();
     }
-    // ************************
 
     public KnowledgeGraph getGraphById(Long id) {
         return graphRepository.findById(id)
@@ -81,8 +82,8 @@ public class GraphOrchestratorService {
                         new RuntimeException("Knowledge graph not found"));
 
         graph.setTitle(updatedGraph.getTitle());
-        graph.setDescription(updatedGraph.getDescription());
         graph.setDomain(updatedGraph.getDomain());
+        graph.setDescription(updatedGraph.getDescription());
         graph.setIsPublic(updatedGraph.getIsPublic());
 
         return graphRepository.save(graph);
@@ -110,9 +111,7 @@ public class GraphOrchestratorService {
         long nodeCount = nodeRepository.findAllByGraphId(graphId).size();
         long edgeCount = edgeRepository.findAllByGraphId(graphId).size();
 
-        double score =
-                nodeCount == 0 ? 0.0 :
-                (double) edgeCount * 2 / nodeCount;
+        double score = (nodeCount == 0) ? 0.0 : ((double) edgeCount * 2 / nodeCount);
 
         graph.setComplexityScore(score);
 

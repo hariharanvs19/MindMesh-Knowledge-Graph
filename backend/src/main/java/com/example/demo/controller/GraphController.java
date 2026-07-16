@@ -24,34 +24,19 @@ public class GraphController {
     @GetMapping
     @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
-
-        List<KnowledgeGraph> graphs =
-                graphOrchestratorService.getAllGraphs();
-
-        return ResponseEntity.ok(graphs);
+        return ResponseEntity.ok(graphOrchestratorService.getAllGraphs());
     }
 
-    // ******** ADD THIS METHOD ********
     @GetMapping("/public")
     @PreAuthorize("permitAll()")
     public ResponseEntity<List<KnowledgeGraph>> getPublicGraphs() {
-
-        List<KnowledgeGraph> graphs =
-                graphOrchestratorService.getPublicGraphs();
-
-        return ResponseEntity.ok(graphs);
+        return ResponseEntity.ok(graphOrchestratorService.getPublicGraphs());
     }
-    // ********************************
 
     @GetMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<KnowledgeGraph> getGraphById(
-            @PathVariable Long id) {
-
-        KnowledgeGraph graph =
-                graphOrchestratorService.getGraphById(id);
-
-        return ResponseEntity.ok(graph);
+    public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
+        return ResponseEntity.ok(graphOrchestratorService.getGraphById(id));
     }
 
     @PostMapping
@@ -59,8 +44,7 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
 
-        KnowledgeGraph savedGraph =
-                graphOrchestratorService.createGraph(graph);
+        KnowledgeGraph savedGraph = graphOrchestratorService.createGraph(graph);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -81,12 +65,9 @@ public class GraphController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<String> deleteGraph(
-            @PathVariable Long id) {
+    public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
 
-        String message =
-                graphOrchestratorService.deleteGraph(id);
-
-        return ResponseEntity.ok(message);
+        return ResponseEntity.ok(
+                graphOrchestratorService.deleteGraph(id));
     }
 }
