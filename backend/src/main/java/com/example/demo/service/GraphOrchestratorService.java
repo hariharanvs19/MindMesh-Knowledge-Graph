@@ -18,9 +18,7 @@ public class GraphOrchestratorService {
     private final KnowledgeGraphRepository graphRepository;
     private final ApplicationEventPublisher eventPublisher;
 
-    public GraphOrchestratorService(GraphOrchestratorService g){
-        this.
-    }
+   
 
     @Autowired
     private ConceptNodeRepository nodeRepository;
