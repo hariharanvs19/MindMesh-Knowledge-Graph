@@ -31,6 +31,18 @@ public class GraphController {
         return ResponseEntity.ok(graphs);
     }
 
+    // ******** ADD THIS METHOD ********
+    @GetMapping("/public")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<List<KnowledgeGraph>> getPublicGraphs() {
+
+        List<KnowledgeGraph> graphs =
+                graphOrchestratorService.getPublicGraphs();
+
+        return ResponseEntity.ok(graphs);
+    }
+    // ********************************
+
     @GetMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<KnowledgeGraph> getGraphById(
