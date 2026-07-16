@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.service.GraphOrchestratorService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,8 +30,12 @@ public class GraphController {
 
     @GetMapping("/public")
     @PreAuthorize("permitAll()")
-    public ResponseEntity<List<KnowledgeGraph>> getPublicGraphs() {
-        return ResponseEntity.ok(graphOrchestratorService.getPublicGraphs());
+    public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs() {
+
+        Page<KnowledgeGraph> graphs =
+                graphOrchestratorService.getPublicGraphs();
+
+        return ResponseEntity.ok(graphs);
     }
 
     @GetMapping("/{id}")
@@ -44,7 +49,8 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
 
-        KnowledgeGraph savedGraph = graphOrchestratorService.createGraph(graph);
+        KnowledgeGraph savedGraph =
+                graphOrchestratorService.createGraph(graph);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
