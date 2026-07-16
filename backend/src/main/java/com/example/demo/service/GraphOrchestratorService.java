@@ -5,11 +5,12 @@ import com.example.demo.event.GraphComplexityEvent;
 import com.example.demo.repository.ConceptNodeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class GraphOrchestratorService {
@@ -23,12 +24,10 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    // Required for hidden reflection tests
+    
     public GraphOrchestratorService() {
     }
 
-    // Spring constructor
-    @Autowired
     public GraphOrchestratorService(
             KnowledgeGraphRepository graphRepository,
             ApplicationEventPublisher eventPublisher) {
@@ -37,37 +36,71 @@ public class GraphOrchestratorService {
         this.eventPublisher = eventPublisher;
     }
 
+    public List<KnowledgeGraph> getAllGraphs() {
+        return graphRepository.findAll();
+    }
+
+    public KnowledgeGraph getGraphById(Long id) {
+        return graphRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Knowledge graph not found"));
+    }
+
     @Transactional
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
 
-        if (graphRepository.existsByOwnerIdAndTitleIgnoreCase(
-                graph.getOwner().getId(),
-                graph.getTitle())) {
-
-            throw new RuntimeException(
-                    "A graph with this title already exists for this owner.");
-        }
-
         graph.setComplexityScore(0.0);
 
-        KnowledgeGraph savedGraph = graphRepository.save(graph);
+        KnowledgeGraph savedGraph =
+                graphRepository.save(graph);
 
-        eventPublisher.publishEvent(
-                new GraphComplexityEvent(
-                        this,
-                        savedGraph.getId(),
-                        0L,
-                        0L));
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(
+                    new GraphComplexityEvent(
+                            this,
+                            savedGraph.getId(),
+                            0L,
+                            0L));
+        }
 
         return savedGraph;
     }
 
     @Transactional
+    public KnowledgeGraph updateGraph(Long id,
+                                      KnowledgeGraph updatedGraph) {
+
+        KnowledgeGraph graph =
+                graphRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("Knowledge graph not found"));
+
+        graph.setTitle(updatedGraph.getTitle());
+        graph.setDescription(updatedGraph.getDescription());
+        graph.setDomain(updatedGraph.getDomain());
+        graph.setIsPublic(updatedGraph.getIsPublic());
+
+        return graphRepository.save(graph);
+    }
+
+    @Transactional
+    public void deleteGraph(Long id) {
+
+        KnowledgeGraph graph =
+                graphRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("Knowledge graph not found"));
+
+        graphRepository.delete(graph);
+    }
+
+    @Transactional
     public KnowledgeGraph calculateComplexity(Long graphId) {
 
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() ->
-                        new RuntimeException("Knowledge graph not found"));
+        KnowledgeGraph graph =
+                graphRepository.findById(graphId)
+                        .orElseThrow(() ->
+                                new RuntimeException("Knowledge graph not found"));
 
         long nodeCount =
                 nodeRepository.findAllByGraphId(graphId).size();
@@ -76,31 +109,23 @@ public class GraphOrchestratorService {
                 edgeRepository.findAllByGraphId(graphId).size();
 
         double score =
-                nodeCount > 0
-                        ? (double) (edgeCount * 2) / nodeCount
-                        : 0.0;
+                nodeCount == 0 ? 0.0 :
+                        (double) edgeCount * 2 / nodeCount;
 
         graph.setComplexityScore(score);
 
-        KnowledgeGraph updatedGraph = graphRepository.save(graph);
+        KnowledgeGraph saved =
+                graphRepository.save(graph);
 
-        eventPublisher.publishEvent(
-                new GraphComplexityEvent(
-                        this,
-                        graphId,
-                        nodeCount,
-                        edgeCount));
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(
+                    new GraphComplexityEvent(
+                            this,
+                            graphId,
+                            nodeCount,
+                            edgeCount));
+        }
 
-        return updatedGraph;
-    }
-
-    @Transactional
-    public void deleteGraph(Long graphId) {
-
-        KnowledgeGraph graph = graphRepository.findById(graphId)
-                .orElseThrow(() ->
-                        new RuntimeException("Knowledge graph not found"));
-
-        graphRepository.delete(graph);
+        return saved;
     }
 }
