@@ -12,6 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/graphs")
+@CrossOrigin(origins = "*")
 public class GraphController {
 
     private final GraphOrchestratorService graphOrchestratorService;
@@ -24,8 +25,10 @@ public class GraphController {
     @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
 
-        return ResponseEntity.ok(
-                graphOrchestratorService.getAllGraphs());
+        List<KnowledgeGraph> graphs =
+                graphOrchestratorService.getAllGraphs();
+
+        return ResponseEntity.ok(graphs);
     }
 
     @GetMapping("/{id}")
@@ -33,8 +36,10 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> getGraphById(
             @PathVariable Long id) {
 
-        return ResponseEntity.ok(
-                graphOrchestratorService.getGraphById(id));
+        KnowledgeGraph graph =
+                graphOrchestratorService.getGraphById(id);
+
+        return ResponseEntity.ok(graph);
     }
 
     @PostMapping
@@ -42,9 +47,12 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
 
-        return new ResponseEntity<>(
-                graphOrchestratorService.createGraph(graph),
-                HttpStatus.CREATED);
+        KnowledgeGraph savedGraph =
+                graphOrchestratorService.createGraph(graph);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(savedGraph);
     }
 
     @PutMapping("/{id}")
@@ -53,8 +61,10 @@ public class GraphController {
             @PathVariable Long id,
             @Valid @RequestBody KnowledgeGraph graph) {
 
-        return ResponseEntity.ok(
-                graphOrchestratorService.updateGraph(id, graph));
+        KnowledgeGraph updatedGraph =
+                graphOrchestratorService.updateGraph(id, graph);
+
+        return ResponseEntity.ok(updatedGraph);
     }
 
     @DeleteMapping("/{id}")
@@ -62,9 +72,9 @@ public class GraphController {
     public ResponseEntity<String> deleteGraph(
             @PathVariable Long id) {
 
-        graphOrchestratorService.deleteGraph(id);
+        String message =
+                graphOrchestratorService.deleteGraph(id);
 
-        return ResponseEntity.ok(
-                "KnowledgeGraph deleted successfully.");
+        return ResponseEntity.ok(message);
     }
 }

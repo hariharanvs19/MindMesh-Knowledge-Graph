@@ -17,27 +17,30 @@ public class KnowledgeGraph {
     private Long id;
 
     @NotBlank
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 200)
     private String title;
 
-    @Column(length = 100)
+    @Column(nullable = false, length = 100)
     private String domain;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 2000)
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id", nullable =false)
+    @JoinColumn(name = "owner_id", nullable = false)
     private SystemAccount owner;
 
-    @Column(name = "is_public")
+    @Column(nullable = false)
     private Boolean isPublic = false;
 
-    @Column(name = "complexity_score")
+    @Column(nullable = false)
     private Double complexityScore = 0.0;
 
-    @Column(name = "created_at")
+    @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @Column
+    private LocalDateTime updateAt;
 
     @OneToMany(mappedBy = "graph", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<ConceptNode> nodes;
@@ -46,25 +49,27 @@ public class KnowledgeGraph {
     private List<SemanticEdge> edges;
 
     @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
+    public void onCreate() {
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
     }
 
-    // Default Constructor
     public KnowledgeGraph() {
     }
 
-    // All Arguments Constructor
-    public KnowledgeGraph(Long id,
-                          String title,
-                          String domain,
-                          String description,
-                          SystemAccount owner,
-                          Boolean isPublic,
-                          Double complexityScore,
-                          LocalDateTime createdAt,
-                          List<ConceptNode> nodes,
-                          List<SemanticEdge> edges) {
+    public KnowledgeGraph(
+            Long id,
+            String title,
+            String domain,
+            String description,
+            SystemAccount owner,
+            Boolean isPublic,
+            Double complexityScore,
+            LocalDateTime createdAt,
+            LocalDateTime updateAt,
+            List<ConceptNode> nodes,
+            List<SemanticEdge> edges) {
 
         this.id = id;
         this.title = title;
@@ -74,13 +79,10 @@ public class KnowledgeGraph {
         this.isPublic = isPublic;
         this.complexityScore = complexityScore;
         this.createdAt = createdAt;
+        this.updateAt = updateAt;
         this.nodes = nodes;
         this.edges = edges;
     }
-
-    // ==========================
-    // Getters and Setters
-    // ==========================
 
     public Long getId() {
         return id;
@@ -98,7 +100,6 @@ public class KnowledgeGraph {
         this.title = title;
     }
 
-    // ************ ADDED ************
     public String getDomain() {
         return domain;
     }
@@ -106,7 +107,6 @@ public class KnowledgeGraph {
     public void setDomain(String domain) {
         this.domain = domain;
     }
-    // ********************************
 
     public String getDescription() {
         return description;
@@ -148,6 +148,14 @@ public class KnowledgeGraph {
         this.createdAt = createdAt;
     }
 
+    public LocalDateTime getUpdateAt() {
+        return updateAt;
+    }
+
+    public void setUpdateAt(LocalDateTime updateAt) {
+        this.updateAt = updateAt;
+    }
+
     public List<ConceptNode> getNodes() {
         return nodes;
     }
@@ -174,6 +182,7 @@ public class KnowledgeGraph {
                 ", isPublic=" + isPublic +
                 ", complexityScore=" + complexityScore +
                 ", createdAt=" + createdAt +
+                ", updateAt=" + updateAt +
                 '}';
     }
 }
