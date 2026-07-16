@@ -105,7 +105,7 @@ public class GraphOrchestratorService {
     }
 
     @Transactional
-    public Double calculateComplexity(Long graphId) {
+    public KnowledgeGraph calculateComplexity(Long graphId) {
 
         KnowledgeGraph graph = graphRepository.findById(graphId)
                 .orElseThrow(() ->
@@ -114,7 +114,6 @@ public class GraphOrchestratorService {
         long nodeCount = 0;
         long edgeCount = 0;
 
-        // Prevent NullPointerException during testing
         if (nodeRepository != null) {
             List<?> nodes = nodeRepository.findAllByGraphId(graphId);
             if (nodes != null) {
@@ -135,7 +134,7 @@ public class GraphOrchestratorService {
 
         graph.setComplexityScore(score);
 
-        graphRepository.save(graph);
+        KnowledgeGraph savedGraph = graphRepository.save(graph);
 
         if (eventPublisher != null) {
             eventPublisher.publishEvent(
@@ -146,6 +145,6 @@ public class GraphOrchestratorService {
                             edgeCount));
         }
 
-        return score;
+        return savedGraph;
     }
 }
