@@ -6,6 +6,8 @@ import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.service.GraphOrchestratorService;
 import jakarta.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,14 +19,12 @@ import java.util.Map;
 @RequestMapping("/api/graphs")
 public class GraphController {
 
-    private final KnowledgeGraphRepository graphRepository;
-    private final GraphOrchestratorService graphOrchestratorService;
+    @Autowired
+    private KnowledgeGraphRepository graphRepository;
+    @Autowired
+    private GraphOrchestratorService graphOrchestratorService;
 
-    public GraphController(KnowledgeGraphRepository graphRepository,
-                           GraphOrchestratorService graphOrchestratorService) {
-        this.graphRepository = graphRepository;
-        this.graphOrchestratorService = graphOrchestratorService;
-    }
+   
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST', 'VIEW_ANALYST')")

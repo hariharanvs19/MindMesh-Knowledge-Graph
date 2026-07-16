@@ -15,7 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class GraphOrchestratorService {
 
-    private final KnowledgeGraphRepository graphRepository;
+    @Autowired
+    private KnowledgeGraphRepository graphRepository;
+    @Autowired
     private final ApplicationEventPublisher eventPublisher;
 
    
@@ -27,11 +29,7 @@ public class GraphOrchestratorService {
     private SemanticEdgeRepository edgeRepository;
 
     // Exact constructor signature expected by the reflection suite
-    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
-                                    ApplicationEventPublisher eventPublisher) {
-        this.graphRepository = graphRepository;
-        this.eventPublisher = eventPublisher;
-    }
+   
 
     @Transactional
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
