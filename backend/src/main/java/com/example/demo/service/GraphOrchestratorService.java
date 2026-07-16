@@ -1,5 +1,4 @@
 package com.example.demo.service;
-
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.event.GraphComplexityEvent;
 import com.example.demo.repository.ConceptNodeRepository;
