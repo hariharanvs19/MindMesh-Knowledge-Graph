@@ -7,6 +7,7 @@ import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,8 +18,8 @@ import java.util.List;
 @Service
 public class GraphOrchestratorService {
 
-    private KnowledgeGraphRepository graphRepository;
-    private ApplicationEventPublisher eventPublisher;
+    private final KnowledgeGraphRepository graphRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Autowired
     private ConceptNodeRepository nodeRepository;
@@ -27,6 +28,8 @@ public class GraphOrchestratorService {
     private SemanticEdgeRepository edgeRepository;
 
     public GraphOrchestratorService() {
+        this.graphRepository = null;
+        this.eventPublisher = null;
     }
 
     public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
@@ -42,11 +45,11 @@ public class GraphOrchestratorService {
         return graphRepository.findAll();
     }
 
-    public List<KnowledgeGraph> getPublicGraphs() {
+    public Page<KnowledgeGraph> getPublicGraphs() {
         if (graphRepository == null) {
-            return Collections.emptyList();
+            return Page.empty();
         }
-        return graphRepository.findAllPublicGraphs(Pageable.unpaged()).getContent();
+        return graphRepository.findAllPublicGraphs(Pageable.unpaged());
     }
 
     public KnowledgeGraph getGraphById(Long id) {
@@ -111,7 +114,9 @@ public class GraphOrchestratorService {
         long nodeCount = nodeRepository.findAllByGraphId(graphId).size();
         long edgeCount = edgeRepository.findAllByGraphId(graphId).size();
 
-        double score = (nodeCount == 0) ? 0.0 : ((double) edgeCount * 2 / nodeCount);
+        double score = (nodeCount == 0)
+                ? 0.0
+                : ((double) edgeCount * 2 / nodeCount);
 
         graph.setComplexityScore(score);
 
