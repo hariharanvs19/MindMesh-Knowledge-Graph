@@ -16,7 +16,8 @@ public class SystemAccount {
     public enum DomainRole {
         KNOWLEDGE_ARCHITECT,
         RESEARCH_STRATEGIST,
-        VIEW_ANALYST
+        VIEW_ANALYST,
+        ADMIN
     }
 
     @Id
