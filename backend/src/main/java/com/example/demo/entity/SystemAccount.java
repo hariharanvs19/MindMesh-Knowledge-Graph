@@ -17,7 +17,6 @@ public class SystemAccount {
         KNOWLEDGE_ARCHITECT,
         RESEARCH_STRATEGIST,
         VIEW_ANALYST,
-        ADMIN
     }
 
     @Id
