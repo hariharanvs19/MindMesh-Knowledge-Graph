@@ -13,7 +13,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/graphs")
-@CrossOrigin(origins = "*")
 public class GraphController {
 
     private final GraphOrchestratorService graphOrchestratorService;
@@ -22,58 +21,67 @@ public class GraphController {
         this.graphOrchestratorService = graphOrchestratorService;
     }
 
+    // ===========================
+    // Get All Graphs
+    // ===========================
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
+    @PreAuthorize("hasAuthority('ADMIN') or hasAnyAuthority('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
         return ResponseEntity.ok(graphOrchestratorService.getAllGraphs());
     }
 
+    // ===========================
+    // Get Public Graphs
+    // ===========================
     @GetMapping("/public")
     @PreAuthorize("permitAll()")
     public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs() {
-
-        Page<KnowledgeGraph> graphs =
-                graphOrchestratorService.getPublicGraphs();
-
+        Page<KnowledgeGraph> graphs = graphOrchestratorService.getPublicGraphs();
         return ResponseEntity.ok(graphs);
     }
 
+    // ===========================
+    // Get Graph By Id
+    // ===========================
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasAnyRole('RESEARCH_STRATEGIST','VIEW_ANALYST')")
-    public ResponseEntity<KnowledgeGraph> getGraphById(@PathVariable Long id) {
+    @PreAuthorize("hasAuthority('ADMIN') or hasAnyAuthority('RESEARCH_STRATEGIST','VIEW_ANALYST')")
+    public ResponseEntity<KnowledgeGraph> getGraphById(
+            @PathVariable Long id) {
         return ResponseEntity.ok(graphOrchestratorService.getGraphById(id));
     }
 
+    // ===========================
+    // Create Graph
+    // ===========================
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasAuthority('ADMIN') or hasAuthority('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
-
-        KnowledgeGraph savedGraph =
-                graphOrchestratorService.createGraph(graph);
-
+        KnowledgeGraph savedGraph = graphOrchestratorService.createGraph(graph);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedGraph);
     }
 
+    // ===========================
+    // Update Graph
+    // ===========================
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
+    @PreAuthorize("hasAuthority('ADMIN') or hasAuthority('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> updateGraph(
             @PathVariable Long id,
             @Valid @RequestBody KnowledgeGraph graph) {
-
-        KnowledgeGraph updatedGraph =
-                graphOrchestratorService.updateGraph(id, graph);
-
+        KnowledgeGraph updatedGraph = graphOrchestratorService.updateGraph(id, graph);
         return ResponseEntity.ok(updatedGraph);
     }
 
+    // ===========================
+    // Delete Graph
+    // ===========================
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('RESEARCH_STRATEGIST')")
-    public ResponseEntity<String> deleteGraph(@PathVariable Long id) {
-
-        return ResponseEntity.ok(
-                graphOrchestratorService.deleteGraph(id));
+    @PreAuthorize("hasAuthority('ADMIN') or hasAuthority('RESEARCH_STRATEGIST')")
+    public ResponseEntity<String> deleteGraph(
+            @PathVariable Long id) {
+        return ResponseEntity.ok(graphOrchestratorService.deleteGraph(id));
     }
 }
