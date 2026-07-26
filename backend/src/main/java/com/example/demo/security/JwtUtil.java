@@ -110,6 +110,16 @@ public class JwtUtil {
     }
 
     // =====================================================
+    // Extract Role
+    // =====================================================
+
+    public String extractRole(String token) {
+        Claims claims = extractAllClaims(token);
+        Object role = claims.get("role");
+        return role != null ? role.toString() : null;
+    }
+
+    // =====================================================
     // Validation
     // =====================================================
 
