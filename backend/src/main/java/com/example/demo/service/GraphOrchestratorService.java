@@ -1,4 +1,5 @@
 package com.example.demo.service;
+
 import com.example.demo.entity.KnowledgeGraph;
 import com.example.demo.event.GraphComplexityEvent;
 import com.example.demo.repository.ConceptNodeRepository;
@@ -26,11 +27,8 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    public GraphOrchestratorService() {
-        this.graphRepository = null;
-        this.eventPublisher = null;
-    }
-
+    // ONLY constructor - Spring will inject dependencies here
+    @Autowired
     public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
                                     ApplicationEventPublisher eventPublisher) {
         this.graphRepository = graphRepository;
