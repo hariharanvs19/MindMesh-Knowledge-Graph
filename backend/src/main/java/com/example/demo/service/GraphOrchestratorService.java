@@ -1,12 +1,10 @@
 package com.example.demo.service;
 
 import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.entity.SystemAccount;
 import com.example.demo.event.GraphComplexityEvent;
 import com.example.demo.repository.ConceptNodeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
-import com.example.demo.repository.SystemAccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
@@ -22,7 +20,6 @@ public class GraphOrchestratorService {
 
     private final KnowledgeGraphRepository graphRepository;
     private final ApplicationEventPublisher eventPublisher;
-    private final SystemAccountRepository accountRepository;
 
     @Autowired
     private ConceptNodeRepository nodeRepository;
@@ -30,15 +27,12 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
+    // ONLY constructor - Spring will inject dependencies here
     @Autowired
-    public GraphOrchestratorService(
-            KnowledgeGraphRepository graphRepository,
-            ApplicationEventPublisher eventPublisher,
-            SystemAccountRepository accountRepository) {
-
+    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
+                                    ApplicationEventPublisher eventPublisher) {
         this.graphRepository = graphRepository;
         this.eventPublisher = eventPublisher;
-        this.accountRepository = accountRepository;
     }
 
     public List<KnowledgeGraph> getAllGraphs() {
@@ -63,16 +57,6 @@ public class GraphOrchestratorService {
 
     @Transactional
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
-
-        // Set default owner if owner is not sent
-        if (graph.getOwner() == null) {
-
-            SystemAccount owner = accountRepository.findById(1L)
-                    .orElseThrow(() ->
-                            new RuntimeException("Owner not found"));
-
-            graph.setOwner(owner);
-        }
 
         graph.setComplexityScore(0.0);
 
