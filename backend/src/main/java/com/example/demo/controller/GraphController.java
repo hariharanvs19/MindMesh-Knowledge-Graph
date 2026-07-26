@@ -27,7 +27,9 @@ public class GraphController {
     @GetMapping
     @PreAuthorize("hasAuthority('ADMIN') or hasAnyAuthority('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<List<KnowledgeGraph>> getAllGraphs() {
-        return ResponseEntity.ok(graphOrchestratorService.getAllGraphs());
+
+        return ResponseEntity.ok(
+                graphOrchestratorService.getAllGraphs());
     }
 
     // ===========================
@@ -36,7 +38,10 @@ public class GraphController {
     @GetMapping("/public")
     @PreAuthorize("permitAll()")
     public ResponseEntity<Page<KnowledgeGraph>> getPublicGraphs() {
-        Page<KnowledgeGraph> graphs = graphOrchestratorService.getPublicGraphs();
+
+        Page<KnowledgeGraph> graphs =
+                graphOrchestratorService.getPublicGraphs();
+
         return ResponseEntity.ok(graphs);
     }
 
@@ -47,7 +52,9 @@ public class GraphController {
     @PreAuthorize("hasAuthority('ADMIN') or hasAnyAuthority('RESEARCH_STRATEGIST','VIEW_ANALYST')")
     public ResponseEntity<KnowledgeGraph> getGraphById(
             @PathVariable Long id) {
-        return ResponseEntity.ok(graphOrchestratorService.getGraphById(id));
+
+        return ResponseEntity.ok(
+                graphOrchestratorService.getGraphById(id));
     }
 
     // ===========================
@@ -57,7 +64,10 @@ public class GraphController {
     @PreAuthorize("hasAuthority('ADMIN') or hasAuthority('RESEARCH_STRATEGIST')")
     public ResponseEntity<KnowledgeGraph> createGraph(
             @Valid @RequestBody KnowledgeGraph graph) {
-        KnowledgeGraph savedGraph = graphOrchestratorService.createGraph(graph);
+
+        KnowledgeGraph savedGraph =
+                graphOrchestratorService.createGraph(graph);
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedGraph);
@@ -71,7 +81,10 @@ public class GraphController {
     public ResponseEntity<KnowledgeGraph> updateGraph(
             @PathVariable Long id,
             @Valid @RequestBody KnowledgeGraph graph) {
-        KnowledgeGraph updatedGraph = graphOrchestratorService.updateGraph(id, graph);
+
+        KnowledgeGraph updatedGraph =
+                graphOrchestratorService.updateGraph(id, graph);
+
         return ResponseEntity.ok(updatedGraph);
     }
 
@@ -82,6 +95,8 @@ public class GraphController {
     @PreAuthorize("hasAuthority('ADMIN') or hasAuthority('RESEARCH_STRATEGIST')")
     public ResponseEntity<String> deleteGraph(
             @PathVariable Long id) {
-        return ResponseEntity.ok(graphOrchestratorService.deleteGraph(id));
+
+        return ResponseEntity.ok(
+                graphOrchestratorService.deleteGraph(id));
     }
 }

@@ -220,7 +220,7 @@ public class AuthController {
     }
 
     @GetMapping("/admin/verify")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<String> verifyAdminRole() {
         return ResponseEntity.ok("Admin clearance valid.");
     }
