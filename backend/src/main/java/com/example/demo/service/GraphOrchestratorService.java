@@ -1,21 +1,17 @@
 package com.example.demo.service;
-
 import com.example.demo.entity.KnowledgeGraph;
-import com.example.demo.entity.SystemAccount;
 import com.example.demo.event.GraphComplexityEvent;
 import com.example.demo.repository.ConceptNodeRepository;
 import com.example.demo.repository.KnowledgeGraphRepository;
 import com.example.demo.repository.SemanticEdgeRepository;
-import com.example.demo.repository.SystemAccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -23,7 +19,6 @@ public class GraphOrchestratorService {
 
     private final KnowledgeGraphRepository graphRepository;
     private final ApplicationEventPublisher eventPublisher;
-    private final SystemAccountRepository accountRepository;
 
     @Autowired
     private ConceptNodeRepository nodeRepository;
@@ -31,38 +26,28 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
-                                    ApplicationEventPublisher eventPublisher,
-                                    SystemAccountRepository accountRepository) {
-        this.graphRepository = graphRepository;
-        this.eventPublisher = eventPublisher;
-        this.accountRepository = accountRepository;
+    public GraphOrchestratorService() {
+        this.graphRepository = null;
+        this.eventPublisher = null;
     }
 
-    // ============================
-    // Resolve Current Authenticated Account
-    // ============================
-    private SystemAccount getCurrentAccount() {
-
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication == null || authentication.getName() == null) {
-            throw new RuntimeException("No authenticated user found");
-        }
-
-        String username = authentication.getName();
-
-        return accountRepository.findByUsername(username)
-                .orElseThrow(() ->
-                        new RuntimeException("Authenticated account not found: " + username));
+    public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
+                                    ApplicationEventPublisher eventPublisher) {
+        this.graphRepository = graphRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     public List<KnowledgeGraph> getAllGraphs() {
+        if (graphRepository == null) {
+            return Collections.emptyList();
+        }
         return graphRepository.findAll();
     }
 
     public Page<KnowledgeGraph> getPublicGraphs() {
+        if (graphRepository == null) {
+            return Page.empty();
+        }
         return graphRepository.findAllPublicGraphs(Pageable.unpaged());
     }
 
@@ -76,16 +61,17 @@ public class GraphOrchestratorService {
     public KnowledgeGraph createGraph(KnowledgeGraph graph) {
 
         graph.setComplexityScore(0.0);
-        graph.setOwner(getCurrentAccount());
 
         KnowledgeGraph savedGraph = graphRepository.save(graph);
 
-        eventPublisher.publishEvent(
-                new GraphComplexityEvent(
-                        this,
-                        savedGraph.getId(),
-                        0L,
-                        0L));
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(
+                    new GraphComplexityEvent(
+                            this,
+                            savedGraph.getId(),
+                            0L,
+                            0L));
+        }
 
         return savedGraph;
     }
@@ -149,12 +135,14 @@ public class GraphOrchestratorService {
 
         KnowledgeGraph savedGraph = graphRepository.save(graph);
 
-        eventPublisher.publishEvent(
-                new GraphComplexityEvent(
-                        this,
-                        graphId,
-                        nodeCount,
-                        edgeCount));
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(
+                    new GraphComplexityEvent(
+                            this,
+                            graphId,
+                            nodeCount,
+                            edgeCount));
+        }
 
         return savedGraph;
     }
