@@ -20,7 +20,7 @@ public class ComplexityEventListener {
         long nodes = event.getNodeCount();
         long edges = event.getEdgeCount();
 
-        // Downstream tracking or operational analytics pipeline hook
+        
         System.out.println("Post-Commit processed topology updates for Graph ID: " + graphId);
         System.out.println("Current metrics logged -> Nodes Count: " + nodes + " | Edges Count: " + edges);
     }
