@@ -12,7 +12,7 @@ public class ActivityLog {
     private Long id;
 
     @Column(nullable = false)
-    private String type; // e.g., "CREATE", "UPDATE", "DELETE"
+    private String type; "
 
     @Column(name = "target_title")
     private String targetTitle;
@@ -28,11 +28,11 @@ public class ActivityLog {
         this.timestamp = LocalDateTime.now();
     }
 
-    // Default Constructor
+   
     public ActivityLog() {
     }
 
-    // All-Args Constructor
+   
     public ActivityLog(Long id, String type, String targetTitle, Long ownerId, LocalDateTime timestamp) {
         this.id = id;
         this.type = type;
@@ -41,7 +41,7 @@ public class ActivityLog {
         this.timestamp = timestamp;
     }
 
-    // Getters and Setters
+   
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
