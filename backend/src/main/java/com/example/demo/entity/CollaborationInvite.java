@@ -41,11 +41,11 @@ public class CollaborationInvite {
     @Column(nullable = false)
     private InviteStatus status = InviteStatus.PENDING;
 
-    // Default Constructor
+    
     public CollaborationInvite() {
     }
 
-    // All-Args Constructor
+    
     public CollaborationInvite(Long id, KnowledgeGraph graph, SystemAccount sender, SystemAccount receiver, AccessLevel accessLevel, InviteStatus status) {
         this.id = id;
         this.graph = graph;
