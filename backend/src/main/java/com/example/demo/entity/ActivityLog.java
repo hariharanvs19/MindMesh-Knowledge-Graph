@@ -12,7 +12,7 @@ public class ActivityLog {
     private Long id;
 
     @Column(nullable = false)
-    private String type; "
+    private String type; 
 
     @Column(name = "target_title")
     private String targetTitle;
