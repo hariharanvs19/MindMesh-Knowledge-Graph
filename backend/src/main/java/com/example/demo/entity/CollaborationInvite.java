@@ -65,15 +65,27 @@ public class CollaborationInvite {
     public KnowledgeGraph getGraph() { 
         return graph;
      }
-    public void setGraph(KnowledgeGraph graph) { this.graph = graph; }
+    public void setGraph(KnowledgeGraph graph) {
+         this.graph = graph;
+         }
 
-    public SystemAccount getSender() { return sender; }
-    public void setSender(SystemAccount sender) { this.sender = sender; }
+    public SystemAccount getSender() {
+         return sender; 
+        }
+    public void setSender(SystemAccount sender) { 
+        this.sender = sender;
+     }
 
-    public SystemAccount getReceiver() { return receiver; }
-    public void setReceiver(SystemAccount receiver) { this.receiver = receiver; }
+    public SystemAccount getReceiver() { 
+        return receiver;
+     }
+    public void setReceiver(SystemAccount receiver) {
+         this.receiver = receiver;
+         }
 
-    public AccessLevel getAccessLevel() { return accessLevel; }
+    public AccessLevel getAccessLevel() {
+         return accessLevel;
+         }
     public void setAccessLevel(AccessLevel accessLevel) { this.accessLevel = accessLevel; }
 
     public InviteStatus getStatus() { return status; }
