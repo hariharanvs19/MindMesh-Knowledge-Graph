@@ -20,11 +20,11 @@ public class DatabaseSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Automatically triggers bootstrapping routines when stores evaluate to zero count records
+        
         if (accountRepository.count() == 0) {
             System.out.println(">>> Repository data store empty. Seeding initial system accounts...");
 
-            // 1. Seed a Research Strategist Account
+            
             SystemAccount strategist = new SystemAccount();
             strategist.setUsername("jane_doe");
             strategist.setEmail("jane@mindmesh.com");
@@ -32,7 +32,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             strategist.setDomainRole(DomainRole.RESEARCH_STRATEGIST);
             accountRepository.save(strategist);
 
-            // 2. Seed a View Analyst Account
+            
             SystemAccount analyst = new SystemAccount();
             analyst.setUsername("john_analyst");
             analyst.setEmail("john@mindmesh.com");
