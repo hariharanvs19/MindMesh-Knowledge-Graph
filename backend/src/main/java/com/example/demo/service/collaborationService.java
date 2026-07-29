@@ -13,10 +13,6 @@ public class CollaborationService {
     @Autowired
     private CollaborationInviteRepository collaborationInviteRepository;
 
-    // public CollaborationService(CollaborationInviteRepository collaborationInviteRepository) {
-    //     this.collaborationInviteRepository = collaborationInviteRepository;
-    // } //best practice
-
     @Transactional
     public void respondToInvite(Long inviteId, InviteStatus status) {
         CollaborationInvite invite = collaborationInviteRepository.findById(inviteId)
