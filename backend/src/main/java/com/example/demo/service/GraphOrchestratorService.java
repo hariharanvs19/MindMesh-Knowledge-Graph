@@ -27,7 +27,7 @@ public class GraphOrchestratorService {
     @Autowired
     private SemanticEdgeRepository edgeRepository;
 
-    // ONLY constructor - Spring will inject dependencies here
+    
     @Autowired
     public GraphOrchestratorService(KnowledgeGraphRepository graphRepository,
                                     ApplicationEventPublisher eventPublisher) {

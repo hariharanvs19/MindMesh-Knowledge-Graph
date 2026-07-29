@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class CollaborationService {
     @Autowired
     private CollaborationInviteRepository collaborationInviteRepository;
-
     @Transactional
     public void respondToInvite(Long inviteId, InviteStatus status) {
         CollaborationInvite invite = collaborationInviteRepository.findById(inviteId)

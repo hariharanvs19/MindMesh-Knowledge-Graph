@@ -14,7 +14,6 @@ public class SpatialLogicService {
     public SpatialLogicService(ConceptNodeRepository nodeRepository) {
         this.nodeRepository = nodeRepository;
     }
-
     @Transactional
     public void validateAndOffsetNodes(Long graphId) {
         List<ConceptNode> nodes = nodeRepository.findAllByGraphId(graphId);
