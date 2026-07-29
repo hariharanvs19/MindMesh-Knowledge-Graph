@@ -55,11 +55,16 @@ public class CollaborationInvite {
         this.status = status != null ? status : InviteStatus.PENDING;
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+         return id;
+         }
+    public void setId(Long id) { 
+        this.id = id; 
+    }
 
-    public KnowledgeGraph getGraph() { return graph; }
+    public KnowledgeGraph getGraph() { 
+        return graph;
+     }
     public void setGraph(KnowledgeGraph graph) { this.graph = graph; }
 
     public SystemAccount getSender() { return sender; }
