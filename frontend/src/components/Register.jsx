@@ -1,13 +1,9 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { registerUser } from "../redux/authSlice";
+import { useDispatch } from "react-redux";
+import { registerUser } from "../store/slices/authSlice";
 
 function Register() {
   const dispatch = useDispatch();
-
-  const { loading, error } = useSelector(
-    (state) => state.auth
-  );
 
   const [formData, setFormData] = useState({
     username: "",
@@ -16,26 +12,52 @@ function Register() {
     domainRole: "KNOWLEDGE_ARCHITECT",
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
+  const handleChange = (e) => {
     setFormData({
       ...formData,
-      [name]: value,
+      [e.target.name]: e.target.value,
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    dispatch(registerUser(formData));
+    setMessage("");
+    setError("");
+
+    try {
+      await dispatch(registerUser(formData)).unwrap();
+
+      setMessage("Registration successful!");
+
+      setFormData({
+        username: "",
+        email: "",
+        password: "",
+        domainRole: "KNOWLEDGE_ARCHITECT",
+      });
+    } catch (err) {
+      setError(
+        typeof err === "string"
+          ? err
+          : "Registration failed. Please try again."
+      );
+    }
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h1>MindMesh</h1>
-        <h2>Create Account</h2>
+    <div className="register-container">
+      <form className="register-form" onSubmit={handleSubmit}>
+        <h1>Join MindMesh</h1>
+
+        {message && (
+          <div className="success-message">
+            {message}
+          </div>
+        )}
 
         {error && (
           <div className="error-message">
@@ -43,76 +65,71 @@ function Register() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Username</label>
+        <div>
+          <label>Username</label>
 
-            <input
-              type="text"
-              name="username"
-              placeholder="Enter Username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            value={formData.username}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-          <div className="form-group">
-            <label>Email</label>
+        <div>
+          <label>Email Address</label>
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-          <div className="form-group">
-            <label>Password</label>
+        <div>
+          <label>Password</label>
 
-            <input
-              type="password"
-              name="password"
-              placeholder="Enter Password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-          <div className="form-group">
-            <label>Domain Role</label>
+        <div>
+          <label>Domain Role</label>
 
-            <select
-              name="domainRole"
-              value={formData.domainRole}
-              onChange={handleChange}
-            >
-              <option value="KNOWLEDGE_ARCHITECT">
-                KNOWLEDGE_ARCHITECT
-              </option>
-
-              <option value="RESEARCH_STRATEGIST">
-                RESEARCH_STRATEGIST
-              </option>
-
-              <option value="VIEW_ANALYST">
-                VIEW_ANALYST
-              </option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
+          <select
+            name="domainRole"
+            value={formData.domainRole}
+            onChange={handleChange}
           >
-            {loading ? "Creating Account..." : "Register"}
-          </button>
-        </form>
-      </div>
+            <option value="KNOWLEDGE_ARCHITECT">
+              KNOWLEDGE_ARCHITECT
+            </option>
+
+            <option value="RESEARCH_STRATEGIST">
+              RESEARCH_STRATEGIST
+            </option>
+
+            <option value="VIEW_ANALYST">
+              VIEW_ANALYST
+            </option>
+          </select>
+        </div>
+
+        <button type="submit">
+          Register
+        </button>
+      </form>
     </div>
   );
 }
