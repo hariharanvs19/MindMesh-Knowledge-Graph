@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../redux/authSlice";
+import { loginUser } from "../store/slices/authSlice";
 
 function Login() {
   const dispatch = useDispatch();
@@ -11,32 +11,32 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
     setError("");
 
     try {
-      const result = await dispatch(
+      await dispatch(
         loginUser({
           username,
           password,
         })
-      );
+      ).unwrap();
 
-      if (result.meta && result.meta.requestStatus === "fulfilled") {
-        navigate("/dashboard");
-      } else {
-        setError("Login failed");
-      }
+      navigate("/dashboard");
     } catch (err) {
-      setError("Login failed");
+      setError(
+        typeof err === "string"
+          ? err
+          : "Login failed. Please check your credentials."
+      );
     }
   };
 
   return (
     <div className="login-container">
-      <h1>MindMesh Login</h1>
+      <h2>Login to MindMesh</h2>
 
       <form onSubmit={handleSubmit}>
         <input
@@ -55,15 +55,15 @@ function Login() {
           required
         />
 
+        <button type="submit">
+          Login
+        </button>
+
         {error && (
           <div className="error-message">
             {error}
           </div>
         )}
-
-        <button type="submit">
-          Login
-        </button>
       </form>
     </div>
   );
