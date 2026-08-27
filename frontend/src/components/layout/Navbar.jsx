@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../redux/authSlice";
+import { logout } from "../../store/slices/authSlice";
 
 function Navbar() {
   const dispatch = useDispatch();
@@ -9,56 +9,30 @@ function Navbar() {
 
   const user = useSelector((state) => state.auth?.user);
 
-  const username =
-    user?.username ||
-    localStorage.getItem("username") ||
-    "User";
-
-  const role =
-    user?.role ||
-    localStorage.getItem("role");
-
   const handleLogout = () => {
-    localStorage.clear();
-
     dispatch(logout());
-
-    navigate("/");
+    navigate("/login");
   };
 
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <Link to="/dashboard">
-          MindMesh
-        </Link>
+        <Link to="/">MindMesh</Link>
       </div>
 
       <div className="navbar-links">
-        <Link to="/dashboard">
-          Dashboard
-        </Link>
-
-        {role === "RESEARCH_STRATEGIST" && (
-          <Link to="/graphs">
-            My Graphs
-          </Link>
-        )}
-
-        <Link to="/public-graphs">
-          Public Graphs
-        </Link>
+        <Link to="/">Home</Link>
+        <Link to="/dashboard">Dashboard</Link>
+        <Link to="/graphs">Mind Graphs</Link>
+        <Link to="/activity">Activity logs</Link>
       </div>
 
       <div className="navbar-user">
         <span>
-          {username}
+          {user?.username || "Guest"}
         </span>
 
-        <button
-          type="button"
-          onClick={handleLogout}
-        >
+        <button onClick={handleLogout}>
           Logout
         </button>
       </div>
