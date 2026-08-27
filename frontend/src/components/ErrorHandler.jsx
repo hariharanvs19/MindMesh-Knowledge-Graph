@@ -1,75 +1,39 @@
-import React, { Component } from "react";
+import React from "react";
 
-class ErrorHandler extends Component {
-  constructor(props) {
-    super(props);
+function ErrorHandler({ error, onRetry }) {
+  let message = "An unexpected error occurred in MindMesh";
 
-    this.state = {
-      hasError: false,
-      error: null,
-      errorInfo: null,
-    };
+  if (typeof error === "string" && error.trim()) {
+    message = error;
+  } else if (error?.message) {
+    message = error.message;
+  } else if (error?.response?.data?.message) {
+    message = error.response.data.message;
+  } else if (error?.response?.status === 500) {
+    message = "Internal Server Error";
   }
 
-  static getDerivedStateFromError(error) {
-    return {
-      hasError: true,
-      error,
-    };
-  }
+  return (
+    <div
+      className="error-handler"
+      role="alert"
+      style={{
+        padding: "15px",
+        margin: "10px",
+        border: "1px solid red",
+        borderRadius: "5px",
+        color: "red"
+      }}
+    >
+      <p>{message}</p>
 
-  componentDidCatch(error, errorInfo) {
-    console.error("Application Error:", error);
-    console.error("Component Stack:", errorInfo);
-
-    this.setState({
-      error,
-      errorInfo,
-    });
-  }
-
-  handleReset = () => {
-    this.setState({
-      hasError: false,
-      error: null,
-      errorInfo: null,
-    });
-  };
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="error-handler">
-          <div className="error-handler-card">
-            <h2>Something went wrong</h2>
-
-            <p className="error-message">
-              {this.state.error?.message || "An unexpected error occurred."}
-            </p>
-
-            {this.state.errorInfo?.componentStack && (
-              <details className="error-stack">
-                <summary>View error details</summary>
-
-                <pre>
-                  {this.state.errorInfo.componentStack}
-                </pre>
-              </details>
-            )}
-
-            <button
-              type="button"
-              onClick={this.handleReset}
-            >
-              Try Again
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    return this.props.children;
-  }
+      {onRetry && (
+        <button type="button" onClick={onRetry}>
+          Retry Action
+        </button>
+      )}
+    </div>
+  );
 }
 
 export default ErrorHandler;

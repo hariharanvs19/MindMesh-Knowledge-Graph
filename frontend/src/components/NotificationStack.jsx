@@ -1,46 +1,75 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
-function NotificationStack({
-  notifications = [],
-  onDismiss,
-  duration = 3000,
-}) {
+function NotificationStack({ notifications = [] }) {
+  const [items, setItems] = useState(notifications);
+
   useEffect(() => {
-    const timers = notifications.map((notification) => {
+    setItems(notifications);
+  }, [notifications]);
+
+  const dismissNotification = (id) => {
+    setItems((previous) =>
+      previous.filter((notification) => notification.id !== id)
+    );
+  };
+
+  useEffect(() => {
+    const timers = items.map((notification) => {
+      if (notification.duration === 0) {
+        return null;
+      }
+
       return setTimeout(() => {
-        if (onDismiss) {
-          onDismiss(notification.id);
-        }
-      }, duration);
+        dismissNotification(notification.id);
+      }, notification.duration || 3000);
     });
 
     return () => {
-      timers.forEach((timer) => clearTimeout(timer));
+      timers.forEach((timer) => {
+        if (timer) clearTimeout(timer);
+      });
     };
-  }, [notifications, onDismiss, duration]);
+  }, [items]);
 
   return (
     <div className="notification-stack">
-      {notifications.map((notification) => (
-        <div
-          key={notification.id}
-          className={`notification ${notification.type || "info"}`}
-          role="alert"
-        >
-          <span className="notification-message">
-            {notification.message}
-          </span>
+      {items.map((notification, index) => {
+        const type =
+          notification.type ||
+          notification.status ||
+          "success";
 
-          <button
-            type="button"
-            className="notification-close"
-            onClick={() => onDismiss?.(notification.id)}
-            aria-label="Dismiss notification"
+        const isError =
+          type === "error" ||
+          notification.status === 500 ||
+          notification.code === 500;
+
+        return (
+          <div
+            key={notification.id || index}
+            role="alert"
+            className={isError ? "alert-error" : "alert-success"}
+            style={{
+              padding: "12px",
+              margin: "8px",
+              color: isError ? "red" : "green",
+              border: `1px solid ${isError ? "red" : "green"}`
+            }}
           >
-            ×
-          </button>
-        </div>
-      ))}
+            {notification.message ||
+              (isError ? "Internal Server Error" : "Success")}
+
+            <button
+              type="button"
+              onClick={() =>
+                dismissNotification(notification.id)
+              }
+            >
+              Dismiss
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }
