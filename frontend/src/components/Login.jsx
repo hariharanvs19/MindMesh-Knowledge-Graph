@@ -1,73 +1,72 @@
-// import React, { useState } from "react";
-// import { useDispatch, useSelector } from "react-redux";
-// import { loginUser } from "../redux/authSlice";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { loginUser } from "../redux/authSlice";
 
-// function Login() {
-//   const dispatch = useDispatch();
+function Login() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-//   const { loading, error } = useSelector((state) => state.auth);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-//   const [username, setUsername] = useState("");
-//   const [password, setPassword] = useState("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
+    setError("");
 
-//     dispatch(
-//       loginUser({
-//         username,
-//         password,
-//       })
-//     );
-//   };
+    try {
+      const result = await dispatch(
+        loginUser({
+          username,
+          password,
+        })
+      );
 
-//   return (
-//     <div className="auth-container">
-//       <div className="auth-card">
-//         <h1>MindMesh</h1>
-//         <h2>Login</h2>
+      if (result.meta && result.meta.requestStatus === "fulfilled") {
+        navigate("/dashboard");
+      } else {
+        setError("Login failed");
+      }
+    } catch (err) {
+      setError("Login failed");
+    }
+  };
 
-//         {error && (
-//           <div className="error-message">
-//             {error}
-//           </div>
-//         )}
+  return (
+    <div className="login-container">
+      <h1>MindMesh Login</h1>
 
-//         <form onSubmit={handleSubmit}>
-//           <div className="form-group">
-//             <label>Username</label>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="MindMesh Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          required
+        />
 
-//             <input
-//               type="text"
-//               placeholder="MindMesh Username"
-//               value={username}
-//               onChange={(e) => setUsername(e.target.value)}
-//               required
-//             />
-//           </div>
+        <input
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
-//           <div className="form-group">
-//             <label>Password</label>
+        {error && (
+          <div className="error-message">
+            {error}
+          </div>
+        )}
 
-//             <input
-//               type="password"
-//               placeholder="Enter Password"
-//               value={password}
-//               onChange={(e) => setPassword(e.target.value)}
-//               required
-//             />
-//           </div>
+        <button type="submit">
+          Login
+        </button>
+      </form>
+    </div>
+  );
+}
 
-//           <button
-//             type="submit"
-//             disabled={loading}
-//           >
-//             {loading ? "Logging in..." : "Login"}
-//           </button>
-//         </form>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default Login;
+export default Login;
