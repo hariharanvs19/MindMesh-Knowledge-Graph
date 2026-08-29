@@ -10,7 +10,7 @@ const EmptyState = ({ onAction }) => {
         className="empty-state-icon"
         aria-hidden="true"
       >
-        ◇
+      
       </div>
 
       <h2>
