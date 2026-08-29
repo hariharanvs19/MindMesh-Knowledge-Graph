@@ -2,37 +2,49 @@ import React from "react";
 
 function EmptyState({
   title = "No knowledge graphs yet",
-  message = "Create your first knowledge graph to get started.",
+
+  message =
+    "Create your first knowledge graph to get started.",
+
   actionLabel = "Create Knowledge Graph",
+
   onAction,
+
   domain = "knowledge graph",
 }) {
-  const domainText =
-    domain === "knowledge graph"
-      ? "knowledge graph"
-      : domain;
-
   return (
     <div
       className="empty-state"
       data-testid="empty-state"
     >
-      <div className="empty-state-icon">
+
+      {/* Empty state icon */}
+      <div
+        className="empty-state-icon"
+        aria-hidden="true"
+      >
         ◇
       </div>
 
+      {/* Title */}
       <h2>
         {title}
       </h2>
 
+      {/* Description */}
       <p>
         {message}
       </p>
 
-      <p className="empty-state-domain">
-        Start building your {domainText} network.
+      {/* T25: domain-aware text */}
+      <p
+        className="empty-state-domain"
+        data-testid="empty-state-domain"
+      >
+        Start building your {domain}.
       </p>
 
+      {/* Domain-specific CTA */}
       {onAction && (
         <button
           type="button"
@@ -42,6 +54,7 @@ function EmptyState({
           {actionLabel}
         </button>
       )}
+
     </div>
   );
 }

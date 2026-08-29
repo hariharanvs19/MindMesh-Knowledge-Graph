@@ -1,4 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -8,39 +13,74 @@ import {
 } from "../../store/slices/graphSlice";
 
 import GraphForm from "./GraphForm";
+
 import EmptyState from "../common/EmptyState";
 
+
 function GraphList() {
+
   const dispatch = useDispatch();
+
+  /* --------------------------------
+     USER
+  -------------------------------- */
 
   const user = useSelector(
     (state) => state.auth?.user
   );
 
+
+  /* --------------------------------
+     GRAPH REDUX STATE
+  -------------------------------- */
+
   const graphState = useSelector(
     (state) => state.graphs || {}
   );
 
-  const {
-    items = [],
-    totalPages = 0,
-    totalElements = 0,
-    loading = false,
-    error = null,
-  } = graphState;
+  const items =
+    graphState.items || [];
 
-  const [page, setPage] = useState(0);
-  const [search, setSearch] = useState("");
-  const [showForm, setShowForm] = useState(false);
-  const [feedback, setFeedback] = useState("");
-  const [deletingId, setDeletingId] = useState(null);
+  const loading =
+    graphState.loading || false;
 
-  /*
-   * T10
-   *
-   * Load current user's graphs.
-   */
+  const error =
+    graphState.error || null;
+
+  const totalPages =
+    graphState.totalPages || 0;
+
+  const totalElements =
+    graphState.totalElements ||
+    items.length;
+
+
+  /* --------------------------------
+     LOCAL STATE
+  -------------------------------- */
+
+  const [page, setPage] =
+    useState(0);
+
+  const [search, setSearch] =
+    useState("");
+
+  const [showForm, setShowForm] =
+    useState(false);
+
+  const [feedback, setFeedback] =
+    useState("");
+
+  const [deletingId, setDeletingId] =
+    useState(null);
+
+
+  /* --------------------------------
+     LOAD GRAPHS
+  -------------------------------- */
+
   useEffect(() => {
+
     if (!user) {
       return;
     }
@@ -61,225 +101,321 @@ function GraphList() {
         size: 10,
       })
     );
-  }, [dispatch, user, page]);
 
-  /*
-   * Clear feedback after a short period.
-   */
+  }, [
+    dispatch,
+    user,
+    page,
+  ]);
+
+
+  /* --------------------------------
+     CLEAR FEEDBACK
+  -------------------------------- */
+
   useEffect(() => {
+
     if (!feedback) {
       return;
     }
 
-    const timer = setTimeout(() => {
-      setFeedback("");
-    }, 3000);
+    const timer =
+      setTimeout(() => {
+        setFeedback("");
+      }, 4000);
 
-    return () => clearTimeout(timer);
+    return () =>
+      clearTimeout(timer);
+
   }, [feedback]);
 
-  /*
-   * Search/filter graphs.
-   */
-  const filteredGraphs = useMemo(() => {
-    const searchText = search
-      .trim()
-      .toLowerCase();
 
-    if (!searchText) {
-      return items;
-    }
+  /* --------------------------------
+     SEARCH
+  -------------------------------- */
 
-    return items.filter((graph) => {
-      const title =
-        graph?.title || "";
+  const filteredGraphs =
+    useMemo(() => {
 
-      const description =
-        graph?.description || "";
+      const query =
+        search
+          .trim()
+          .toLowerCase();
 
-      return (
-        title
-          .toLowerCase()
-          .includes(searchText) ||
-        description
-          .toLowerCase()
-          .includes(searchText)
-      );
-    });
-  }, [items, search]);
-
-  /*
-   * Create graph.
-   */
-  const handleCreate = async (graphData) => {
-    try {
-      const userId =
-        user?.id ||
-        user?.userId ||
-        user?.accountId;
-
-      const payload = {
-        ...graphData,
-      };
-
-      if (userId) {
-        payload.owner = {
-          id: userId,
-        };
+      if (!query) {
+        return items;
       }
 
-      const result = await dispatch(
-        createGraph(payload)
-      );
+      return items.filter(
+        (graph) => {
 
-      if (
-        createGraph.fulfilled.match(result)
-      ) {
-        setShowForm(false);
+          const title =
+            graph?.title || "";
 
-        setFeedback(
-          "Knowledge graph created successfully."
-        );
+          const description =
+            graph?.description || "";
 
-        /*
-         * Reload the current page so the newly
-         * created graph appears.
-         */
-        if (userId) {
-          dispatch(
-            fetchMyGraphs({
-              userId,
-              page,
-              size: 10,
-            })
+          return (
+            title
+              .toLowerCase()
+              .includes(query) ||
+
+            description
+              .toLowerCase()
+              .includes(query)
           );
         }
+      );
+
+    }, [
+      items,
+      search,
+    ]);
+
+
+  /* --------------------------------
+     CREATE GRAPH
+  -------------------------------- */
+
+  const handleCreate =
+    async (graphData) => {
+
+      try {
+
+        const userId =
+          user?.id ||
+          user?.userId ||
+          user?.accountId;
+
+        const payload = {
+          ...graphData,
+        };
+
+        if (userId) {
+
+          payload.owner = {
+            id: userId,
+          };
+
+        }
+
+        const result =
+          await dispatch(
+            createGraph(payload)
+          );
+
+        if (
+          createGraph.fulfilled
+            .match(result)
+        ) {
+
+          setShowForm(false);
+
+          setFeedback(
+            "Knowledge graph created successfully."
+          );
+
+          if (userId) {
+
+            dispatch(
+              fetchMyGraphs({
+                userId,
+                page,
+                size: 10,
+              })
+            );
+
+          }
+
+        }
+
+      } catch (error) {
+
+        setFeedback(
+          "Unable to create knowledge graph."
+        );
+
       }
-    } catch (err) {
-      setFeedback(
-        "Unable to create knowledge graph."
-      );
-    }
-  };
 
-  /*
-   * T11
-   *
-   * Delete graph and display feedback.
-   */
-  const handleDelete = async (graphId) => {
-    if (!graphId) {
-      return;
-    }
+    };
 
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this knowledge graph?"
-    );
 
-    if (!confirmed) {
-      return;
-    }
+  /* --------------------------------
+     DELETE GRAPH
+     
+     T11
+  -------------------------------- */
 
-    try {
-      setDeletingId(graphId);
-      setFeedback("");
+  const handleDelete =
+    async (graphId) => {
 
-      const result = await dispatch(
-        deleteGraph(graphId)
-      );
+      if (!graphId) {
+        return;
+      }
+
+      try {
+
+        setDeletingId(graphId);
+
+        setFeedback("");
+
+        const result =
+          await dispatch(
+            deleteGraph(graphId)
+          );
+
+
+        if (
+          deleteGraph.fulfilled
+            .match(result)
+        ) {
+
+          /*
+           * Backend response:
+           *
+           * KnowledgeGraph deleted successfully.
+           */
+
+          const message =
+            result.payload?.message ||
+            "KnowledgeGraph deleted successfully.";
+
+          setFeedback(message);
+
+        } else {
+
+          setFeedback(
+            result.payload ||
+            "Unable to delete knowledge graph."
+          );
+
+        }
+
+      } catch (error) {
+
+        setFeedback(
+          error?.response?.data?.message ||
+          "Unable to delete knowledge graph."
+        );
+
+      } finally {
+
+        setDeletingId(null);
+
+      }
+
+    };
+
+
+  /* --------------------------------
+     EMPTY STATE CTA
+     
+     T25
+  -------------------------------- */
+
+  const handleEmptyStateAction =
+    () => {
+
+      setShowForm(true);
+
+    };
+
+
+  /* --------------------------------
+     PAGINATION
+  -------------------------------- */
+
+  const handlePrevious =
+    () => {
+
+      if (page > 0) {
+
+        setPage(
+          (current) =>
+            current - 1
+        );
+
+      }
+
+    };
+
+
+  const handleNext =
+    () => {
 
       if (
-        deleteGraph.fulfilled.match(result)
+        totalPages > 0 &&
+        page + 1 < totalPages
       ) {
-        /*
-         * The backend returns:
-         * "KnowledgeGraph deleted successfully."
-         *
-         * We show frontend feedback as well.
-         */
-        setFeedback(
-          "KnowledgeGraph deleted successfully."
+
+        setPage(
+          (current) =>
+            current + 1
         );
 
-        /*
-         * If the deleted graph was the last
-         * graph on this page, update the UI.
-         *
-         * The Redux reducer also removes it
-         * from items.
-         */
-      } else {
-        setFeedback(
-          result.payload ||
-            "Unable to delete knowledge graph."
-        );
       }
-    } catch (err) {
-      setFeedback(
-        err?.response?.data?.message ||
-          "Unable to delete knowledge graph."
-      );
-    } finally {
-      setDeletingId(null);
-    }
-  };
 
-  /*
-   * Open create form from EmptyState.
-   *
-   * T25:
-   * CTA is specifically related to the
-   * knowledge-graph domain.
-   */
-  const handleEmptyStateAction = () => {
-    setShowForm(true);
-  };
+    };
 
-  /*
-   * Pagination.
-   */
-  const handlePrevious = () => {
-    if (page > 0) {
-      setPage((current) => current - 1);
-    }
-  };
 
-  const handleNext = () => {
-    if (
-      totalPages > 0 &&
-      page + 1 < totalPages
-    ) {
-      setPage((current) => current + 1);
-    }
-  };
+  /* --------------------------------
+     RENDER
+  -------------------------------- */
 
   return (
+
     <section
       className="graph-list"
       data-testid="graph-list"
     >
-      <div className="graph-list-header">
+
+      {/* ===========================
+          HEADER
+      ============================ */}
+
+      <div
+        className="graph-list-header"
+      >
+
         <div>
-          <h1>Mind Graphs</h1>
+
+          <h1>
+            Mind Graphs
+          </h1>
 
           <p>
-            Explore and manage your knowledge graphs.
+            Explore and manage your
+            knowledge graphs.
           </p>
+
         </div>
+
 
         <button
           type="button"
           onClick={() =>
-            setShowForm((current) => !current)
+            setShowForm(
+              (current) =>
+                !current
+            )
           }
         >
+
           {showForm
             ? "Close"
             : "Create Knowledge Graph"}
+
         </button>
+
       </div>
 
+
+      {/* ===========================
+          T11 DELETE FEEDBACK
+      ============================ */}
+
       {feedback && (
+
         <div
           className="delete-feedback"
           role="status"
@@ -287,172 +423,330 @@ function GraphList() {
         >
           {feedback}
         </div>
+
       )}
 
+
+      {/* ===========================
+          ERROR
+      ============================ */}
+
       {error && (
+
         <div
           className="error-message"
           role="alert"
+          data-testid="graph-error"
         >
+
           {typeof error === "string"
             ? error
             : error?.message ||
               "Unable to load knowledge graphs."}
+
         </div>
+
       )}
 
+
+      {/* ===========================
+          CREATE FORM
+      ============================ */}
+
       {showForm && (
-        <div className="graph-form-container">
+
+        <div
+          className="graph-form-container"
+        >
+
           <GraphForm
-            onSuccess={handleCreate}
+            onSuccess={
+              handleCreate
+            }
+
             onCancel={() =>
               setShowForm(false)
             }
           />
+
         </div>
+
       )}
 
-      <div className="graph-search">
+
+      {/* ===========================
+          SEARCH
+      ============================ */}
+
+      <div
+        className="graph-search"
+      >
+
         <input
           type="text"
-          placeholder="Search knowledge graphs..."
           value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
+          placeholder="Search knowledge graphs..."
           aria-label="Search knowledge graphs"
+
+          onChange={(event) =>
+            setSearch(
+              event.target.value
+            )
+          }
         />
+
       </div>
 
+
+      {/* ===========================
+          LOADING
+      ============================ */}
+
       {loading && (
+
         <div
           className="loading-state"
           role="status"
         >
+
           Loading knowledge graphs...
+
         </div>
+
       )}
+
+
+      {/* ===========================
+          GRAPH LIST
+      ============================ */}
 
       {!loading &&
         filteredGraphs.length > 0 && (
+
           <div
             className="graph-grid"
             data-testid="graph-results"
           >
-            {filteredGraphs.map((graph) => (
-              <article
-                className="graph-card"
-                key={graph.id}
-                data-testid={`graph-${graph.id}`}
-              >
-                <div className="graph-card-content">
-                  <h3>
-                    {graph.title ||
-                      "Untitled Knowledge Graph"}
-                  </h3>
 
-                  <p>
-                    {graph.description ||
-                      "No description available."}
-                  </p>
+            {filteredGraphs.map(
+              (graph) => (
 
-                  <div className="graph-meta">
-                    <span>
-                      Nodes:{" "}
-                      {graph.nodeCount ?? 0}
-                    </span>
+                <article
+                  className="graph-card"
+                  key={graph.id}
+                  data-testid={
+                    `graph-${graph.id}`
+                  }
+                >
 
-                    <span>
-                      Edges:{" "}
-                      {graph.edgeCount ?? 0}
-                    </span>
-                  </div>
-                </div>
+                  {/* Graph information */}
 
-                <div className="graph-card-actions">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleDelete(graph.id)
-                    }
-                    disabled={
-                      deletingId === graph.id
-                    }
-                    data-testid={`delete-${graph.id}`}
+                  <div
+                    className="graph-card-content"
                   >
-                    {deletingId === graph.id
-                      ? "Deleting..."
-                      : "Delete"}
-                  </button>
-                </div>
-              </article>
-            ))}
+
+                    <h3>
+
+                      {graph.title ||
+                        "Untitled Knowledge Graph"}
+
+                    </h3>
+
+
+                    <p>
+
+                      {graph.description ||
+                        "No description available."}
+
+                    </p>
+
+
+                    <div
+                      className="graph-meta"
+                    >
+
+                      <span>
+
+                        Nodes:{" "}
+                        {graph.nodeCount ??
+                          0}
+
+                      </span>
+
+
+                      <span>
+
+                        Edges:{" "}
+                        {graph.edgeCount ??
+                          0}
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+
+                  {/* Actions */}
+
+                  <div
+                    className="graph-card-actions"
+                  >
+
+                    <button
+                      type="button"
+
+                      onClick={() =>
+                        handleDelete(
+                          graph.id
+                        )
+                      }
+
+                      disabled={
+                        deletingId ===
+                        graph.id
+                      }
+
+                      data-testid={
+                        `delete-${graph.id}`
+                      }
+                    >
+
+                      {deletingId ===
+                      graph.id
+                        ? "Deleting..."
+                        : "Delete"}
+
+                    </button>
+
+                  </div>
+
+                </article>
+
+              )
+            )}
+
           </div>
+
         )}
+
+
+      {/* ===========================
+          EMPTY STATE
+          
+          T11 + T25
+      ============================ */}
 
       {!loading &&
         filteredGraphs.length === 0 && (
+
           <EmptyState
+
             title={
               search
                 ? "No knowledge graphs found"
                 : "No knowledge graphs yet"
             }
+
             message={
               search
                 ? "Try a different search term."
                 : "Create your first knowledge graph to start organizing concepts and relationships."
             }
-            actionLabel="Create Knowledge Graph"
+
+            actionLabel={
+              "Create Knowledge Graph"
+            }
+
+            domain={
+              "knowledge graph"
+            }
+
             onAction={
               search
                 ? undefined
                 : handleEmptyStateAction
             }
-            domain="knowledge graph"
+
           />
+
         )}
+
+
+      {/* ===========================
+          PAGINATION
+      ============================ */}
 
       {!loading &&
         filteredGraphs.length > 0 &&
         totalPages > 0 && (
+
           <div
             className="pagination"
             data-testid="pagination"
           >
+
             <button
               type="button"
-              onClick={handlePrevious}
-              disabled={page === 0}
+              onClick={
+                handlePrevious
+              }
+              disabled={
+                page === 0
+              }
             >
               Previous
             </button>
 
+
             <span>
-              Page {page + 1} of{" "}
+
+              Page{" "}
+              {page + 1}
+              {" "}of{" "}
               {totalPages}
+
             </span>
+
 
             <button
               type="button"
-              onClick={handleNext}
+              onClick={
+                handleNext
+              }
               disabled={
-                page + 1 >= totalPages
+                page + 1 >=
+                totalPages
               }
             >
               Next
             </button>
+
           </div>
+
         )}
+
+
+      {/* ===========================
+          TOTAL COUNT
+      ============================ */}
 
       {!loading &&
         totalElements > 0 && (
-          <div className="graph-count">
+
+          <div
+            className="graph-count"
+          >
+
             Total knowledge graphs:{" "}
             {totalElements}
+
           </div>
+
         )}
+
     </section>
+
   );
 }
 

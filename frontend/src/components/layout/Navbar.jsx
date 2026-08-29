@@ -9,44 +9,69 @@ function Navbar() {
 
   const user = useSelector((state) => state.auth?.user);
 
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate("/login");
-  };
-
   const role = user?.role || user?.domainRole;
 
   const isAdmin =
     role === "ADMIN" ||
     role === "admin";
 
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
+
   return (
     <nav className="navbar">
+
+      {/* Logo */}
       <div className="navbar-brand">
-        <Link to="/">MindMesh</Link>
+        <Link to="/">
+          MindMesh
+        </Link>
       </div>
 
+      {/* Navigation */}
       <div className="navbar-links">
-        <Link to="/">Home</Link>
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/graphs">Mind Graphs</Link>
-        <Link to="/activity">Activity logs</Link>
 
+        <Link to="/">
+          Home
+        </Link>
+
+        <Link to="/dashboard">
+          Dashboard
+        </Link>
+
+        <Link to="/graphs">
+          Mind Graphs
+        </Link>
+
+        <Link to="/activity">
+          Activity Logs
+        </Link>
+
+        {/* T6: ADMIN ONLY */}
         {isAdmin && (
           <Link
             to="/admin"
-            className="admin-button"
             data-testid="admin-button"
+            className="admin-button"
           >
             Admin Panel
           </Link>
         )}
+
       </div>
 
+      {/* User section */}
       <div className="navbar-user">
-        <span data-testid="current-username">
-          {user?.username || "Guest"}
-        </span>
+
+        {user && (
+          <span data-testid="current-username">
+            {user.username ||
+              user.name ||
+              "User"}
+          </span>
+        )}
 
         {user && (
           <button
@@ -56,7 +81,9 @@ function Navbar() {
             Logout
           </button>
         )}
+
       </div>
+
     </nav>
   );
 }
