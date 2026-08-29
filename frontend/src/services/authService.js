@@ -1,23 +1,43 @@
-import api from "./api";
+import axios from "axios";
 
-const authService = {
-  login: async (credentials) => {
-    const response = await api.post("/auth/login", credentials);
-    return response.data;
+const api = axios.create({
+  baseURL: "http://localhost:8080/api",
+  headers: {
+    "Content-Type": "application/json",
   },
+});
 
-  register: async (userData) => {
-    const response = await api.post("/auth/register", userData);
-    return response.data;
+api.interceptors.request.use(
+  (config) => {
+    const storedUser = localStorage.getItem("user");
+
+    if (storedUser) {
+      try {
+        const user = JSON.parse(storedUser);
+
+        if (user?.accessToken) {
+          config.headers.Authorization = `Bearer ${user.accessToken}`;
+        }
+      } catch (error) {
+        console.error("Invalid stored user:", error);
+      }
+    }
+
+    return config;
   },
+  (error) => Promise.reject(error)
+);
 
-  logout: () => {
-    localStorage.removeItem("token");
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("user");
+      window.location.href = "/login";
+    }
+
+    return Promise.reject(error);
   }
-};
+);
 
-export const login = authService.login;
-export const register = authService.register;
-export const logout = authService.logout;
-
-export default authService;
+export default api;
