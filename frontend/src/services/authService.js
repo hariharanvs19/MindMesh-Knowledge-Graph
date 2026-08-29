@@ -1,33 +1,23 @@
 import api from "./api";
 
 const authService = {
-  login: async (username, password) => {
-    const response = await api.post("/auth/login", {
-      username,
-      password,
-    });
-
-    if (response.data) {
-      localStorage.setItem("user", JSON.stringify(response.data));
-    }
-
+  login: async (credentials) => {
+    const response = await api.post("/auth/login", credentials);
     return response.data;
   },
 
-  register: async (username, email, password, role) => {
-    const response = await api.post("/auth/register", {
-      username,
-      email,
-      password,
-      role,
-    });
-
+  register: async (userData) => {
+    const response = await api.post("/auth/register", userData);
     return response.data;
   },
 
   logout: () => {
-    localStorage.removeItem("user");
-  },
+    localStorage.removeItem("token");
+  }
 };
+
+export const login = authService.login;
+export const register = authService.register;
+export const logout = authService.logout;
 
 export default authService;
