@@ -6,20 +6,12 @@ const EmptyState = ({ onAction }) => {
       className="empty-state"
       data-testid="empty-state"
     >
-      <div
-        className="empty-state-icon"
-        aria-hidden="true"
-      >
-      
-      </div>
-
       <h2>
         No interactive graphs yet
       </h2>
 
       <p>
-        You haven't built any interactive
-        graphs yet.
+        You haven't built any interactive graphs yet.
       </p>
 
       <button
