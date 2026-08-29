@@ -18,9 +18,9 @@ import GraphForm from "./GraphForm";
 
 const GraphList = () => {
 
-  // ==========================================
+  // =====================================================
   // REDUX
-  // ==========================================
+  // =====================================================
 
   const dispatch = useDispatch();
 
@@ -49,24 +49,112 @@ const GraphList = () => {
     graphState.totalElements ?? items.length;
 
 
-  // ==========================================
-  // ADMIN / NON-ADMIN CHECK
+  // =====================================================
+  // GET USER ROLE
   // T6 + T7
-  // ==========================================
+  // =====================================================
 
-  const role =
-    user?.role ||
-    user?.domainRole ||
-    user?.domain_role ||
-    "";
+  const getUserRole = (currentUser) => {
+
+    if (!currentUser) {
+      return "";
+    }
+
+    // Normal role
+    if (
+      typeof currentUser.role === "string"
+    ) {
+      return currentUser.role;
+    }
+
+    // Domain role
+    if (
+      typeof currentUser.domainRole === "string"
+    ) {
+      return currentUser.domainRole;
+    }
+
+    // Snake case domain role
+    if (
+      typeof currentUser.domain_role === "string"
+    ) {
+      return currentUser.domain_role;
+    }
+
+    // Roles array
+    if (
+      Array.isArray(currentUser.roles)
+    ) {
+
+      const firstRole =
+        currentUser.roles[0];
+
+      if (
+        typeof firstRole === "string"
+      ) {
+        return firstRole;
+      }
+
+      if (firstRole?.name) {
+        return firstRole.name;
+      }
+
+      if (firstRole?.authority) {
+        return firstRole.authority;
+      }
+    }
+
+    // Authorities array
+    if (
+      Array.isArray(
+        currentUser.authorities
+      )
+    ) {
+
+      const firstAuthority =
+        currentUser.authorities[0];
+
+      if (
+        typeof firstAuthority === "string"
+      ) {
+        return firstAuthority;
+      }
+
+      if (
+        firstAuthority?.authority
+      ) {
+        return firstAuthority.authority;
+      }
+
+      if (
+        firstAuthority?.name
+      ) {
+        return firstAuthority.name;
+      }
+    }
+
+    return "";
+  };
+
+
+  const userRole =
+    getUserRole(user);
+
+
+  const normalizedRole =
+    String(userRole)
+      .replace(/^ROLE_/i, "")
+      .trim()
+      .toUpperCase();
+
 
   const isAdmin =
-    String(role).toUpperCase() === "ADMIN";
+    normalizedRole === "ADMIN";
 
 
-  // ==========================================
+  // =====================================================
   // USER ID
-  // ==========================================
+  // =====================================================
 
   const userId =
     user?.id ||
@@ -74,9 +162,9 @@ const GraphList = () => {
     user?.accountId;
 
 
-  // ==========================================
+  // =====================================================
   // LOCAL STATE
-  // ==========================================
+  // =====================================================
 
   const [page, setPage] =
     useState(0);
@@ -94,9 +182,9 @@ const GraphList = () => {
     useState(null);
 
 
-  // ==========================================
-  // LOAD GRAPHS
-  // ==========================================
+  // =====================================================
+  // FETCH GRAPHS
+  // =====================================================
 
   useEffect(() => {
 
@@ -119,9 +207,9 @@ const GraphList = () => {
   ]);
 
 
-  // ==========================================
+  // =====================================================
   // SEARCH
-  // ==========================================
+  // =====================================================
 
   const filteredGraphs =
     useMemo(() => {
@@ -148,7 +236,6 @@ const GraphList = () => {
             title
               .toLowerCase()
               .includes(query) ||
-
             description
               .toLowerCase()
               .includes(query)
@@ -163,9 +250,9 @@ const GraphList = () => {
     ]);
 
 
-  // ==========================================
+  // =====================================================
   // CREATE GRAPH
-  // ==========================================
+  // =====================================================
 
   const handleCreate =
     async (graphData) => {
@@ -235,10 +322,10 @@ const GraphList = () => {
     };
 
 
-  // ==========================================
+  // =====================================================
   // DELETE GRAPH
   // T11
-  // ==========================================
+  // =====================================================
 
   const handleDelete =
     async (graphId) => {
@@ -271,15 +358,6 @@ const GraphList = () => {
             "KnowledgeGraph deleted successfully."
           );
 
-
-          /*
-           * Reload graph list.
-           *
-           * If the deleted graph was the
-           * last graph, the returned list
-           * will be empty and EmptyState
-           * will be displayed.
-           */
 
           if (userId) {
 
@@ -318,10 +396,10 @@ const GraphList = () => {
     };
 
 
-  // ==========================================
+  // =====================================================
   // EMPTY STATE CTA
   // T25
-  // ==========================================
+  // =====================================================
 
   const handleBuildFirstMesh =
     () => {
@@ -331,9 +409,9 @@ const GraphList = () => {
     };
 
 
-  // ==========================================
+  // =====================================================
   // PAGINATION
-  // ==========================================
+  // =====================================================
 
   const handlePrevious =
     () => {
@@ -373,9 +451,9 @@ const GraphList = () => {
     };
 
 
-  // ==========================================
+  // =====================================================
   // RENDER
-  // ==========================================
+  // =====================================================
 
   return (
 
@@ -384,9 +462,9 @@ const GraphList = () => {
       data-testid="graph-list"
     >
 
-      {/* ====================================
+      {/* =================================================
           HEADER
-      ===================================== */}
+      ================================================= */}
 
       <div
         className="graph-list-header"
@@ -406,15 +484,11 @@ const GraphList = () => {
         </div>
 
 
-        {/* ==================================
-            T6 + T7
-
-            ADMIN:
-              Button visible
-
-            NON-ADMIN:
-              Button absent
-        =================================== */}
+        {/* =================================================
+            T6 — ADMIN PRIVILEGED BUTTON
+           
+            Only ADMIN can see this button.
+        ================================================= */}
 
         {isAdmin && (
 
@@ -432,10 +506,10 @@ const GraphList = () => {
       </div>
 
 
-      {/* ====================================
+      {/* =================================================
           FEEDBACK
           T11
-      ===================================== */}
+      ================================================= */}
 
       {feedback && (
 
@@ -450,9 +524,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
+      {/* =================================================
           ERROR
-      ===================================== */}
+      ================================================= */}
 
       {error && (
 
@@ -472,9 +546,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
-          GRAPH FORM
-      ===================================== */}
+      {/* =================================================
+          CREATE FORM
+      ================================================= */}
 
       {showForm && (
 
@@ -497,9 +571,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
+      {/* =================================================
           SEARCH
-      ===================================== */}
+      ================================================= */}
 
       <div
         className="graph-search"
@@ -521,9 +595,9 @@ const GraphList = () => {
       </div>
 
 
-      {/* ====================================
+      {/* =================================================
           LOADING
-      ===================================== */}
+      ================================================= */}
 
       {loading && (
 
@@ -537,9 +611,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
-          GRAPH LIST
-      ===================================== */}
+      {/* =================================================
+          GRAPH CARDS
+      ================================================= */}
 
       {!loading &&
         filteredGraphs.length > 0 && (
@@ -565,18 +639,14 @@ const GraphList = () => {
                   >
 
                     <h3>
-
                       {graph.title ||
                         "Untitled Knowledge Graph"}
-
                     </h3>
 
 
                     <p>
-
                       {graph.description ||
                         "No description available."}
-
                     </p>
 
 
@@ -602,9 +672,9 @@ const GraphList = () => {
                   </div>
 
 
-                  {/* ==================================
-                      DELETE BUTTON
-                  =================================== */}
+                  {/* =================================================
+                      DELETE
+                  ================================================= */}
 
                   <div
                     className="graph-card-actions"
@@ -648,10 +718,10 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
+      {/* =================================================
           EMPTY STATE
           T11 + T25
-      ===================================== */}
+      ================================================= */}
 
       {!loading &&
         filteredGraphs.length === 0 && (
@@ -665,9 +735,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
+      {/* =================================================
           PAGINATION
-      ===================================== */}
+      ================================================= */}
 
       {!loading &&
         filteredGraphs.length > 0 &&
@@ -717,9 +787,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ====================================
+      {/* =================================================
           TOTAL COUNT
-      ===================================== */}
+      ================================================= */}
 
       {!loading &&
         totalElements > 0 && (
@@ -727,10 +797,8 @@ const GraphList = () => {
           <div
             className="graph-count"
           >
-
             Total knowledge graphs:{" "}
             {totalElements}
-
           </div>
 
       )}
@@ -740,5 +808,6 @@ const GraphList = () => {
   );
 
 };
+
 
 export default GraphList;
