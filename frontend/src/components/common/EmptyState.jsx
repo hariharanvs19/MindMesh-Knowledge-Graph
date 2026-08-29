@@ -18,7 +18,8 @@ const EmptyState = ({ onAction }) => {
       </h2>
 
       <p>
-        You haven't built any interactive graphs yet.
+        You haven't built any interactive
+        graphs yet.
       </p>
 
       <button

@@ -18,9 +18,9 @@ import GraphForm from "./GraphForm";
 
 const GraphList = () => {
 
-  /* ==============================
-     REDUX
-  ============================== */
+  // ==========================================
+  // REDUX
+  // ==========================================
 
   const dispatch = useDispatch();
 
@@ -49,13 +49,40 @@ const GraphList = () => {
     graphState.totalElements ?? items.length;
 
 
-  /* ==============================
-     LOCAL STATE
-  ============================== */
+  // ==========================================
+  // ADMIN / NON-ADMIN CHECK
+  // T6 + T7
+  // ==========================================
 
-  const [page, setPage] = useState(0);
+  const role =
+    user?.role ||
+    user?.domainRole ||
+    user?.domain_role ||
+    "";
 
-  const [search, setSearch] = useState("");
+  const isAdmin =
+    String(role).toUpperCase() === "ADMIN";
+
+
+  // ==========================================
+  // USER ID
+  // ==========================================
+
+  const userId =
+    user?.id ||
+    user?.userId ||
+    user?.accountId;
+
+
+  // ==========================================
+  // LOCAL STATE
+  // ==========================================
+
+  const [page, setPage] =
+    useState(0);
+
+  const [search, setSearch] =
+    useState("");
 
   const [showForm, setShowForm] =
     useState(false);
@@ -67,19 +94,9 @@ const GraphList = () => {
     useState(null);
 
 
-  /* ==============================
-     USER ID
-  ============================== */
-
-  const userId =
-    user?.id ||
-    user?.userId ||
-    user?.accountId;
-
-
-  /* ==============================
-     LOAD GRAPHS
-  ============================== */
+  // ==========================================
+  // LOAD GRAPHS
+  // ==========================================
 
   useEffect(() => {
 
@@ -102,259 +119,263 @@ const GraphList = () => {
   ]);
 
 
-  /* ==============================
-     SEARCH
-  ============================== */
+  // ==========================================
+  // SEARCH
+  // ==========================================
 
-  const filteredGraphs = useMemo(() => {
+  const filteredGraphs =
+    useMemo(() => {
 
-    const query =
-      search.trim().toLowerCase();
+      const query =
+        search
+          .trim()
+          .toLowerCase();
 
-    if (!query) {
-      return items;
-    }
-
-    return items.filter((graph) => {
-
-      const title =
-        graph?.title || "";
-
-      const description =
-        graph?.description || "";
-
-      return (
-        title
-          .toLowerCase()
-          .includes(query) ||
-
-        description
-          .toLowerCase()
-          .includes(query)
-      );
-
-    });
-
-  }, [
-    items,
-    search,
-  ]);
-
-
-  /* ==============================
-     CREATE GRAPH
-  ============================== */
-
-  const handleCreate = async (
-    graphData
-  ) => {
-
-    try {
-
-      const payload = {
-        ...graphData,
-      };
-
-      if (userId) {
-
-        payload.owner = {
-          id: userId,
-        };
-
+      if (!query) {
+        return items;
       }
 
-      const result =
-        await dispatch(
-          createGraph(payload)
-        );
+      return items.filter(
+        (graph) => {
+
+          const title =
+            graph?.title || "";
+
+          const description =
+            graph?.description || "";
+
+          return (
+            title
+              .toLowerCase()
+              .includes(query) ||
+
+            description
+              .toLowerCase()
+              .includes(query)
+          );
+
+        }
+      );
+
+    }, [
+      items,
+      search,
+    ]);
 
 
-      if (
-        createGraph.fulfilled.match(
-          result
-        )
-      ) {
+  // ==========================================
+  // CREATE GRAPH
+  // ==========================================
 
-        setShowForm(false);
+  const handleCreate =
+    async (graphData) => {
 
-        setFeedback(
-          "KnowledgeGraph created successfully."
-        );
+      try {
 
+        const payload = {
+          ...graphData,
+        };
 
         if (userId) {
 
-          dispatch(
-            fetchMyGraphs({
-              userId,
-              page,
-              size: 10,
-            })
+          payload.owner = {
+            id: userId,
+          };
+
+        }
+
+        const result =
+          await dispatch(
+            createGraph(payload)
+          );
+
+
+        if (
+          createGraph.fulfilled.match(
+            result
+          )
+        ) {
+
+          setShowForm(false);
+
+          setFeedback(
+            "KnowledgeGraph created successfully."
+          );
+
+
+          if (userId) {
+
+            dispatch(
+              fetchMyGraphs({
+                userId,
+                page,
+                size: 10,
+              })
+            );
+
+          }
+
+        } else {
+
+          setFeedback(
+            result.payload ||
+            "Unable to create knowledge graph."
           );
 
         }
 
-      } else {
+      } catch (err) {
 
         setFeedback(
-          result.payload ||
           "Unable to create knowledge graph."
         );
 
       }
 
-    } catch (err) {
-
-      setFeedback(
-        "Unable to create knowledge graph."
-      );
-
-    }
-
-  };
+    };
 
 
-  /* ==============================
-     DELETE GRAPH
-     
-     T11
-  ============================== */
+  // ==========================================
+  // DELETE GRAPH
+  // T11
+  // ==========================================
 
-  const handleDelete = async (
-    graphId
-  ) => {
+  const handleDelete =
+    async (graphId) => {
 
-    if (!graphId) {
-      return;
-    }
+      if (!graphId) {
+        return;
+      }
 
-    setDeletingId(graphId);
+      try {
 
-    setFeedback("");
+        setDeletingId(graphId);
 
-
-    try {
-
-      const result =
-        await dispatch(
-          deleteGraph(graphId)
-        );
+        setFeedback("");
 
 
-      if (
-        deleteGraph.fulfilled.match(
-          result
-        )
-      ) {
-
-        /*
-         * The backend contract returns:
-         *
-         * KnowledgeGraph deleted successfully.
-         */
-
-        setFeedback(
-          result.payload?.message ||
-          "KnowledgeGraph deleted successfully."
-        );
-
-
-        /*
-         * Reload the current page.
-         *
-         * If this was the last graph,
-         * Redux receives an empty list and
-         * EmptyState is rendered.
-         */
-
-        if (userId) {
-
+        const result =
           await dispatch(
-            fetchMyGraphs({
-              userId,
-              page,
-              size: 10,
-            })
+            deleteGraph(graphId)
+          );
+
+
+        if (
+          deleteGraph.fulfilled.match(
+            result
+          )
+        ) {
+
+          setFeedback(
+            result.payload?.message ||
+            "KnowledgeGraph deleted successfully."
+          );
+
+
+          /*
+           * Reload graph list.
+           *
+           * If the deleted graph was the
+           * last graph, the returned list
+           * will be empty and EmptyState
+           * will be displayed.
+           */
+
+          if (userId) {
+
+            await dispatch(
+              fetchMyGraphs({
+                userId,
+                page,
+                size: 10,
+              })
+            );
+
+          }
+
+        } else {
+
+          setFeedback(
+            result.payload ||
+            "Unable to delete knowledge graph."
           );
 
         }
 
-      } else {
+      } catch (err) {
 
         setFeedback(
-          result.payload ||
+          err?.response?.data?.message ||
           "Unable to delete knowledge graph."
         );
 
+      } finally {
+
+        setDeletingId(null);
+
       }
 
-    } catch (err) {
+    };
 
-      setFeedback(
-        err?.response?.data?.message ||
-        "Unable to delete knowledge graph."
+
+  // ==========================================
+  // EMPTY STATE CTA
+  // T25
+  // ==========================================
+
+  const handleBuildFirstMesh =
+    () => {
+
+      setShowForm(true);
+
+    };
+
+
+  // ==========================================
+  // PAGINATION
+  // ==========================================
+
+  const handlePrevious =
+    () => {
+
+      setPage(
+        (currentPage) =>
+          Math.max(
+            0,
+            currentPage - 1
+          )
       );
 
-    } finally {
-
-      setDeletingId(null);
-
-    }
-
-  };
+    };
 
 
-  /* ==============================
-     EMPTY STATE ACTION
-     
-     T25
-  ============================== */
+  const handleNext =
+    () => {
 
-  const handleBuildFirstMesh = () => {
+      setPage(
+        (currentPage) => {
 
-    setShowForm(true);
+          if (
+            totalPages > 0 &&
+            currentPage + 1 >=
+              totalPages
+          ) {
 
-  };
+            return currentPage;
 
+          }
 
-  /* ==============================
-     PAGINATION
-  ============================== */
+          return currentPage + 1;
 
-  const handlePrevious = () => {
+        }
+      );
 
-    setPage((currentPage) =>
-      Math.max(
-        0,
-        currentPage - 1
-      )
-    );
-
-  };
+    };
 
 
-  const handleNext = () => {
-
-    setPage((currentPage) => {
-
-      if (
-        totalPages > 0 &&
-        currentPage + 1 >=
-          totalPages
-      ) {
-        return currentPage;
-      }
-
-      return currentPage + 1;
-
-    });
-
-  };
-
-
-  /* ==============================
-     RENDER
-  ============================== */
+  // ==========================================
+  // RENDER
+  // ==========================================
 
   return (
 
@@ -363,9 +384,9 @@ const GraphList = () => {
       data-testid="graph-list"
     >
 
-      {/* ==========================
+      {/* ====================================
           HEADER
-      =========================== */}
+      ===================================== */}
 
       <div
         className="graph-list-header"
@@ -385,28 +406,36 @@ const GraphList = () => {
         </div>
 
 
-        {/* ========================
-            T6
-            PRIVILEGED CREATE BUTTON
-        ========================= */}
+        {/* ==================================
+            T6 + T7
 
-        <button
-          type="button"
-          onClick={() =>
-            setShowForm(true)
-          }
-        >
-          + Create New Mesh
-        </button>
+            ADMIN:
+              Button visible
+
+            NON-ADMIN:
+              Button absent
+        =================================== */}
+
+        {isAdmin && (
+
+          <button
+            type="button"
+            onClick={() =>
+              setShowForm(true)
+            }
+          >
+            + Create New Mesh
+          </button>
+
+        )}
 
       </div>
 
 
-      {/* ==========================
+      {/* ====================================
           FEEDBACK
-          
           T11
-      =========================== */}
+      ===================================== */}
 
       {feedback && (
 
@@ -421,9 +450,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
+      {/* ====================================
           ERROR
-      =========================== */}
+      ===================================== */}
 
       {error && (
 
@@ -432,18 +461,20 @@ const GraphList = () => {
           role="alert"
           data-testid="graph-error"
         >
+
           {typeof error === "string"
             ? error
             : error?.message ||
               "Unable to load knowledge graphs."}
+
         </div>
 
       )}
 
 
-      {/* ==========================
-          CREATE FORM
-      =========================== */}
+      {/* ====================================
+          GRAPH FORM
+      ===================================== */}
 
       {showForm && (
 
@@ -452,7 +483,10 @@ const GraphList = () => {
         >
 
           <GraphForm
-            onSuccess={handleCreate}
+            onSuccess={
+              handleCreate
+            }
+
             onCancel={() =>
               setShowForm(false)
             }
@@ -463,19 +497,20 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
+      {/* ====================================
           SEARCH
-      =========================== */}
+      ===================================== */}
 
       <div
         className="graph-search"
       >
 
         <input
-          aria-label="Search knowledge graphs"
-          placeholder="Search knowledge graphs..."
           type="text"
           value={search}
+          placeholder="Search knowledge graphs..."
+          aria-label="Search knowledge graphs"
+
           onChange={(event) =>
             setSearch(
               event.target.value
@@ -486,9 +521,9 @@ const GraphList = () => {
       </div>
 
 
-      {/* ==========================
+      {/* ====================================
           LOADING
-      =========================== */}
+      ===================================== */}
 
       {loading && (
 
@@ -502,9 +537,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
-          GRAPH RESULTS
-      =========================== */}
+      {/* ====================================
+          GRAPH LIST
+      ===================================== */}
 
       {!loading &&
         filteredGraphs.length > 0 && (
@@ -530,13 +565,18 @@ const GraphList = () => {
                   >
 
                     <h3>
+
                       {graph.title ||
                         "Untitled Knowledge Graph"}
+
                     </h3>
 
+
                     <p>
+
                       {graph.description ||
                         "No description available."}
+
                     </p>
 
 
@@ -550,6 +590,7 @@ const GraphList = () => {
                           0}
                       </span>
 
+
                       <span>
                         Edges:{" "}
                         {graph.edgeCount ??
@@ -561,11 +602,9 @@ const GraphList = () => {
                   </div>
 
 
-                  {/* ==================
-                      DELETE
-                      
-                      T11
-                  =================== */}
+                  {/* ==================================
+                      DELETE BUTTON
+                  =================================== */}
 
                   <div
                     className="graph-card-actions"
@@ -573,15 +612,18 @@ const GraphList = () => {
 
                     <button
                       type="button"
+
                       onClick={() =>
                         handleDelete(
                           graph.id
                         )
                       }
+
                       disabled={
                         deletingId ===
                         graph.id
                       }
+
                       data-testid={
                         `delete-${graph.id}`
                       }
@@ -606,11 +648,10 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
+      {/* ====================================
           EMPTY STATE
-          
           T11 + T25
-      =========================== */}
+      ===================================== */}
 
       {!loading &&
         filteredGraphs.length === 0 && (
@@ -624,9 +665,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
+      {/* ====================================
           PAGINATION
-      =========================== */}
+      ===================================== */}
 
       {!loading &&
         filteredGraphs.length > 0 &&
@@ -651,7 +692,9 @@ const GraphList = () => {
 
 
             <span>
-              Page {page + 1} of{" "}
+              Page{" "}
+              {page + 1}
+              {" "}of{" "}
               {totalPages}
             </span>
 
@@ -674,9 +717,9 @@ const GraphList = () => {
       )}
 
 
-      {/* ==========================
-          COUNT
-      =========================== */}
+      {/* ====================================
+          TOTAL COUNT
+      ===================================== */}
 
       {!loading &&
         totalElements > 0 && (
@@ -684,8 +727,10 @@ const GraphList = () => {
           <div
             className="graph-count"
           >
+
             Total knowledge graphs:{" "}
             {totalElements}
+
           </div>
 
       )}
@@ -695,6 +740,5 @@ const GraphList = () => {
   );
 
 };
-
 
 export default GraphList;
