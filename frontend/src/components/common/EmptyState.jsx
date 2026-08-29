@@ -1,24 +1,11 @@
 import React from "react";
 
-function EmptyState({
-  title = "No knowledge graphs yet",
-
-  message =
-    "Create your first knowledge graph to get started.",
-
-  actionLabel = "Create Knowledge Graph",
-
-  onAction,
-
-  domain = "knowledge graph",
-}) {
+const EmptyState = ({ onAction }) => {
   return (
     <div
       className="empty-state"
       data-testid="empty-state"
     >
-
-      {/* Empty state icon */}
       <div
         className="empty-state-icon"
         aria-hidden="true"
@@ -26,37 +13,23 @@ function EmptyState({
         ◇
       </div>
 
-      {/* Title */}
       <h2>
-        {title}
+        No interactive graphs yet
       </h2>
 
-      {/* Description */}
       <p>
-        {message}
+        You haven't built any interactive graphs yet.
       </p>
 
-      {/* T25: domain-aware text */}
-      <p
-        className="empty-state-domain"
-        data-testid="empty-state-domain"
+      <button
+        type="button"
+        data-testid="empty-state-cta"
+        onClick={onAction}
       >
-        Start building your {domain}.
-      </p>
-
-      {/* Domain-specific CTA */}
-      {onAction && (
-        <button
-          type="button"
-          onClick={onAction}
-          data-testid="empty-state-cta"
-        >
-          {actionLabel}
-        </button>
-      )}
-
+        Build First Mesh
+      </button>
     </div>
   );
-}
+};
 
 export default EmptyState;
