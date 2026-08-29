@@ -18,9 +18,7 @@ import GraphForm from "./GraphForm";
 
 const GraphList = () => {
 
-  // =====================================================
-  // REDUX
-  // =====================================================
+ 
 
   const dispatch = useDispatch();
 
@@ -50,86 +48,55 @@ const GraphList = () => {
 
 
   // =====================================================
-  // GET USER ROLE
+  // ADMIN ROLE DETECTION
   // T6 + T7
   // =====================================================
 
-  const getUserRole = (currentUser) => {
+  const getRoleValue = (value) => {
 
-    if (!currentUser) {
+    if (typeof value === "string") {
+      return value;
+    }
+
+    if (
+      value &&
+      typeof value === "object"
+    ) {
+
+      return (
+        value.role ||
+        value.domainRole ||
+        value.domain_role ||
+        value.name ||
+        value.authority ||
+        ""
+      );
+
+    }
+
+    return "";
+  };
+
+
+  const findAdminRole = (roles) => {
+
+    if (!Array.isArray(roles)) {
       return "";
     }
 
-    // Normal role
-    if (
-      typeof currentUser.role === "string"
-    ) {
-      return currentUser.role;
-    }
+    for (const item of roles) {
 
-    // Domain role
-    if (
-      typeof currentUser.domainRole === "string"
-    ) {
-      return currentUser.domainRole;
-    }
+      const roleValue =
+        getRoleValue(item);
 
-    // Snake case domain role
-    if (
-      typeof currentUser.domain_role === "string"
-    ) {
-      return currentUser.domain_role;
-    }
+      const normalized =
+        String(roleValue)
+          .replace(/^ROLE_/i, "")
+          .trim()
+          .toUpperCase();
 
-    // Roles array
-    if (
-      Array.isArray(currentUser.roles)
-    ) {
-
-      const firstRole =
-        currentUser.roles[0];
-
-      if (
-        typeof firstRole === "string"
-      ) {
-        return firstRole;
-      }
-
-      if (firstRole?.name) {
-        return firstRole.name;
-      }
-
-      if (firstRole?.authority) {
-        return firstRole.authority;
-      }
-    }
-
-    // Authorities array
-    if (
-      Array.isArray(
-        currentUser.authorities
-      )
-    ) {
-
-      const firstAuthority =
-        currentUser.authorities[0];
-
-      if (
-        typeof firstAuthority === "string"
-      ) {
-        return firstAuthority;
-      }
-
-      if (
-        firstAuthority?.authority
-      ) {
-        return firstAuthority.authority;
-      }
-
-      if (
-        firstAuthority?.name
-      ) {
-        return firstAuthority.name;
+      if (normalized === "ADMIN") {
+        return roleValue;
       }
     }
 
@@ -137,12 +104,73 @@ const GraphList = () => {
   };
 
 
+  // -----------------------------------------------------
+  // Check role directly from auth
+  // -----------------------------------------------------
+
+  const authRole =
+    getRoleValue(
+      authState.role
+    ) ||
+    getRoleValue(
+      authState.domainRole
+    ) ||
+    getRoleValue(
+      authState.domain_role
+    ) ||
+    getRoleValue(
+      authState.userRole
+    );
+
+
+  // -----------------------------------------------------
+  // Check role from auth.user
+  // -----------------------------------------------------
+
   const userRole =
-    getUserRole(user);
+    getRoleValue(
+      user?.role
+    ) ||
+    getRoleValue(
+      user?.domainRole
+    ) ||
+    getRoleValue(
+      user?.domain_role
+    );
+
+
+  // -----------------------------------------------------
+  // Check roles arrays
+  // -----------------------------------------------------
+
+  const arrayRole =
+    findAdminRole(
+      authState.roles
+    ) ||
+    findAdminRole(
+      user?.roles
+    ) ||
+    findAdminRole(
+      authState.authorities
+    ) ||
+    findAdminRole(
+      user?.authorities
+    );
+
+
+  // -----------------------------------------------------
+  // Final role
+  // -----------------------------------------------------
+
+  const finalRole =
+    authRole ||
+    userRole ||
+    arrayRole ||
+    "";
 
 
   const normalizedRole =
-    String(userRole)
+    String(finalRole)
       .replace(/^ROLE_/i, "")
       .trim()
       .toUpperCase();
@@ -159,7 +187,8 @@ const GraphList = () => {
   const userId =
     user?.id ||
     user?.userId ||
-    user?.accountId;
+    user?.accountId ||
+    authState.userId;
 
 
   // =====================================================
@@ -183,7 +212,7 @@ const GraphList = () => {
 
 
   // =====================================================
-  // FETCH GRAPHS
+  // LOAD GRAPHS
   // =====================================================
 
   useEffect(() => {
@@ -236,6 +265,7 @@ const GraphList = () => {
             title
               .toLowerCase()
               .includes(query) ||
+
             description
               .toLowerCase()
               .includes(query)
@@ -485,9 +515,7 @@ const GraphList = () => {
 
 
         {/* =================================================
-            T6 — ADMIN PRIVILEGED BUTTON
-           
-            Only ADMIN can see this button.
+            T6 — ADMIN BUTTON
         ================================================= */}
 
         {isAdmin && (
@@ -612,7 +640,7 @@ const GraphList = () => {
 
 
       {/* =================================================
-          GRAPH CARDS
+          GRAPH LIST
       ================================================= */}
 
       {!loading &&
@@ -639,14 +667,18 @@ const GraphList = () => {
                   >
 
                     <h3>
+
                       {graph.title ||
                         "Untitled Knowledge Graph"}
+
                     </h3>
 
 
                     <p>
+
                       {graph.description ||
                         "No description available."}
+
                     </p>
 
 
