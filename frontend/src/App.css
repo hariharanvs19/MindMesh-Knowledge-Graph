@@ -1,425 +1,1151 @@
-/* ================================
-   MINDMESH - GLOBAL STYLES
-   ================================ */
+/* =========================================================
+   MINDMESH — FUTURISTIC PINK 3D UI
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Pacifico&display=swap');
 
 * {
   box-sizing: border-box;
+}
+
+html,
+body,
+#root {
   margin: 0;
-  padding: 0;
+  min-height: 100%;
 }
 
 body {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+
   background:
-    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.18), transparent 30%),
-    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.16), transparent 30%),
-    #070b17;
-  color: #f8fafc;
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 65, 180, 0.35),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(196, 75, 255, 0.28),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(255, 0, 140, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #120017 0%,
+      #220024 35%,
+      #100016 70%,
+      #050008 100%
+    );
+
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* ================================
-   MAIN APP
-   ================================ */
 
-.App {
-  min-height: 100vh;
+/* =========================================================
+   ANIMATED BACKGROUND
+   ========================================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+
+  width: 500px;
+  height: 500px;
+
+  top: -150px;
+  left: -120px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 74, 190, 0.4),
+      rgba(255, 0, 128, 0.08),
+      transparent 70%
+    );
+
+  filter: blur(25px);
+
+  animation: floatingGlow 8s ease-in-out infinite;
+
+  pointer-events: none;
+  z-index: -2;
 }
 
-/* ================================
-   GRAPH PAGE
-   ================================ */
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  width: 600px;
+  height: 600px;
+
+  right: -180px;
+  bottom: -180px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(179, 55, 255, 0.35),
+      transparent 70%
+    );
+
+  filter: blur(30px);
+
+  animation: floatingGlow2 10s ease-in-out infinite;
+
+  pointer-events: none;
+  z-index: -2;
+}
+
+
+@keyframes floatingGlow {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(70px, 40px) scale(1.15);
+  }
+}
+
+
+@keyframes floatingGlow2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-70px, -50px) scale(1.1);
+  }
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
 
 .graph-page {
-  min-height: 100vh;
-  padding: 50px 7%;
   position: relative;
+
+  min-height: 100vh;
+
+  padding: 55px 7% 80px;
+
   overflow: hidden;
 }
 
-/* Background glow */
+
+/* =========================================================
+   FLOATING 3D ORBS
+   ========================================================= */
 
 .graph-page::before {
   content: "";
+
   position: absolute;
-  width: 450px;
-  height: 450px;
-  background: rgba(99, 102, 241, 0.12);
-  filter: blur(100px);
+
+  width: 95px;
+  height: 95px;
+
+  right: 8%;
+  top: 230px;
+
   border-radius: 50%;
-  top: -150px;
-  right: -100px;
-  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      #fff,
+      #ffb1e6 8%,
+      #ff35b7 35%,
+      #b800ff 70%,
+      #470052
+    );
+
+  box-shadow:
+    0 0 30px #ff3fba,
+    0 0 80px rgba(255, 0, 166, 0.55),
+    inset -15px -15px 30px rgba(50, 0, 60, 0.5);
+
+  animation: orbFloat 6s ease-in-out infinite;
+
+  z-index: -1;
 }
+
 
 .graph-page::after {
   content: "";
+
   position: absolute;
-  width: 350px;
-  height: 350px;
-  background: rgba(168, 85, 247, 0.1);
-  filter: blur(100px);
+
+  width: 45px;
+  height: 45px;
+
+  right: 25%;
+  bottom: 18%;
+
   border-radius: 50%;
-  bottom: -150px;
-  left: -100px;
-  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      white,
+      #ff79d3 15%,
+      #ff159e 50%,
+      #7b00b5
+    );
+
+  box-shadow:
+    0 0 25px #ff28b0,
+    0 0 60px rgba(255, 0, 170, 0.5);
+
+  animation: orbFloatSmall 5s ease-in-out infinite;
+
+  z-index: -1;
 }
 
-/* ================================
+
+@keyframes orbFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(20deg);
+  }
+}
+
+
+@keyframes orbFloatSmall {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-25px, -35px);
+  }
+}
+
+
+/* =========================================================
    HEADER
-   ================================ */
+   ========================================================= */
 
 .graph-header {
   position: relative;
-  z-index: 2;
-  margin-bottom: 40px;
+  z-index: 5;
+
+  margin-bottom: 35px;
 }
 
-.graph-header h1 {
-  font-size: 48px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  margin-bottom: 10px;
 
-  background: linear-gradient(
-    90deg,
-    #ffffff,
-    #a5b4fc,
-    #c084fc
-  );
+.graph-header h1,
+.graph-page > h1 {
+  margin: 0 0 8px;
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: clamp(42px, 5vw, 72px);
+
+  font-weight: 800;
+
+  letter-spacing: -3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ff9de2 30%,
+      #ff45b9 55%,
+      #d66bff 80%,
+      #ffffff 100%
+    );
+
+  background-size: 200% auto;
 
   -webkit-background-clip: text;
+  background-clip: text;
+
   -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 25px rgba(255, 47, 177, 0.4);
+
+  animation: gradientText 5s linear infinite;
 }
 
-.graph-header p {
-  color: #94a3b8;
+
+@keyframes gradientText {
+
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+
+.graph-header p,
+.graph-page > p {
+  color: #ffc9ed;
+
   font-size: 18px;
+
+  letter-spacing: 0.5px;
+
+  margin-top: 5px;
 }
 
-/* ================================
-   FORM CARD
-   ================================ */
+
+/* =========================================================
+   FUTURISTIC UNDERLINE
+   ========================================================= */
+
+.graph-header::after {
+  content: "";
+
+  display: block;
+
+  width: 260px;
+  height: 3px;
+
+  margin-top: 18px;
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff2fac,
+      #ff8bdc,
+      transparent
+    );
+
+  box-shadow:
+    0 0 15px #ff2fac,
+    0 0 30px rgba(255, 47, 172, 0.5);
+}
+
+
+/* =========================================================
+   MAIN CONTENT GRID
+   ========================================================= */
+
+.graph-page {
+  display: grid;
+
+  grid-template-columns:
+    minmax(450px, 0.9fr)
+    minmax(400px, 1.1fr);
+
+  gap: 45px;
+
+  align-items: start;
+}
+
+
+/* Keep header across full width */
+
+.graph-page > h1,
+.graph-page > .graph-header {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   GLASSMORPHIC FORM
+   ========================================================= */
 
 .graph-form-container {
   position: relative;
-  z-index: 2;
 
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 35px;
 
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px;
 
-  border-radius: 24px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0.035)
+    );
 
-  padding: 32px;
+  border: 1px solid rgba(255, 125, 218, 0.35);
 
-  max-width: 720px;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
 
   box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(255, 0, 170, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
 
-  margin-bottom: 40px;
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
+
+
+.graph-form-container:hover {
+
+  transform:
+    translateY(-7px)
+    perspective(1000px)
+    rotateX(1deg);
+
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(255, 0, 170, 0.22);
+}
+
+
+/* Animated shine */
+
+.graph-form-container::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 250px;
+  height: 250px;
+
+  top: -130px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 110, 210, 0.3),
+      transparent 70%
+    );
+
+  animation: cardGlow 5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+@keyframes cardGlow {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-50px, 40px);
+  }
+}
+
+
+/* =========================================================
+   FORM TITLE
+   ========================================================= */
 
 .graph-form-container h2 {
-  font-size: 24px;
-  margin-bottom: 28px;
-  color: #f8fafc;
+
+  position: relative;
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 27px;
+
+  margin: 0 0 30px;
+
+  color: white;
+
+  letter-spacing: 0.5px;
+
+  text-shadow:
+    0 0 15px rgba(255, 94, 195, 0.45);
 }
 
-/* ================================
-   FORM ELEMENTS
-   ================================ */
+
+.graph-form-container h2::before {
+
+  content: "✦";
+
+  display: inline-block;
+
+  margin-right: 12px;
+
+  color: #ff55bf;
+
+  animation: starSpin 4s linear infinite;
+}
+
+
+@keyframes starSpin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
 
 .graph-form-container form {
-  display: grid;
-  gap: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
 }
+
 
 .graph-form-container form > div {
+
   display: flex;
+
   flex-direction: column;
-  gap: 8px;
+
+  gap: 9px;
 }
+
 
 .graph-form-container label {
-  color: #cbd5e1;
+
+  color: #ffd8f3;
+
   font-size: 14px;
-  font-weight: 600;
+
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
 }
 
-.graph-form-container input,
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.graph-form-container input[type="text"],
 .graph-form-container textarea {
+
   width: 100%;
 
-  padding: 14px 16px;
+  padding: 16px 18px;
 
-  border-radius: 12px;
+  border-radius: 15px;
 
-  border: 1px solid rgba(148, 163, 184, 0.2);
-
-  background: rgba(2, 6, 23, 0.7);
-
-  color: #ffffff;
+  border: 1px solid rgba(255, 116, 207, 0.3);
 
   outline: none;
 
+  color: white;
+
+  font-family: "Inter", sans-serif;
+
   font-size: 15px;
 
-  transition: all 0.25s ease;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(10, 0, 25, 0.85),
+      rgba(35, 0, 45, 0.7)
+    );
+
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.25);
+
+  transition:
+    all 0.3s ease;
 }
+
 
 .graph-form-container input::placeholder,
 .graph-form-container textarea::placeholder {
-  color: #64748b;
+
+  color: #a989a5;
+
+  font-family: "Inter", sans-serif;
 }
 
-.graph-form-container input:focus,
+
+.graph-form-container input[type="text"]:hover,
+.graph-form-container textarea:hover {
+
+  border-color: rgba(255, 105, 204, 0.7);
+
+  transform: translateY(-1px);
+}
+
+
+.graph-form-container input[type="text"]:focus,
 .graph-form-container textarea:focus {
-  border-color: #818cf8;
+
+  border-color: #ff45bd;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(25, 0, 40, 0.95),
+      rgba(45, 0, 55, 0.9)
+    );
 
   box-shadow:
-    0 0 0 3px rgba(99, 102, 241, 0.15),
-    0 0 20px rgba(99, 102, 241, 0.12);
+    0 0 0 3px rgba(255, 45, 177, 0.12),
+    0 0 25px rgba(255, 45, 177, 0.25),
+    inset 0 0 15px rgba(255, 45, 177, 0.05);
+
+  transform: scale(1.01);
 }
 
+
 .graph-form-container textarea {
-  min-height: 110px;
+
+  min-height: 125px;
+
   resize: vertical;
 }
 
-/* ================================
+
+/* =========================================================
    PUBLIC CHECKBOX
-   ================================ */
+   ========================================================= */
 
 .public-checkbox {
+
   display: flex !important;
+
   flex-direction: row !important;
+
   align-items: center;
-  gap: 10px !important;
+
+  gap: 12px !important;
+
+  padding: 10px 0;
 }
+
 
 .public-checkbox input {
-  width: 18px;
-  height: 18px;
-  accent-color: #6366f1;
-}
 
-.public-checkbox label {
+  appearance: none;
+
+  width: 48px !important;
+  height: 25px !important;
+
+  border-radius: 50px;
+
+  background: #35122f;
+
+  border: 1px solid #9f407f;
+
+  position: relative;
+
   cursor: pointer;
+
+  transition: 0.3s;
 }
 
-/* ================================
-   BUTTONS
-   ================================ */
 
-.graph-form-container button,
-.graph-page button {
+.public-checkbox input::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 19px;
+  height: 19px;
+
+  top: 2px;
+  left: 3px;
+
+  border-radius: 50%;
+
+  background: #b98bab;
+
+  transition: 0.3s;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+.public-checkbox input:checked {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff239f,
+      #b849ff
+    );
+
+  box-shadow:
+    0 0 20px rgba(255, 35, 159, 0.5);
+}
+
+
+.public-checkbox input:checked::before {
+
+  transform: translateX(21px);
+
+  background: white;
+}
+
+
+/* =========================================================
+   BUILD BUTTON
+   ========================================================= */
+
+.graph-form-container button {
+
+  position: relative;
+
+  width: 100%;
+
+  padding: 16px 25px;
+
+  margin-top: 5px;
+
   border: none;
 
-  padding: 13px 22px;
-
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #6366f1,
-    #8b5cf6
-  );
+  border-radius: 15px;
 
   color: white;
 
-  font-size: 14px;
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 15px;
+
   font-weight: 700;
+
+  letter-spacing: 0.5px;
 
   cursor: pointer;
 
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
-}
+  overflow: hidden;
 
-.graph-form-container button:hover,
-.graph-page button:hover {
-  transform: translateY(-2px);
+  background:
+    linear-gradient(
+      100deg,
+      #ff3bad,
+      #ff2d8d,
+      #9c4dff,
+      #ff3bad
+    );
+
+  background-size: 300% 100%;
 
   box-shadow:
-    0 10px 30px rgba(99, 102, 241, 0.35);
+    0 10px 30px rgba(255, 25, 160, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+  animation: buttonGradient 5s linear infinite;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.graph-form-container button:active,
-.graph-page button:active {
-  transform: translateY(0);
+
+@keyframes buttonGradient {
+
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 300% center;
+  }
 }
 
-/* ================================
-   SEARCH
-   ================================ */
+
+.graph-form-container button::before {
+
+  content: "✦";
+
+  margin-right: 10px;
+
+  font-size: 17px;
+}
+
+
+.graph-form-container button:hover {
+
+  transform:
+    translateY(-4px)
+    scale(1.015);
+
+  box-shadow:
+    0 18px 45px rgba(255, 25, 160, 0.45),
+    0 0 35px rgba(255, 25, 160, 0.3);
+}
+
+
+.graph-form-container button:active {
+
+  transform: scale(0.98);
+}
+
+
+/* =========================================================
+   SEARCH AREA
+   ========================================================= */
 
 .graph-page input[placeholder*="Search"] {
+
   width: 100%;
-  max-width: 420px;
 
-  padding: 14px 18px;
+  padding: 17px 22px;
 
-  border-radius: 14px;
+  border-radius: 50px;
 
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(255, 117, 207, 0.4);
 
-  background: rgba(15, 23, 42, 0.75);
+  outline: none;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
 
   color: white;
 
   font-size: 15px;
 
-  outline: none;
-
-  margin-bottom: 35px;
-
-  transition: 0.25s ease;
-}
-
-.graph-page input[placeholder*="Search"]:focus {
-  border-color: #818cf8;
-
   box-shadow:
-    0 0 20px rgba(99, 102, 241, 0.15);
-}
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
-/* ================================
-   EMPTY STATE
-   ================================ */
-
-.graph-page h2 {
-  color: #f8fafc;
-}
-
-.graph-page > h2 {
-  position: relative;
-  z-index: 2;
-
-  font-size: 28px;
-
-  margin-top: 20px;
-  margin-bottom: 10px;
-}
-
-.graph-page > p {
-  position: relative;
-  z-index: 2;
-
-  color: #64748b;
-
-  font-size: 16px;
+  transition: 0.3s;
 
   margin-bottom: 25px;
 }
 
-/* ================================
-   EMPTY STATE CARD
-   ================================ */
 
-.graph-page > h2:first-of-type {
-  background: rgba(15, 23, 42, 0.6);
+.graph-page input[placeholder*="Search"]::placeholder {
+
+  color: #d6a9ca;
 }
 
-/* ================================
-   SUCCESS / ERROR
-   ================================ */
+
+.graph-page input[placeholder*="Search"]:focus {
+
+  border-color: #ff43bb;
+
+  box-shadow:
+    0 0 30px rgba(255, 43, 185, 0.25);
+
+  transform: scale(1.015);
+}
+
+
+/* =========================================================
+   EMPTY GRAPH CARD
+   ========================================================= */
+
+.graph-page > h2 {
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 25px;
+
+  color: #ffffff;
+
+  text-shadow:
+    0 0 20px rgba(255, 80, 200, 0.3);
+
+  margin-bottom: 8px;
+}
+
+
+.graph-page > h2 + p {
+
+  color: #d4afcb;
+
+  font-size: 15px;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   EMPTY STATE VISUAL
+   ========================================================= */
+
+.graph-page > h2::before {
+
+  content: "◈";
+
+  display: inline-block;
+
+  margin-right: 12px;
+
+  color: #ff52c2;
+
+  animation: pulseIcon 2s ease-in-out infinite;
+}
+
+
+@keyframes pulseIcon {
+
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 5px #ff52c2;
+  }
+
+  50% {
+    transform: scale(1.25);
+    text-shadow:
+      0 0 15px #ff52c2,
+      0 0 30px #ff52c2;
+  }
+}
+
+
+/* =========================================================
+   BUILD FIRST MESH
+   ========================================================= */
+
+.graph-page > button {
+
+  padding: 14px 28px;
+
+  border: 1px solid rgba(255, 120, 215, 0.5);
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(
+      100deg,
+      #ff3cad,
+      #a84eff
+    );
+
+  color: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(255, 35, 170, 0.25);
+
+  transition: 0.3s;
+}
+
+
+.graph-page > button:hover {
+
+  transform:
+    translateY(-4px)
+    scale(1.04);
+
+  box-shadow:
+    0 15px 40px rgba(255, 35, 170, 0.4);
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+   ========================================================= */
 
 .success-message {
-  padding: 12px 16px;
 
-  border-radius: 10px;
+  padding: 13px 17px;
 
-  background: rgba(34, 197, 94, 0.1);
+  border-radius: 12px;
 
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background:
+    rgba(255, 65, 185, 0.1);
 
-  color: #86efac;
+  border: 1px solid rgba(255, 91, 198, 0.4);
 
-  margin-bottom: 18px;
+  color: #ffc4eb;
+
+  box-shadow:
+    0 0 20px rgba(255, 50, 180, 0.1);
+
+  animation: messageAppear 0.4s ease;
 }
+
 
 .error-message {
-  padding: 12px 16px;
 
-  border-radius: 10px;
+  padding: 13px 17px;
 
-  background: rgba(239, 68, 68, 0.1);
+  border-radius: 12px;
 
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background:
+    rgba(255, 40, 90, 0.12);
 
-  color: #fca5a5;
+  border: 1px solid rgba(255, 70, 110, 0.4);
 
-  margin-bottom: 18px;
+  color: #ffb7c9;
+
+  animation: messageAppear 0.4s ease;
 }
 
-/* ================================
+
+@keyframes messageAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
    GRAPH CARDS
-   ================================ */
+   ========================================================= */
 
 .graph-card {
+
   position: relative;
-  z-index: 2;
 
-  background: rgba(15, 23, 42, 0.72);
+  padding: 25px;
 
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 22px;
 
-  border-radius: 20px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11),
+      rgba(255, 255, 255, 0.035)
+    );
 
-  padding: 24px;
+  border: 1px solid rgba(255, 113, 205, 0.25);
 
-  transition: all 0.3s ease;
+  backdrop-filter: blur(20px);
 
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.25);
+  transition: 0.35s;
+
+  overflow: hidden;
 }
+
 
 .graph-card:hover {
-  transform: translateY(-5px);
 
-  border-color: rgba(129, 140, 248, 0.5);
+  transform:
+    translateY(-8px)
+    rotateX(2deg);
+
+  border-color: rgba(255, 113, 205, 0.65);
 
   box-shadow:
-    0 20px 50px rgba(99, 102, 241, 0.15);
+    0 20px 50px rgba(255, 25, 170, 0.18);
 }
 
-/* ================================
-   RESPONSIVE
-   ================================ */
 
-@media (max-width: 768px) {
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
 
   .graph-page {
-    padding: 30px 20px;
+
+    grid-template-columns: 1fr;
+
+    padding: 40px 5%;
   }
 
-  .graph-header h1 {
-    font-size: 36px;
-  }
-
-  .graph-form-container {
-    padding: 24px;
-  }
 }
 
-@media (max-width: 480px) {
 
-  .graph-header h1 {
-    font-size: 30px;
+@media (max-width: 650px) {
+
+  .graph-page {
+
+    padding: 30px 18px;
   }
 
-  .graph-header p {
-    font-size: 15px;
+  .graph-header h1,
+  .graph-page > h1 {
+
+    font-size: 38px;
+
+    letter-spacing: -1.5px;
   }
 
   .graph-form-container {
-    padding: 20px;
+
+    padding: 24px 20px;
+
+    border-radius: 20px;
+  }
+
+  .graph-form-container h2 {
+
+    font-size: 21px;
+  }
+
+}
+
+
+/* =========================================================
+   SMOOTH PAGE LOAD
+   ========================================================= */
+
+.graph-form-container,
+.graph-header,
+.graph-page > h2,
+.graph-page > p,
+.graph-page input[placeholder*="Search"] {
+
+  animation: pageEnter 0.8s ease both;
+}
+
+
+@keyframes pageEnter {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(25px)
+      scale(0.98);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
