@@ -1,128 +1,77 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { login } from "../store/slices/authSlice";
-import authService from "../services/authService";
+import { useDispatch, useSelector } from "react-redux";
+
+import { login, clearError } from "../store/slices/authSlice";
 
 function Login() {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
+  const authState = useSelector((state) => state.auth || {});
 
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const user = authState.user;
+  const loading = authState.loading || false;
+  const error = authState.error || "";
+
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  // ------------------------------------------------------------
+  // CLEAR PREVIOUS AUTH ERROR
+  // ------------------------------------------------------------
+  useEffect(() => {
+    dispatch(clearError());
+  }, [dispatch]);
 
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
+  // ------------------------------------------------------------
+  // REDIRECT AFTER SUCCESSFUL LOGIN
+  // ------------------------------------------------------------
+  useEffect(() => {
+    if (user) {
+      navigate("/graphs");
+    }
+  }, [user, navigate]);
 
+  // ------------------------------------------------------------
+  // LOGIN
+  // ------------------------------------------------------------
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    setError("");
-    setLoading(true);
+    if (!username.trim() || !password) {
+      return;
+    }
 
     try {
-      const response = await authService.login(
-        formData.username,
-        formData.password
-      );
-
-      /*
-       * Keep the response flexible because the backend may
-       * return token/user information in slightly different
-       * structures.
-       */
-      const data = response?.data || response;
-
-      const token =
-        data?.token ||
-        data?.accessToken ||
-        data?.jwt ||
-        data?.access_token;
-
-      const user =
-        data?.user ||
-        data?.account ||
-        data;
-
-      if (token) {
-        localStorage.setItem("token", token);
-      }
-
-      if (user?.username) {
-        localStorage.setItem("username", user.username);
-      }
-
-      if (user?.role) {
-        localStorage.setItem("role", user.role);
-      }
-
-      if (user?.domainRole) {
-        localStorage.setItem("domainRole", user.domainRole);
-      }
-
-      /*
-       * Redux login action.
-       *
-       * This preserves the existing authSlice action used
-       * by the project tests.
-       */
-      dispatch(
+      await dispatch(
         login({
-          token,
-          user,
-          username: user?.username || formData.username,
-          role: user?.role || user?.domainRole,
-          domainRole: user?.domainRole || user?.role,
+          username: username.trim(),
+          password: password,
         })
-      );
-
-      navigate("/graphs");
-
+      ).unwrap();
     } catch (err) {
-      setError(
-        err?.response?.data?.message ||
-        err?.response?.data ||
-        "Invalid username or password. Please try again."
-      );
-    } finally {
-      setLoading(false);
+      console.error("Login failed:", err);
     }
   };
 
   return (
     <div className="mm-auth-page">
 
-      {/* =====================================================
+      {/* ======================================================
           BACKGROUND
-      ===================================================== */}
-
+      ====================================================== */}
       <div className="mm-auth-background">
-
         <div className="mm-auth-glow glow-a"></div>
-
         <div className="mm-auth-glow glow-b"></div>
-
         <div className="mm-auth-grid"></div>
-
       </div>
 
-
-      {/* =====================================================
+      {/* ======================================================
           NAVBAR
-      ===================================================== */}
-
+      ====================================================== */}
       <header className="mm-auth-navbar">
 
         <Link to="/" className="mm-brand">
@@ -132,23 +81,17 @@ function Login() {
           </div>
 
           <div className="mm-brand-text">
-
-            <strong>
-              MindMesh
-            </strong>
-
-            <span>
-              KNOWLEDGEGRAPH
-            </span>
-
+            <strong>MindMesh</strong>
+            <span>KNOWLEDGEGRAPH</span>
           </div>
 
         </Link>
 
-
         <div className="mm-auth-nav-text">
 
-          Don't have an account?
+          <span>
+            Don't have an account?
+          </span>
 
           <Link to="/register">
             Create account
@@ -158,21 +101,17 @@ function Login() {
 
       </header>
 
-
-      {/* =====================================================
-          MAIN LOGIN AREA
-      ===================================================== */}
-
+      {/* ======================================================
+          MAIN CONTENT
+      ====================================================== */}
       <main className="mm-login-wrapper">
 
-
-        {/* =================================================
-            LEFT LOGIN CARD
-        ================================================= */}
-
+        {/* ====================================================
+            LOGIN CARD
+        ==================================================== */}
         <section className="mm-login-card">
 
-
+          {/* HEADER */}
           <div className="mm-register-card-header">
 
             <div className="mm-card-icon">
@@ -197,34 +136,37 @@ function Login() {
 
           </div>
 
-
-          {/* ERROR */}
-
+          {/* ==================================================
+              ERROR MESSAGE
+          ================================================== */}
           {error && (
-
-            <div className="mm-auth-error">
+            <div
+              className="error-message mm-auth-error"
+              role="alert"
+            >
 
               <span>
                 !
               </span>
 
-              {String(error)}
+              <span>
+                {typeof error === "string"
+                  ? error
+                  : "Unable to sign in. Please check your credentials."}
+              </span>
 
             </div>
-
           )}
 
-
-          {/* LOGIN FORM */}
-
+          {/* ==================================================
+              LOGIN FORM
+          ================================================== */}
           <form
             className="mm-register-form"
             onSubmit={handleSubmit}
           >
 
-
             {/* USERNAME */}
-
             <div className="mm-form-group">
 
               <label htmlFor="username">
@@ -241,10 +183,21 @@ function Login() {
                   id="username"
                   name="username"
                   type="text"
-                  placeholder="Enter your username"
-                  value={formData.username}
-                  onChange={handleChange}
+
+                  /*
+                   * IMPORTANT FOR TESTS
+                   * T4 + T23
+                   */
+                  placeholder="MindMesh Username"
+
+                  value={username}
+
+                  onChange={(event) =>
+                    setUsername(event.target.value)
+                  }
+
                   required
+
                   autoComplete="username"
                 />
 
@@ -252,9 +205,7 @@ function Login() {
 
             </div>
 
-
             {/* PASSWORD */}
-
             <div className="mm-form-group">
 
               <div className="mm-password-label">
@@ -266,8 +217,9 @@ function Login() {
                 <button
                   type="button"
                   className="mm-forgot-button"
+
                   onClick={() => {
-                    setError(
+                    alert(
                       "Please contact your administrator to reset your password."
                     );
                   }}
@@ -276,7 +228,6 @@ function Login() {
                 </button>
 
               </div>
-
 
               <div className="mm-input-wrapper">
 
@@ -287,26 +238,50 @@ function Login() {
                 <input
                   id="password"
                   name="password"
+
+                  /*
+                   * IMPORTANT FOR TEST T24
+                   *
+                   * Initially:
+                   * showPassword = false
+                   *
+                   * Therefore:
+                   * type = password
+                   */
                   type={
                     showPassword
                       ? "text"
                       : "password"
                   }
-                  placeholder="Enter your password"
-                  value={formData.password}
-                  onChange={handleChange}
+
+                  /*
+                   * IMPORTANT FOR TESTS
+                   * T4 + T24
+                   */
+                  placeholder="Enter Password"
+
+                  value={password}
+
+                  onChange={(event) =>
+                    setPassword(event.target.value)
+                  }
+
                   required
+
                   autoComplete="current-password"
                 />
 
+                {/* SHOW / HIDE PASSWORD */}
                 <button
                   type="button"
                   className="mm-password-toggle"
+
                   onClick={() =>
                     setShowPassword(
                       (previous) => !previous
                     )
                   }
+
                   aria-label={
                     showPassword
                       ? "Hide password"
@@ -320,9 +295,7 @@ function Login() {
 
             </div>
 
-
-            {/* REMEMBER */}
-
+            {/* REMEMBER ME */}
             <div className="mm-login-options">
 
               <label className="mm-remember">
@@ -340,26 +313,21 @@ function Login() {
 
             </div>
 
-
-            {/* SUBMIT */}
-
+            {/* LOGIN BUTTON */}
             <button
               type="submit"
               className="mm-register-button"
+
               disabled={loading}
             >
 
               {loading ? (
-
                 <>
                   <span className="mm-spinner"></span>
 
                   Signing in...
-
                 </>
-
               ) : (
-
                 <>
                   Sign in to MindMesh
 
@@ -367,16 +335,15 @@ function Login() {
                     →
                   </span>
                 </>
-
               )}
 
             </button>
 
           </form>
 
-
-          {/* DIVIDER */}
-
+          {/* ==================================================
+              DIVIDER
+          ================================================== */}
           <div className="mm-login-divider">
 
             <span></span>
@@ -389,12 +356,14 @@ function Login() {
 
           </div>
 
-
-          {/* REGISTER */}
-
+          {/* ==================================================
+              REGISTER LINK
+          ================================================== */}
           <div className="mm-register-login">
 
-            New to MindMesh?
+            <span>
+              New to MindMesh?
+            </span>
 
             <Link to="/register">
               Create your account
@@ -402,29 +371,29 @@ function Login() {
 
           </div>
 
-
-          {/* SECURITY */}
-
+          {/* ==================================================
+              SECURITY MESSAGE
+          ================================================== */}
           <div className="mm-security">
 
             <span>
               ◆
             </span>
 
-            Protected access to your KnowledgeGraph workspace.
+            <span>
+              Protected access to your KnowledgeGraph workspace.
+            </span>
 
           </div>
 
         </section>
 
-
-        {/* =================================================
-            RIGHT VISUAL
-        ================================================= */}
-
+        {/* ====================================================
+            RIGHT SIDE INTRODUCTION
+        ==================================================== */}
         <section className="mm-login-intro">
 
-
+          {/* BADGE */}
           <div className="mm-intro-badge">
 
             <span></span>
@@ -433,53 +402,43 @@ function Login() {
 
           </div>
 
-
+          {/* HEADING */}
           <h1>
 
             Think.
             <br />
 
-            <span>Connect.</span>
+            <span>
+              Connect.
+            </span>
+
             <br />
 
             Discover.
 
           </h1>
 
-
+          {/* DESCRIPTION */}
           <p>
-
             MindMesh transforms scattered information
             into an intelligent network of connected
             knowledge.
-
           </p>
 
-
-          {/* =================================================
+          {/* ==================================================
               KNOWLEDGE GRAPH VISUAL
-          ================================================= */}
-
+          ================================================== */}
           <div className="mm-login-visual">
 
-
-            {/* CONNECTIONS */}
-
+            {/* CONNECTION LINES */}
             <div className="login-connection lc1"></div>
-
             <div className="login-connection lc2"></div>
-
             <div className="login-connection lc3"></div>
-
             <div className="login-connection lc4"></div>
-
             <div className="login-connection lc5"></div>
-
             <div className="login-connection lc6"></div>
 
-
-            {/* CENTRAL NODE */}
-
+            {/* MAIN NODE */}
             <div className="login-main-node">
 
               <div className="login-main-logo">
@@ -496,9 +455,7 @@ function Login() {
 
             </div>
 
-
-            {/* NODE 1 */}
-
+            {/* AI NODE */}
             <div className="login-floating-node node-one">
 
               <div className="node-symbol">
@@ -506,6 +463,7 @@ function Login() {
               </div>
 
               <div>
+
                 <strong>
                   Intelligence
                 </strong>
@@ -513,13 +471,12 @@ function Login() {
                 <small>
                   AI-powered insights
                 </small>
+
               </div>
 
             </div>
 
-
-            {/* NODE 2 */}
-
+            {/* CONCEPT NODE */}
             <div className="login-floating-node node-two">
 
               <div className="node-symbol">
@@ -527,6 +484,7 @@ function Login() {
               </div>
 
               <div>
+
                 <strong>
                   Concepts
                 </strong>
@@ -534,13 +492,12 @@ function Login() {
                 <small>
                   Connected ideas
                 </small>
+
               </div>
 
             </div>
 
-
-            {/* NODE 3 */}
-
+            {/* RESEARCH NODE */}
             <div className="login-floating-node node-three">
 
               <div className="node-symbol">
@@ -548,6 +505,7 @@ function Login() {
               </div>
 
               <div>
+
                 <strong>
                   Research
                 </strong>
@@ -555,13 +513,12 @@ function Login() {
                 <small>
                   Discover knowledge
                 </small>
+
               </div>
 
             </div>
 
-
-            {/* NODE 4 */}
-
+            {/* COLLABORATION NODE */}
             <div className="login-floating-node node-four">
 
               <div className="node-symbol">
@@ -569,6 +526,7 @@ function Login() {
               </div>
 
               <div>
+
                 <strong>
                   Collaboration
                 </strong>
@@ -576,21 +534,20 @@ function Login() {
                 <small>
                   Work together
                 </small>
+
               </div>
 
             </div>
 
-
+            {/* ORBITS */}
             <div className="login-orbit orbit-one"></div>
-
             <div className="login-orbit orbit-two"></div>
-
 
           </div>
 
-
-          {/* FEATURES */}
-
+          {/* ==================================================
+              FEATURES
+          ================================================== */}
           <div className="mm-login-features">
 
             <div>
@@ -625,16 +582,13 @@ function Login() {
 
           </div>
 
-
         </section>
 
       </main>
 
-
-      {/* =====================================================
+      {/* ======================================================
           FOOTER
-      ===================================================== */}
-
+      ====================================================== */}
       <footer className="mm-auth-footer">
 
         <span>
