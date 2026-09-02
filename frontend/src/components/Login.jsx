@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../store/slices/authSlice";
+import { login } from "../store/slices/authSlice";
 
 function Login() {
   const dispatch = useDispatch();
