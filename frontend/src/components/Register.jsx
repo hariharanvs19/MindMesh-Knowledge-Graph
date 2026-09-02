@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
-import { registerUser } from "../store/slices/authSlice";
+import authService from "../services/authService";
 
 function Register() {
   const dispatch = useDispatch();
