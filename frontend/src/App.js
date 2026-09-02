@@ -6,57 +6,57 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import { Provider } from "react-redux";
+import store from "./store";
+
 import Login from "./components/Login";
 import Register from "./components/Register";
 import GraphList from "./components/graphs/GraphList";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Provider store={store}>
+      <BrowserRouter>
+        <Routes>
 
-        {/* Login */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+          <Route
+            path="/login"
+            element={<Login />}
+          />
 
-        {/* Register */}
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+          <Route
+            path="/register"
+            element={<Register />}
+          />
 
-        {/* Mind Graphs */}
-        <Route
-          path="/graphs"
-          element={<GraphList />}
-        />
+          <Route
+            path="/graphs"
+            element={<GraphList />}
+          />
 
-        {/* Default route */}
-        <Route
-          path="/"
-          element={
-            <Navigate
-              to="/graphs"
-              replace
-            />
-          }
-        />
+          <Route
+            path="/"
+            element={
+              <Navigate
+                to="/graphs"
+                replace
+              />
+            }
+          />
 
-        {/* Unknown route */}
-        <Route
-          path="*"
-          element={
-            <Navigate
-              to="/graphs"
-              replace
-            />
-          }
-        />
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to="/graphs"
+                replace
+              />
+            }
+          />
 
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </Provider>
   );
 }
 
