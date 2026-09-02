@@ -8,6 +8,7 @@ import {
 
 import { Provider } from "react-redux";
 import store from "./store";
+import "./App.css";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
