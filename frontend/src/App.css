@@ -1,249 +1,12 @@
 /* =========================================================
-   MINDMESH — FUTURISTIC PINK 3D UI
+   MINDMESH GRAPH LIST PREMIUM LAYOUT
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Pacifico&display=swap');
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  min-height: 100%;
-}
-
-body {
-  font-family: "Inter", sans-serif;
-  color: #ffffff;
-
-  background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(255, 65, 180, 0.35),
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 85% 25%,
-      rgba(196, 75, 255, 0.28),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 50% 100%,
-      rgba(255, 0, 140, 0.22),
-      transparent 35%
-    ),
-    linear-gradient(
-      135deg,
-      #120017 0%,
-      #220024 35%,
-      #100016 70%,
-      #050008 100%
-    );
-
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-
-/* =========================================================
-   ANIMATED BACKGROUND
-   ========================================================= */
-
-body::before {
-  content: "";
-  position: fixed;
-
-  width: 500px;
-  height: 500px;
-
-  top: -150px;
-  left: -120px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(255, 74, 190, 0.4),
-      rgba(255, 0, 128, 0.08),
-      transparent 70%
-    );
-
-  filter: blur(25px);
-
-  animation: floatingGlow 8s ease-in-out infinite;
-
-  pointer-events: none;
-  z-index: -2;
-}
-
-
-body::after {
-  content: "";
-
-  position: fixed;
-
-  width: 600px;
-  height: 600px;
-
-  right: -180px;
-  bottom: -180px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(179, 55, 255, 0.35),
-      transparent 70%
-    );
-
-  filter: blur(30px);
-
-  animation: floatingGlow2 10s ease-in-out infinite;
-
-  pointer-events: none;
-  z-index: -2;
-}
-
-
-@keyframes floatingGlow {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate(70px, 40px) scale(1.15);
-  }
-}
-
-
-@keyframes floatingGlow2 {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate(-70px, -50px) scale(1.1);
-  }
-}
-
-
-/* =========================================================
-   MAIN PAGE
-   ========================================================= */
-
-.graph-page {
+.graph-list {
+  display: block !important;
   position: relative;
-
   min-height: 100vh;
-
-  padding: 55px 7% 80px;
-
-  overflow: hidden;
-}
-
-
-/* =========================================================
-   FLOATING 3D ORBS
-   ========================================================= */
-
-.graph-page::before {
-  content: "";
-
-  position: absolute;
-
-  width: 95px;
-  height: 95px;
-
-  right: 8%;
-  top: 230px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      #fff,
-      #ffb1e6 8%,
-      #ff35b7 35%,
-      #b800ff 70%,
-      #470052
-    );
-
-  box-shadow:
-    0 0 30px #ff3fba,
-    0 0 80px rgba(255, 0, 166, 0.55),
-    inset -15px -15px 30px rgba(50, 0, 60, 0.5);
-
-  animation: orbFloat 6s ease-in-out infinite;
-
-  z-index: -1;
-}
-
-
-.graph-page::after {
-  content: "";
-
-  position: absolute;
-
-  width: 45px;
-  height: 45px;
-
-  right: 25%;
-  bottom: 18%;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      white,
-      #ff79d3 15%,
-      #ff159e 50%,
-      #7b00b5
-    );
-
-  box-shadow:
-    0 0 25px #ff28b0,
-    0 0 60px rgba(255, 0, 170, 0.5);
-
-  animation: orbFloatSmall 5s ease-in-out infinite;
-
-  z-index: -1;
-}
-
-
-@keyframes orbFloat {
-
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-30px) rotate(20deg);
-  }
-}
-
-
-@keyframes orbFloatSmall {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  50% {
-    transform: translate(-25px, -35px);
-  }
+  padding: 45px 6% 80px;
 }
 
 
@@ -252,820 +15,1603 @@ body::after {
    ========================================================= */
 
 .graph-header {
-  position: relative;
-  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 
-  margin-bottom: 35px;
+  position: relative;
+  z-index: 10;
+
+  margin-bottom: 40px;
 }
 
 
-.graph-header h1,
-.graph-page > h1 {
-  margin: 0 0 8px;
+.graph-title-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+.mindmesh-mini-logo {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 77, 190, 0.35),
+      rgba(157, 57, 255, 0.3)
+    );
+
+  border: 1px solid rgba(255, 139, 225, 0.4);
+
+  box-shadow:
+    0 0 30px rgba(255, 40, 180, 0.25),
+    inset 0 1px rgba(255,255,255,0.25);
+
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+
+@keyframes logoFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+
+.graph-title-area h1 {
+  margin: 0;
 
   font-family: "Orbitron", sans-serif;
 
-  font-size: clamp(42px, 5vw, 72px);
-
-  font-weight: 800;
+  font-size: clamp(38px, 5vw, 65px);
 
   letter-spacing: -3px;
 
   background:
     linear-gradient(
       90deg,
-      #ffffff 0%,
-      #ff9de2 30%,
-      #ff45b9 55%,
-      #d66bff 80%,
-      #ffffff 100%
+      #ffffff,
+      #ff91dc,
+      #ff40b7,
+      #bd68ff,
+      #ffffff
     );
 
-  background-size: 200% auto;
+  background-size: 250% auto;
 
   -webkit-background-clip: text;
   background-clip: text;
 
   -webkit-text-fill-color: transparent;
 
-  text-shadow:
-    0 0 25px rgba(255, 47, 177, 0.4);
-
-  animation: gradientText 5s linear infinite;
+  animation: titleFlow 5s linear infinite;
 }
 
 
-@keyframes gradientText {
+@keyframes titleFlow {
 
-  0% {
-    background-position: 0% center;
+  from {
+    background-position: 0%;
   }
 
-  100% {
-    background-position: 200% center;
+  to {
+    background-position: 250%;
   }
 }
 
 
-.graph-header p,
-.graph-page > p {
-  color: #ffc9ed;
+.graph-title-area p {
+  margin: 7px 0 0;
 
-  font-size: 18px;
+  color: #f0c6e7;
 
-  letter-spacing: 0.5px;
-
-  margin-top: 5px;
+  font-size: 16px;
 }
 
 
 /* =========================================================
-   FUTURISTIC UNDERLINE
+   CREATE BUTTON
    ========================================================= */
 
-.graph-header::after {
-  content: "";
+.create-mesh-button {
+  border: none;
 
-  display: block;
-
-  width: 260px;
-  height: 3px;
-
-  margin-top: 18px;
+  padding: 15px 24px;
 
   border-radius: 50px;
 
   background:
     linear-gradient(
-      90deg,
-      #ff2fac,
-      #ff8bdc,
-      transparent
+      100deg,
+      #ff31ad,
+      #bd4eff
     );
 
+  color: white;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
   box-shadow:
-    0 0 15px #ff2fac,
-    0 0 30px rgba(255, 47, 172, 0.5);
+    0 10px 35px rgba(255, 35, 175, 0.35);
+
+  transition: 0.3s;
+
+  white-space: nowrap;
+}
+
+
+.create-mesh-button:hover {
+  transform: translateY(-4px) scale(1.03);
+
+  box-shadow:
+    0 18px 45px rgba(255, 35, 175, 0.5);
+}
+
+
+.button-sparkle {
+  display: inline-block;
+
+  margin-right: 7px;
+
+  animation:
+    sparkleRotate 2s linear infinite;
+}
+
+
+@keyframes sparkleRotate {
+
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.3);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
 }
 
 
 /* =========================================================
-   MAIN CONTENT GRID
+   CONTENT
    ========================================================= */
 
-.graph-page {
+.graph-content {
+
   display: grid;
 
   grid-template-columns:
-    minmax(450px, 0.9fr)
-    minmax(400px, 1.1fr);
+    minmax(400px, 0.85fr)
+    minmax(450px, 1.15fr);
 
-  gap: 45px;
+  gap: 40px;
 
-  align-items: start;
+  position: relative;
+
+  z-index: 5;
 }
 
 
-/* Keep header across full width */
-
-.graph-page > h1,
-.graph-page > .graph-header {
-  grid-column: 1 / -1;
+.graph-left-column,
+.graph-right-column {
+  min-width: 0;
 }
 
 
 /* =========================================================
-   GLASSMORPHIC FORM
+   3D HERO BRAIN
    ========================================================= */
 
-.graph-form-container {
+.hero-3d {
+
+  position: absolute;
+
+  top: 110px;
+  right: 7%;
+
+  width: 230px;
+  height: 230px;
+
+  pointer-events: none;
+
+  opacity: 0.8;
+
+  z-index: 1;
+}
+
+
+.brain-orbit {
+
+  width: 100%;
+  height: 100%;
+
   position: relative;
 
-  padding: 35px;
+  transform-style: preserve-3d;
+
+  animation:
+    heroFloat 6s ease-in-out infinite;
+}
+
+
+@keyframes heroFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotateX(0deg)
+      rotateY(0deg);
+  }
+
+  50% {
+    transform:
+      translateY(-15px)
+      rotateX(8deg)
+      rotateY(12deg);
+  }
+}
+
+
+.brain-core {
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 100px;
+  height: 100px;
+
+  transform:
+    translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 48px;
+
+  border-radius: 30px;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      #ffb3e9,
+      #ff38b6 45%,
+      #8c35d6
+    );
+
+  border: 2px solid
+    rgba(255,255,255,0.4);
+
+  box-shadow:
+    0 0 30px #ff36b7,
+    0 0 80px rgba(255, 30, 180, 0.35),
+    inset 8px 8px 15px
+      rgba(255,255,255,0.25);
+
+  animation:
+    brainPulse 3s ease-in-out infinite;
+
+  z-index: 5;
+}
+
+
+@keyframes brainPulse {
+
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      scale(1.08);
+  }
+}
+
+
+.brain-ring {
+
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border-radius: 50%;
+
+  border: 2px solid
+    rgba(255, 87, 202, 0.65);
+
+  box-shadow:
+    0 0 15px
+    rgba(255, 48, 190, 0.4);
+}
+
+
+.ring-one {
+
+  width: 210px;
+  height: 70px;
+
+  transform:
+    translate(-50%, -50%)
+    rotateX(65deg);
+
+  animation:
+    ringSpin1 5s linear infinite;
+}
+
+
+.ring-two {
+
+  width: 190px;
+  height: 75px;
+
+  transform:
+    translate(-50%, -50%)
+    rotateY(65deg)
+    rotateZ(25deg);
+
+  animation:
+    ringSpin2 6s linear infinite;
+}
+
+
+.ring-three {
+
+  width: 180px;
+  height: 65px;
+
+  transform:
+    translate(-50%, -50%)
+    rotateZ(75deg)
+    rotateX(55deg);
+
+  animation:
+    ringSpin3 7s linear infinite;
+}
+
+
+@keyframes ringSpin1 {
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotateX(65deg)
+      rotateZ(360deg);
+  }
+}
+
+
+@keyframes ringSpin2 {
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotateY(65deg)
+      rotateZ(385deg);
+  }
+}
+
+
+@keyframes ringSpin3 {
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotateZ(435deg)
+      rotateX(55deg);
+  }
+}
+
+
+/* =========================================================
+   ORBIT DOTS
+   ========================================================= */
+
+.orbit-dot {
+
+  position: absolute;
+
+  width: 15px;
+  height: 15px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      white,
+      #ff4fc2,
+      #9c31d9
+    );
+
+  box-shadow:
+    0 0 15px #ff45be;
+
+  animation:
+    dotPulse 2s ease-in-out infinite;
+}
+
+
+.dot-one {
+  top: 25px;
+  left: 35px;
+}
+
+
+.dot-two {
+  right: 15px;
+  top: 90px;
+  animation-delay: 0.7s;
+}
+
+
+.dot-three {
+  bottom: 20px;
+  left: 70px;
+  animation-delay: 1.3s;
+}
+
+
+@keyframes dotPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+
+/* =========================================================
+   FORM WRAPPER
+   ========================================================= */
+
+.graph-form-wrapper {
+
+  position: relative;
+
+  padding: 30px;
 
   border-radius: 28px;
 
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.13),
-      rgba(255, 255, 255, 0.035)
+      rgba(255,255,255,0.13),
+      rgba(255,255,255,0.035)
     );
 
-  border: 1px solid rgba(255, 125, 218, 0.35);
+  border:
+    1px solid
+    rgba(255, 113, 205, 0.35);
 
   backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
 
   box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.45),
-    0 0 40px rgba(255, 0, 170, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    0 30px 80px
+    rgba(0,0,0,0.45),
+    0 0 45px
+    rgba(255,0,170,0.12);
 
   overflow: hidden;
-
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
 }
 
 
-.graph-form-container:hover {
-
-  transform:
-    translateY(-7px)
-    perspective(1000px)
-    rotateX(1deg);
-
-  box-shadow:
-    0 40px 90px rgba(0, 0, 0, 0.5),
-    0 0 60px rgba(255, 0, 170, 0.22);
-}
-
-
-/* Animated shine */
-
-.graph-form-container::before {
-
-  content: "";
-
-  position: absolute;
-
-  width: 250px;
-  height: 250px;
-
-  top: -130px;
-  right: -100px;
-
-  border-radius: 50%;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(255, 110, 210, 0.3),
-      transparent 70%
-    );
-
-  animation: cardGlow 5s ease-in-out infinite;
-
-  pointer-events: none;
-}
-
-
-@keyframes cardGlow {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  50% {
-    transform: translate(-50px, 40px);
-  }
-}
-
-
-/* =========================================================
-   FORM TITLE
-   ========================================================= */
-
-.graph-form-container h2 {
-
-  position: relative;
-
-  font-family: "Orbitron", sans-serif;
-
-  font-size: 27px;
-
-  margin: 0 0 30px;
-
-  color: white;
-
-  letter-spacing: 0.5px;
-
-  text-shadow:
-    0 0 15px rgba(255, 94, 195, 0.45);
-}
-
-
-.graph-form-container h2::before {
-
-  content: "✦";
-
-  display: inline-block;
-
-  margin-right: 12px;
-
-  color: #ff55bf;
-
-  animation: starSpin 4s linear infinite;
-}
-
-
-@keyframes starSpin {
-
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-
-/* =========================================================
-   FORM
-   ========================================================= */
-
-.graph-form-container form {
+.form-card-header {
 
   display: flex;
-
-  flex-direction: column;
-
-  gap: 22px;
-}
-
-
-.graph-form-container form > div {
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 9px;
-}
-
-
-.graph-form-container label {
-
-  color: #ffd8f3;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.5px;
-}
-
-
-/* =========================================================
-   INPUTS
-   ========================================================= */
-
-.graph-form-container input[type="text"],
-.graph-form-container textarea {
-
-  width: 100%;
-
-  padding: 16px 18px;
-
-  border-radius: 15px;
-
-  border: 1px solid rgba(255, 116, 207, 0.3);
-
-  outline: none;
-
-  color: white;
-
-  font-family: "Inter", sans-serif;
-
-  font-size: 15px;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(10, 0, 25, 0.85),
-      rgba(35, 0, 45, 0.7)
-    );
-
-  box-shadow:
-    inset 0 2px 10px rgba(0, 0, 0, 0.25);
-
-  transition:
-    all 0.3s ease;
-}
-
-
-.graph-form-container input::placeholder,
-.graph-form-container textarea::placeholder {
-
-  color: #a989a5;
-
-  font-family: "Inter", sans-serif;
-}
-
-
-.graph-form-container input[type="text"]:hover,
-.graph-form-container textarea:hover {
-
-  border-color: rgba(255, 105, 204, 0.7);
-
-  transform: translateY(-1px);
-}
-
-
-.graph-form-container input[type="text"]:focus,
-.graph-form-container textarea:focus {
-
-  border-color: #ff45bd;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(25, 0, 40, 0.95),
-      rgba(45, 0, 55, 0.9)
-    );
-
-  box-shadow:
-    0 0 0 3px rgba(255, 45, 177, 0.12),
-    0 0 25px rgba(255, 45, 177, 0.25),
-    inset 0 0 15px rgba(255, 45, 177, 0.05);
-
-  transform: scale(1.01);
-}
-
-
-.graph-form-container textarea {
-
-  min-height: 125px;
-
-  resize: vertical;
-}
-
-
-/* =========================================================
-   PUBLIC CHECKBOX
-   ========================================================= */
-
-.public-checkbox {
-
-  display: flex !important;
-
-  flex-direction: row !important;
 
   align-items: center;
 
-  gap: 12px !important;
+  gap: 15px;
 
-  padding: 10px 0;
+  margin-bottom: 10px;
 }
 
 
-.public-checkbox input {
+.form-icon {
 
-  appearance: none;
+  width: 52px;
+  height: 52px;
 
-  width: 48px !important;
-  height: 25px !important;
+  display: flex;
 
-  border-radius: 50px;
+  align-items: center;
+  justify-content: center;
 
-  background: #35122f;
+  border-radius: 15px;
 
-  border: 1px solid #9f407f;
+  font-size: 25px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff38b4,
+      #9f4dff
+    );
+
+  box-shadow:
+    0 0 25px
+    rgba(255,40,180,0.4);
+}
+
+
+.form-eyebrow {
+
+  display: block;
+
+  color: #ff79d1;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 4px;
+}
+
+
+.form-card-header h2 {
+
+  margin: 0;
+
+  color: white;
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 22px;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+
+  min-height: 520px;
+
+  padding: 45px 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255,45,180,0.15),
+      rgba(50,0,55,0.3) 50%,
+      rgba(10,0,20,0.65)
+    );
+
+  border:
+    1px solid
+    rgba(255,100,210,0.35);
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 30px 70px
+    rgba(0,0,0,0.35),
+    inset 0 1px
+    rgba(255,255,255,0.15);
 
   position: relative;
 
-  cursor: pointer;
-
-  transition: 0.3s;
+  overflow: hidden;
 }
 
 
-.public-checkbox input::before {
+/* =========================================================
+   EMPTY NETWORK
+   ========================================================= */
 
-  content: "";
+.empty-network {
+
+  position: relative;
+
+  width: 210px;
+  height: 180px;
+
+  margin-bottom: 15px;
+}
+
+
+.network-core {
 
   position: absolute;
 
-  width: 19px;
-  height: 19px;
+  left: 50%;
+  top: 50%;
 
-  top: 2px;
-  left: 3px;
+  transform:
+    translate(-50%, -50%);
 
-  border-radius: 50%;
+  width: 75px;
+  height: 75px;
 
-  background: #b98bab;
+  display: flex;
 
-  transition: 0.3s;
+  align-items: center;
+  justify-content: center;
 
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  font-size: 38px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ff9cde,
+      #ff30ae 50%,
+      #8b31d2
+    );
+
+  box-shadow:
+    0 15px 35px
+    rgba(255,20,170,0.45),
+    0 0 40px
+    rgba(255,30,180,0.3);
+
+  animation:
+    networkCore 3s ease-in-out infinite;
+
+  z-index: 5;
 }
 
 
-.public-checkbox input:checked {
+@keyframes networkCore {
+
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      rotate(5deg)
+      scale(1.08);
+  }
+}
+
+
+.network-node {
+
+  position: absolute;
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff65c8,
+      #9d3df0
+    );
+
+  box-shadow:
+    0 0 20px
+    rgba(255,45,185,0.55);
+
+  animation:
+    nodeFloat 3s ease-in-out infinite;
+}
+
+
+.node-one {
+  left: 20px;
+  top: 30px;
+}
+
+
+.node-two {
+  right: 20px;
+  top: 20px;
+  animation-delay: 0.5s;
+}
+
+
+.node-three {
+  left: 10px;
+  bottom: 20px;
+  animation-delay: 1s;
+}
+
+
+.node-four {
+  right: 5px;
+  bottom: 30px;
+  animation-delay: 1.5s;
+}
+
+
+@keyframes nodeFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+.network-line {
+
+  position: absolute;
+
+  height: 2px;
 
   background:
     linear-gradient(
       90deg,
-      #ff239f,
-      #b849ff
+      transparent,
+      #ff57c1,
+      transparent
     );
 
+  transform-origin: left center;
+
+  opacity: 0.7;
+
   box-shadow:
-    0 0 20px rgba(255, 35, 159, 0.5);
+    0 0 10px #ff38b5;
 }
 
 
-.public-checkbox input:checked::before {
+.line-one {
 
-  transform: translateX(21px);
+  width: 90px;
 
-  background: white;
+  left: 42px;
+  top: 62px;
+
+  transform: rotate(25deg);
+}
+
+
+.line-two {
+
+  width: 90px;
+
+  right: 42px;
+  top: 62px;
+
+  transform: rotate(155deg);
+}
+
+
+.line-three {
+
+  width: 100px;
+
+  left: 45px;
+  bottom: 60px;
+
+  transform: rotate(-25deg);
 }
 
 
 /* =========================================================
-   BUILD BUTTON
+   EMPTY TEXT
    ========================================================= */
 
-.graph-form-container button {
+.empty-state h2 {
 
-  position: relative;
+  margin: 10px 0;
 
-  width: 100%;
+  font-family: "Pacifico", cursive !important;
 
-  padding: 16px 25px;
-
-  margin-top: 5px;
-
-  border: none;
-
-  border-radius: 15px;
-
-  color: white;
-
-  font-family: "Orbitron", sans-serif;
-
-  font-size: 15px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.5px;
-
-  cursor: pointer;
-
-  overflow: hidden;
+  font-size: 34px !important;
 
   background:
     linear-gradient(
-      100deg,
-      #ff3bad,
-      #ff2d8d,
-      #9c4dff,
-      #ff3bad
+      90deg,
+      #ff7bd4,
+      #ffffff,
+      #ff45ba
     );
 
-  background-size: 300% 100%;
+  -webkit-background-clip: text;
 
-  box-shadow:
-    0 10px 30px rgba(255, 25, 160, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-
-  animation: buttonGradient 5s linear infinite;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  -webkit-text-fill-color: transparent;
 }
 
 
-@keyframes buttonGradient {
-
-  0% {
-    background-position: 0% center;
-  }
-
-  100% {
-    background-position: 300% center;
-  }
+.empty-state h2::before {
+  display: none !important;
 }
 
 
-.graph-form-container button::before {
+.empty-state p {
 
-  content: "✦";
+  margin: 0 0 12px;
 
-  margin-right: 10px;
-
-  font-size: 17px;
-}
-
-
-.graph-form-container button:hover {
-
-  transform:
-    translateY(-4px)
-    scale(1.015);
-
-  box-shadow:
-    0 18px 45px rgba(255, 25, 160, 0.45),
-    0 0 35px rgba(255, 25, 160, 0.3);
-}
-
-
-.graph-form-container button:active {
-
-  transform: scale(0.98);
-}
-
-
-/* =========================================================
-   SEARCH AREA
-   ========================================================= */
-
-.graph-page input[placeholder*="Search"] {
-
-  width: 100%;
-
-  padding: 17px 22px;
-
-  border-radius: 50px;
-
-  border: 1px solid rgba(255, 117, 207, 0.4);
-
-  outline: none;
-
-  background:
-    rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(20px);
-
-  color: white;
+  color: #e4c9df;
 
   font-size: 15px;
+}
 
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
-  transition: 0.3s;
+.empty-hint {
+
+  color: #ffb2e5;
+
+  font-size: 13px;
 
   margin-bottom: 25px;
 }
 
 
-.graph-page input[placeholder*="Search"]::placeholder {
+.empty-state > button {
 
-  color: #d6a9ca;
-}
+  border: none;
 
-
-.graph-page input[placeholder*="Search"]:focus {
-
-  border-color: #ff43bb;
-
-  box-shadow:
-    0 0 30px rgba(255, 43, 185, 0.25);
-
-  transform: scale(1.015);
-}
-
-
-/* =========================================================
-   EMPTY GRAPH CARD
-   ========================================================= */
-
-.graph-page > h2 {
-
-  font-family: "Orbitron", sans-serif;
-
-  font-size: 25px;
-
-  color: #ffffff;
-
-  text-shadow:
-    0 0 20px rgba(255, 80, 200, 0.3);
-
-  margin-bottom: 8px;
-}
-
-
-.graph-page > h2 + p {
-
-  color: #d4afcb;
-
-  font-size: 15px;
-
-  margin-bottom: 20px;
-}
-
-
-/* =========================================================
-   EMPTY STATE VISUAL
-   ========================================================= */
-
-.graph-page > h2::before {
-
-  content: "◈";
-
-  display: inline-block;
-
-  margin-right: 12px;
-
-  color: #ff52c2;
-
-  animation: pulseIcon 2s ease-in-out infinite;
-}
-
-
-@keyframes pulseIcon {
-
-  0%,
-  100% {
-    transform: scale(1);
-    text-shadow: 0 0 5px #ff52c2;
-  }
-
-  50% {
-    transform: scale(1.25);
-    text-shadow:
-      0 0 15px #ff52c2,
-      0 0 30px #ff52c2;
-  }
-}
-
-
-/* =========================================================
-   BUILD FIRST MESH
-   ========================================================= */
-
-.graph-page > button {
-
-  padding: 14px 28px;
-
-  border: 1px solid rgba(255, 120, 215, 0.5);
+  padding: 15px 30px;
 
   border-radius: 50px;
+
+  color: white;
+
+  font-weight: 800;
 
   background:
     linear-gradient(
       100deg,
-      #ff3cad,
-      #a84eff
+      #ff2ca8,
+      #a746ff
     );
 
-  color: white;
-
-  font-weight: 700;
+  box-shadow:
+    0 12px 35px
+    rgba(255,30,170,0.35);
 
   cursor: pointer;
-
-  box-shadow:
-    0 10px 30px rgba(255, 35, 170, 0.25);
 
   transition: 0.3s;
 }
 
 
-.graph-page > button:hover {
+.empty-state > button:hover {
 
   transform:
     translateY(-4px)
     scale(1.04);
 
   box-shadow:
-    0 15px 40px rgba(255, 35, 170, 0.4);
+    0 18px 45px
+    rgba(255,30,170,0.5);
 }
 
 
 /* =========================================================
-   SUCCESS MESSAGE
+   SEARCH
    ========================================================= */
 
-.success-message {
+.graph-search {
 
-  padding: 13px 17px;
+  position: relative;
 
-  border-radius: 12px;
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  margin-bottom: 25px;
+
+  padding: 5px;
+
+  border-radius: 50px;
 
   background:
-    rgba(255, 65, 185, 0.1);
+    rgba(255,255,255,0.08);
 
-  border: 1px solid rgba(255, 91, 198, 0.4);
+  border:
+    1px solid
+    rgba(255,100,210,0.35);
 
-  color: #ffc4eb;
+  backdrop-filter: blur(20px);
 
   box-shadow:
-    0 0 20px rgba(255, 50, 180, 0.1);
-
-  animation: messageAppear 0.4s ease;
+    0 10px 35px
+    rgba(0,0,0,0.25);
 }
 
 
-.error-message {
+.graph-search input {
 
-  padding: 13px 17px;
+  flex: 1;
 
-  border-radius: 12px;
+  border: none !important;
+
+  outline: none !important;
+
+  background: transparent !important;
+
+  box-shadow: none !important;
+
+  color: white !important;
+
+  margin: 0 !important;
+
+  padding: 15px 10px !important;
+}
+
+
+.search-icon {
+
+  padding-left: 18px;
+
+  font-size: 25px;
+
+  color: #ff76cf;
+}
+
+
+.clear-search {
+
+  width: 35px;
+
+  height: 35px;
+
+  margin-right: 8px;
+
+  border-radius: 50%;
+
+  border: none;
 
   background:
-    rgba(255, 40, 90, 0.12);
+    rgba(255,70,190,0.2);
 
-  border: 1px solid rgba(255, 70, 110, 0.4);
+  color: white;
 
-  color: #ffb7c9;
-
-  animation: messageAppear 0.4s ease;
-}
-
-
-@keyframes messageAppear {
-
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  cursor: pointer;
 }
 
 
 /* =========================================================
-   GRAPH CARDS
+   GRAPH SECTION
+   ========================================================= */
+
+.graph-section-heading {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+
+.section-eyebrow {
+
+  display: block;
+
+  color: #ff67c8;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+
+.graph-section-heading h2 {
+
+  margin: 5px 0 0;
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 23px;
+}
+
+
+.graph-count {
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff39b2,
+      #9b45ed
+    );
+
+  box-shadow:
+    0 0 20px
+    rgba(255,40,180,0.35);
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   GRAPH GRID
+   ========================================================= */
+
+.graph-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   GRAPH CARD
    ========================================================= */
 
 .graph-card {
 
   position: relative;
 
-  padding: 25px;
+  padding: 23px;
 
   border-radius: 22px;
 
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.11),
-      rgba(255, 255, 255, 0.035)
+      rgba(255,255,255,0.11),
+      rgba(255,255,255,0.035)
     );
 
-  border: 1px solid rgba(255, 113, 205, 0.25);
-
-  backdrop-filter: blur(20px);
-
-  transition: 0.35s;
+  border:
+    1px solid
+    rgba(255,100,210,0.25);
 
   overflow: hidden;
+
+  transition: 0.35s;
 }
 
 
 .graph-card:hover {
 
   transform:
-    translateY(-8px)
+    translateY(-7px)
     rotateX(2deg);
 
-  border-color: rgba(255, 113, 205, 0.65);
+  border-color:
+    rgba(255,100,210,0.65);
 
   box-shadow:
-    0 20px 50px rgba(255, 25, 170, 0.18);
+    0 20px 50px
+    rgba(255,25,170,0.18);
+}
+
+
+.graph-card-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+
+.graph-card-icon {
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff3cb5,
+      #9d48ef
+    );
+
+  box-shadow:
+    0 0 20px
+    rgba(255,40,180,0.3);
+}
+
+
+.graph-card-menu button {
+
+  border: none;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  color: #ff9ddd;
+
+  border-radius: 10px;
+
+  padding: 8px 10px;
+
+  cursor: pointer;
+}
+
+
+.graph-card h3 {
+
+  margin: 0 0 10px;
+
+  font-family: "Orbitron", sans-serif;
+
+  font-size: 18px;
+}
+
+
+.graph-domain {
+
+  color: #ff83d3;
+
+  font-size: 12px;
+
+  margin-bottom: 12px;
+}
+
+
+.graph-description {
+
+  color: #d1b9cc;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  min-height: 42px;
+}
+
+
+.graph-card-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 20px;
+
+  padding-top: 15px;
+
+  border-top:
+    1px solid
+    rgba(255,255,255,0.08);
+}
+
+
+.visibility {
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+
+.visibility.public {
+  color: #ff75ca;
+}
+
+
+.visibility.private {
+  color: #a993a7;
+}
+
+
+.delete-button {
+
+  border: none;
+
+  background:
+    rgba(255,50,100,0.12);
+
+  color: #ff9cb8;
+
+  border-radius: 8px;
+
+  padding: 7px 10px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   LOADING
+   ========================================================= */
+
+.graph-loading {
+
+  min-height: 70vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+.loading-orb {
+
+  width: 100px;
+  height: 100px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 45px;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff40b6,
+      #9b43ef
+    );
+
+  box-shadow:
+    0 0 50px
+    rgba(255,40,180,0.5);
+
+  animation:
+    loadingFloat 2s ease-in-out infinite;
+}
+
+
+@keyframes loadingFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+
+.graph-loading h2 {
+
+  margin: 25px 0 8px;
+
+  font-family: "Orbitron", sans-serif;
+}
+
+
+.graph-loading p {
+
+  color: #caaac2;
+}
+
+
+.loading-dots {
+
+  display: flex;
+
+  gap: 7px;
+
+  margin-top: 15px;
+}
+
+
+.loading-dots span {
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #ff4cbb;
+
+  animation:
+    loadingDot 1.2s infinite;
+}
+
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+
+@keyframes loadingDot {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   SEARCH EMPTY
+   ========================================================= */
+
+.search-empty {
+
+  padding: 70px 30px;
+
+  text-align: center;
+
+  border-radius: 25px;
+
+  background:
+    rgba(255,255,255,0.04);
+
+  border:
+    1px solid
+    rgba(255,100,210,0.2);
+}
+
+
+.search-empty-icon {
+
+  font-size: 45px;
+
+  color: #ff62c6;
+}
+
+
+.search-empty h2 {
+
+  font-family: "Orbitron", sans-serif;
+
+  margin: 15px 0 8px;
+}
+
+
+.search-empty p {
+
+  color: #c9a9c0;
+}
+
+
+.search-empty button {
+
+  margin-top: 15px;
+
+  padding: 11px 20px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      100deg,
+      #ff3cae,
+      #a14eff
+    );
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.pagination {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 20px;
+
+  margin-top: 30px;
+}
+
+
+.pagination button {
+
+  border: 1px solid
+    rgba(255,100,210,0.3);
+
+  background:
+    rgba(255,255,255,0.06);
+
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+
+.pagination button:hover:not(:disabled) {
+
+  background:
+    rgba(255,50,190,0.2);
+
+  border-color:
+    #ff55bf;
+}
+
+
+.pagination button:disabled {
+
+  opacity: 0.35;
+
+  cursor: not-allowed;
+}
+
+
+.pagination span {
+
+  color: #c9b0c3;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   CREATE AGAIN
+   ========================================================= */
+
+.create-again-card {
+
+  padding: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  border-radius: 22px;
+
+  background:
+    rgba(255,255,255,0.06);
+
+  border:
+    1px solid
+    rgba(255,100,210,0.25);
+}
+
+
+.create-again-icon {
+
+  font-size: 35px;
+}
+
+
+.create-again-card h3 {
+
+  margin: 0 0 5px;
+}
+
+
+.create-again-card p {
+
+  margin: 0;
+
+  color: #c9b1c3;
+
+  font-size: 13px;
+}
+
+
+.create-again-card button {
+
+  margin-left: auto;
+
+  white-space: nowrap;
+
+  padding: 11px 18px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      100deg,
+      #ff3eaf,
+      #9e4df5
+    );
+
+  cursor: pointer;
 }
 
 
@@ -1073,79 +1619,102 @@ body::after {
    RESPONSIVE
    ========================================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
 
-  .graph-page {
+  .graph-content {
 
     grid-template-columns: 1fr;
 
-    padding: 40px 5%;
+  }
+
+  .hero-3d {
+
+    opacity: 0.35;
+
   }
 
 }
 
 
-@media (max-width: 650px) {
+@media (max-width: 750px) {
 
-  .graph-page {
+  .graph-list {
 
-    padding: 30px 18px;
+    padding: 30px 18px 60px;
+
   }
 
-  .graph-header h1,
-  .graph-page > h1 {
+  .graph-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+  }
+
+  .create-mesh-button {
+
+    width: 100%;
+
+  }
+
+  .graph-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .graph-title-area h1 {
 
     font-size: 38px;
 
-    letter-spacing: -1.5px;
   }
 
-  .graph-form-container {
+  .hero-3d {
 
-    padding: 24px 20px;
+    display: none;
 
-    border-radius: 20px;
-  }
-
-  .graph-form-container h2 {
-
-    font-size: 21px;
   }
 
 }
 
 
-/* =========================================================
-   SMOOTH PAGE LOAD
-   ========================================================= */
+@media (max-width: 500px) {
 
-.graph-form-container,
-.graph-header,
-.graph-page > h2,
-.graph-page > p,
-.graph-page input[placeholder*="Search"] {
+  .graph-form-wrapper {
 
-  animation: pageEnter 0.8s ease both;
-}
+    padding: 20px;
 
-
-@keyframes pageEnter {
-
-  from {
-
-    opacity: 0;
-
-    transform:
-      translateY(25px)
-      scale(0.98);
   }
 
-  to {
+  .empty-state {
 
-    opacity: 1;
+    min-height: 450px;
 
-    transform:
-      translateY(0)
-      scale(1);
+    padding: 30px 20px;
+
   }
+
+  .empty-state h2 {
+
+    font-size: 27px !important;
+
+  }
+
+  .create-again-card {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+  }
+
+  .create-again-card button {
+
+    margin-left: 0;
+
+    width: 100%;
+
+  }
+
 }
