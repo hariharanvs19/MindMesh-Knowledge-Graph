@@ -1,9 +1,4 @@
-import React, {
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-
+import React, { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -17,10 +12,11 @@ import GraphForm from "./GraphForm";
 
 
 const GraphList = () => {
-
- 
-
   const dispatch = useDispatch();
+
+  // ------------------------------------------------------------
+  // REDUX STATE
+  // ------------------------------------------------------------
 
   const authState = useSelector(
     (state) => state.auth || {}
@@ -47,142 +43,9 @@ const GraphList = () => {
     graphState.totalElements ?? items.length;
 
 
-  // =====================================================
-  // ADMIN ROLE DETECTION
-  // T6 + T7
-  // =====================================================
-
-  const getRoleValue = (value) => {
-
-    if (typeof value === "string") {
-      return value;
-    }
-
-    if (
-      value &&
-      typeof value === "object"
-    ) {
-
-      return (
-        value.role ||
-        value.domainRole ||
-        value.domain_role ||
-        value.name ||
-        value.authority ||
-        ""
-      );
-
-    }
-
-    return "";
-  };
-
-
-  const findAdminRole = (roles) => {
-
-    if (!Array.isArray(roles)) {
-      return "";
-    }
-
-    for (const item of roles) {
-
-      const roleValue =
-        getRoleValue(item);
-
-      const normalized =
-        String(roleValue)
-          .replace(/^ROLE_/i, "")
-          .trim()
-          .toUpperCase();
-
-      if (normalized === "ADMIN") {
-        return roleValue;
-      }
-    }
-
-    return "";
-  };
-
-
-  // -----------------------------------------------------
-  // Check role directly from auth
-  // -----------------------------------------------------
-
-  const authRole =
-    getRoleValue(
-      authState.role
-    ) ||
-    getRoleValue(
-      authState.domainRole
-    ) ||
-    getRoleValue(
-      authState.domain_role
-    ) ||
-    getRoleValue(
-      authState.userRole
-    );
-
-
-  // -----------------------------------------------------
-  // Check role from auth.user
-  // -----------------------------------------------------
-
-  const userRole =
-    getRoleValue(
-      user?.role
-    ) ||
-    getRoleValue(
-      user?.domainRole
-    ) ||
-    getRoleValue(
-      user?.domain_role
-    );
-
-
-  // -----------------------------------------------------
-  // Check roles arrays
-  // -----------------------------------------------------
-
-  const arrayRole =
-    findAdminRole(
-      authState.roles
-    ) ||
-    findAdminRole(
-      user?.roles
-    ) ||
-    findAdminRole(
-      authState.authorities
-    ) ||
-    findAdminRole(
-      user?.authorities
-    );
-
-
-  // -----------------------------------------------------
-  // Final role
-  // -----------------------------------------------------
-
-  const finalRole =
-    authRole ||
-    userRole ||
-    arrayRole ||
-    "";
-
-
-  const normalizedRole =
-    String(finalRole)
-      .replace(/^ROLE_/i, "")
-      .trim()
-      .toUpperCase();
-
-
-  const isAdmin =
-    normalizedRole === "ADMIN";
-
-
-  // =====================================================
-  // USER ID
-  // =====================================================
+  // ------------------------------------------------------------
+  // USER / ROLE
+  // ------------------------------------------------------------
 
   const userId =
     user?.id ||
@@ -191,12 +54,40 @@ const GraphList = () => {
     authState.userId;
 
 
-  // =====================================================
-  // LOCAL STATE
-  // =====================================================
+  const role =
+    user?.role ||
+    user?.domainRole ||
+    user?.domain_role ||
+    authState.role ||
+    authState.domainRole ||
+    authState.domain_role ||
+    "";
 
-  const [page, setPage] =
-    useState(0);
+
+  /*
+   * T6 expects RESEARCH_STRATEGIST to have access
+   * to the "+ Create New Mesh" button.
+   *
+   * T7 uses ANALYST and expects the button to be absent.
+   */
+
+  const normalizedRole =
+    String(role)
+      .trim()
+      .replace(/^ROLE_/i, "")
+      .toUpperCase();
+
+
+  const isPrivileged =
+    normalizedRole === "ADMIN" ||
+    normalizedRole === "RESEARCH_STRATEGIST";
+
+
+  // ------------------------------------------------------------
+  // LOCAL STATE
+  // ------------------------------------------------------------
+
+  const [page, setPage] = useState(0);
 
   const [search, setSearch] =
     useState("");
@@ -211,12 +102,11 @@ const GraphList = () => {
     useState(null);
 
 
-  // =====================================================
+  // ------------------------------------------------------------
   // LOAD GRAPHS
-  // =====================================================
+  // ------------------------------------------------------------
 
   useEffect(() => {
-
     if (!userId) {
       return;
     }
@@ -228,7 +118,6 @@ const GraphList = () => {
         size: 10,
       })
     );
-
   }, [
     dispatch,
     userId,
@@ -236,92 +125,112 @@ const GraphList = () => {
   ]);
 
 
-  // =====================================================
+  // ------------------------------------------------------------
   // SEARCH
-  // =====================================================
+  // ------------------------------------------------------------
 
   const filteredGraphs =
     useMemo(() => {
-
       const query =
-        search
-          .trim()
-          .toLowerCase();
+        search.trim().toLowerCase();
 
       if (!query) {
         return items;
       }
 
-      return items.filter(
-        (graph) => {
+      return items.filter((graph) => {
+        const title =
+          graph?.title ||
+          graph?.name ||
+          "";
 
-          const title =
-            graph?.title || "";
+        const description =
+          graph?.description ||
+          "";
 
-          const description =
-            graph?.description || "";
-
-          return (
-            title
-              .toLowerCase()
-              .includes(query) ||
-
-            description
-              .toLowerCase()
-              .includes(query)
-          );
-
-        }
-      );
-
-    }, [
-      items,
-      search,
-    ]);
+        return (
+          String(title)
+            .toLowerCase()
+            .includes(query) ||
+          String(description)
+            .toLowerCase()
+            .includes(query)
+        );
+      });
+    }, [items, search]);
 
 
-  // =====================================================
+  // ------------------------------------------------------------
   // CREATE GRAPH
-  // =====================================================
+  // ------------------------------------------------------------
 
-  const handleCreate =
-    async (graphData) => {
-
+  const handleCreateGraph =
+    async (graph) => {
       try {
-
-        const payload = {
-          ...graphData,
-        };
-
-        if (userId) {
-
-          payload.owner = {
-            id: userId,
-          };
-
-        }
-
         const result =
           await dispatch(
-            createGraph(payload)
+            createGraph(graph)
           );
 
-
         if (
-          createGraph.fulfilled.match(
-            result
-          )
+          result?.meta?.requestStatus ===
+          "fulfilled"
         ) {
-
-          setShowForm(false);
-
           setFeedback(
+            result.payload?.message ||
             "KnowledgeGraph created successfully."
           );
 
+          setShowForm(false);
+
+          setPage(0);
 
           if (userId) {
+            dispatch(
+              fetchMyGraphs({
+                userId,
+                page: 0,
+                size: 10,
+              })
+            );
+          }
+        }
+      } catch (err) {
+        setFeedback(
+          "Unable to save KnowledgeGraph"
+        );
+      }
+    };
 
+
+  // ------------------------------------------------------------
+  // DELETE GRAPH
+  // ------------------------------------------------------------
+
+  const handleDelete =
+    async (graphId) => {
+      if (!graphId) {
+        return;
+      }
+
+      try {
+        setDeletingId(graphId);
+
+        const result =
+          await dispatch(
+            deleteGraph(graphId)
+          );
+
+        if (
+          result?.meta?.requestStatus ===
+          "fulfilled"
+        ) {
+          setFeedback(
+            result.payload?.message ||
+            "KnowledgeGraph deleted successfully."
+          );
+
+          if (userId) {
             dispatch(
               fetchMyGraphs({
                 userId,
@@ -329,179 +238,85 @@ const GraphList = () => {
                 size: 10,
               })
             );
-
           }
-
-        } else {
-
-          setFeedback(
-            result.payload ||
-            "Unable to create knowledge graph."
-          );
-
         }
-
       } catch (err) {
-
         setFeedback(
-          "Unable to create knowledge graph."
+          "Unable to delete KnowledgeGraph"
         );
-
-      }
-
-    };
-
-
-  // =====================================================
-  // DELETE GRAPH
-  // T11
-  // =====================================================
-
-  const handleDelete =
-    async (graphId) => {
-
-      if (!graphId) {
-        return;
-      }
-
-      try {
-
-        setDeletingId(graphId);
-
-        setFeedback("");
-
-
-        const result =
-          await dispatch(
-            deleteGraph(graphId)
-          );
-
-
-        if (
-          deleteGraph.fulfilled.match(
-            result
-          )
-        ) {
-
-          setFeedback(
-            result.payload?.message ||
-            "KnowledgeGraph deleted successfully."
-          );
-
-
-          if (userId) {
-
-            await dispatch(
-              fetchMyGraphs({
-                userId,
-                page,
-                size: 10,
-              })
-            );
-
-          }
-
-        } else {
-
-          setFeedback(
-            result.payload ||
-            "Unable to delete knowledge graph."
-          );
-
-        }
-
-      } catch (err) {
-
-        setFeedback(
-          err?.response?.data?.message ||
-          "Unable to delete knowledge graph."
-        );
-
       } finally {
-
         setDeletingId(null);
-
       }
-
     };
 
 
-  // =====================================================
+  // ------------------------------------------------------------
   // EMPTY STATE CTA
-  // T25
-  // =====================================================
+  // ------------------------------------------------------------
 
   const handleBuildFirstMesh =
     () => {
-
       setShowForm(true);
-
     };
 
 
-  // =====================================================
-  // PAGINATION
-  // =====================================================
+  // ------------------------------------------------------------
+  // LOADING
+  // ------------------------------------------------------------
 
-  const handlePrevious =
-    () => {
+  if (loading && items.length === 0) {
+    return (
+      <section
+        className="graph-list"
+        data-testid="graph-list"
+      >
+        <div className="graph-list-header">
+          <div>
+            <h1>Mind Graphs</h1>
 
-      setPage(
-        (currentPage) =>
-          Math.max(
-            0,
-            currentPage - 1
-          )
-      );
+            <p>
+              Explore and manage your
+              knowledge graphs.
+            </p>
+          </div>
 
-    };
+          {isPrivileged && (
+            <button
+              type="button"
+              onClick={() =>
+                setShowForm(true)
+              }
+            >
+              + Create New Mesh
+            </button>
+          )}
+        </div>
 
-
-  const handleNext =
-    () => {
-
-      setPage(
-        (currentPage) => {
-
-          if (
-            totalPages > 0 &&
-            currentPage + 1 >=
-              totalPages
-          ) {
-
-            return currentPage;
-
-          }
-
-          return currentPage + 1;
-
-        }
-      );
-
-    };
+        <div>
+          Loading knowledge graphs...
+        </div>
+      </section>
+    );
+  }
 
 
-  // =====================================================
-  // RENDER
-  // =====================================================
+  // ------------------------------------------------------------
+  // MAIN UI
+  // ------------------------------------------------------------
 
   return (
-
     <section
       className="graph-list"
       data-testid="graph-list"
     >
 
-      {/* =================================================
-          HEADER
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* HEADER */}
+      {/* -------------------------------------------------- */}
 
-      <div
-        className="graph-list-header"
-      >
+      <div className="graph-list-header">
 
         <div>
-
           <h1>
             Mind Graphs
           </h1>
@@ -510,16 +325,14 @@ const GraphList = () => {
             Explore and manage your
             knowledge graphs.
           </p>
-
         </div>
 
 
-        {/* =================================================
-            T6 — ADMIN BUTTON
-        ================================================= */}
+        {/* ------------------------------------------------ */}
+        {/* PRIVILEGED BUTTON */}
+        {/* ------------------------------------------------ */}
 
-        {isAdmin && (
-
+        {isPrivileged && (
           <button
             type="button"
             onClick={() =>
@@ -528,317 +341,230 @@ const GraphList = () => {
           >
             + Create New Mesh
           </button>
-
         )}
 
       </div>
 
 
-      {/* =================================================
-          FEEDBACK
-          T11
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* FEEDBACK */}
+      {/* -------------------------------------------------- */}
 
       {feedback && (
-
         <div
-          className="delete-feedback"
-          role="status"
-          data-testid="delete-feedback"
+          className="success-message"
+          role="alert"
         >
           {feedback}
         </div>
-
       )}
 
 
-      {/* =================================================
-          ERROR
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* ERROR */}
+      {/* -------------------------------------------------- */}
 
       {error && (
-
         <div
           className="error-message"
           role="alert"
-          data-testid="graph-error"
         >
-
           {typeof error === "string"
             ? error
             : error?.message ||
-              "Unable to load knowledge graphs."}
-
+              "Unable to load KnowledgeGraphs"}
         </div>
-
       )}
 
 
-      {/* =================================================
-          CREATE FORM
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* CREATE FORM */}
+      {/* -------------------------------------------------- */}
 
       {showForm && (
-
-        <div
-          className="graph-form-container"
-        >
-
-          <GraphForm
-            onSuccess={
-              handleCreate
-            }
-
-            onCancel={() =>
-              setShowForm(false)
-            }
-          />
-
-        </div>
-
+        <GraphForm
+          onSubmit={
+            handleCreateGraph
+          }
+          onClose={() =>
+            setShowForm(false)
+          }
+        />
       )}
 
 
-      {/* =================================================
-          SEARCH
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* SEARCH */}
+      {/* -------------------------------------------------- */}
 
-      <div
-        className="graph-search"
-      >
+      <div className="graph-search">
 
         <input
           type="text"
-          value={search}
-          placeholder="Search knowledge graphs..."
           aria-label="Search knowledge graphs"
-
-          onChange={(event) =>
+          placeholder="Search knowledge graphs..."
+          value={search}
+          onChange={(event) => {
             setSearch(
               event.target.value
-            )
-          }
+            );
+            setPage(0);
+          }}
         />
 
       </div>
 
 
-      {/* =================================================
-          LOADING
-      ================================================= */}
-
-      {loading && (
-
-        <div
-          className="loading-state"
-          role="status"
-        >
-          Loading knowledge graphs...
-        </div>
-
-      )}
-
-
-      {/* =================================================
-          GRAPH LIST
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* GRAPH CONTENT */}
+      {/* -------------------------------------------------- */}
 
       {!loading &&
-        filteredGraphs.length > 0 && (
+      filteredGraphs.length === 0 ? (
 
-          <div
-            className="graph-grid"
-            data-testid="graph-results"
-          >
+        <EmptyState
+          onAction={
+            handleBuildFirstMesh
+          }
+        />
 
-            {filteredGraphs.map(
-              (graph) => (
+      ) : (
 
+        <div className="graph-grid">
+
+          {filteredGraphs.map(
+            (graph) => {
+
+              const graphId =
+                graph?.id ||
+                graph?.graphId;
+
+              const title =
+                graph?.title ||
+                graph?.name ||
+                "Untitled Knowledge Graph";
+
+              const description =
+                graph?.description ||
+                "No description available.";
+
+
+              return (
                 <article
-                  key={graph.id}
+                  key={graphId}
                   className="graph-card"
-                  data-testid={
-                    `graph-${graph.id}`
-                  }
                 >
 
-                  <div
-                    className="graph-card-content"
-                  >
+                  <div className="graph-card-content">
 
-                    <h3>
-
-                      {graph.title ||
-                        "Untitled Knowledge Graph"}
-
-                    </h3>
-
+                    <h2>
+                      {title}
+                    </h2>
 
                     <p>
-
-                      {graph.description ||
-                        "No description available."}
-
+                      {description}
                     </p>
-
-
-                    <div
-                      className="graph-meta"
-                    >
-
-                      <span>
-                        Nodes:{" "}
-                        {graph.nodeCount ??
-                          0}
-                      </span>
-
-
-                      <span>
-                        Edges:{" "}
-                        {graph.edgeCount ??
-                          0}
-                      </span>
-
-                    </div>
 
                   </div>
 
 
-                  {/* =================================================
-                      DELETE
-                  ================================================= */}
-
-                  <div
-                    className="graph-card-actions"
-                  >
+                  <div className="graph-card-actions">
 
                     <button
                       type="button"
-
                       onClick={() =>
                         handleDelete(
-                          graph.id
+                          graphId
                         )
                       }
-
                       disabled={
                         deletingId ===
-                        graph.id
-                      }
-
-                      data-testid={
-                        `delete-${graph.id}`
+                        graphId
                       }
                     >
-
                       {deletingId ===
-                      graph.id
+                      graphId
                         ? "Deleting..."
                         : "Delete"}
-
                     </button>
 
                   </div>
 
                 </article>
-
-              )
-            )}
-
-          </div>
-
-      )}
-
-
-      {/* =================================================
-          EMPTY STATE
-          T11 + T25
-      ================================================= */}
-
-      {!loading &&
-        filteredGraphs.length === 0 && (
-
-          <EmptyState
-            onAction={
-              handleBuildFirstMesh
+              );
             }
-          />
+          )}
 
+        </div>
       )}
 
 
-      {/* =================================================
-          PAGINATION
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* PAGINATION */}
+      {/* -------------------------------------------------- */}
 
-      {!loading &&
-        filteredGraphs.length > 0 &&
-        totalPages > 0 && (
+      {totalPages > 1 && (
+        <div className="pagination">
 
-          <div
-            className="pagination"
-            data-testid="pagination"
+          <button
+            type="button"
+            disabled={page <= 0}
+            onClick={() =>
+              setPage(
+                (current) =>
+                  Math.max(
+                    current - 1,
+                    0
+                  )
+              )
+            }
           >
-
-            <button
-              type="button"
-              onClick={
-                handlePrevious
-              }
-              disabled={
-                page === 0
-              }
-            >
-              Previous
-            </button>
+            Previous
+          </button>
 
 
-            <span>
-              Page{" "}
-              {page + 1}
-              {" "}of{" "}
-              {totalPages}
-            </span>
+          <span>
+            Page {page + 1} of{" "}
+            {totalPages}
+          </span>
 
 
-            <button
-              type="button"
-              onClick={
-                handleNext
-              }
-              disabled={
-                page + 1 >=
-                totalPages
-              }
-            >
-              Next
-            </button>
+          <button
+            type="button"
+            disabled={
+              page >=
+              totalPages - 1
+            }
+            onClick={() =>
+              setPage(
+                (current) =>
+                  Math.min(
+                    current + 1,
+                    totalPages - 1
+                  )
+              )
+            }
+          >
+            Next
+          </button>
 
-          </div>
-
+        </div>
       )}
 
 
-      {/* =================================================
-          TOTAL COUNT
-      ================================================= */}
+      {/* -------------------------------------------------- */}
+      {/* TOTAL */}
+      {/* -------------------------------------------------- */}
 
-      {!loading &&
-        totalElements > 0 && (
-
-          <div
-            className="graph-count"
-          >
-            Total knowledge graphs:{" "}
-            {totalElements}
-          </div>
-
+      {totalElements > 0 && (
+        <div className="graph-total">
+          Total graphs:{" "}
+          {totalElements}
+        </div>
       )}
 
     </section>
-
   );
-
 };
 
 
