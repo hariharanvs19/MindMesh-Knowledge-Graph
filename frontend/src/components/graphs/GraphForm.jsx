@@ -4,10 +4,7 @@ import React, {
   useState,
 } from "react";
 
-import {
-  createGraph,
-  updateGraph,
-} from "../../services/api";
+import graphService from "../../services/graphService";
 
 function GraphForm({
   graph,
@@ -49,11 +46,18 @@ function GraphForm({
   }, []);
 
   useEffect(() => {
-    setTitle(graph?.title || "");
+    setTitle(
+      graph?.title || ""
+    );
+
     setDescription(
       graph?.description || ""
     );
-    setDomain(graph?.domain || "");
+
+    setDomain(
+      graph?.domain || ""
+    );
+
     setIsPublic(
       graph?.isPublic || false
     );
@@ -74,7 +78,7 @@ function GraphForm({
 
     try {
       if (isEditMode) {
-        await updateGraph(
+        await graphService.updateGraph(
           graph.id,
           graphData
         );
@@ -83,7 +87,9 @@ function GraphForm({
           "KnowledgeGraph updated successfully."
         );
       } else {
-        await createGraph(graphData);
+        await graphService.createGraph(
+          graphData
+        );
 
         setMessage(
           "KnowledgeGraph created successfully."
@@ -100,6 +106,7 @@ function GraphForm({
       }
     } catch (err) {
       setError(
+        err?.response?.data?.message ||
         "Unable to save KnowledgeGraph."
       );
     }
@@ -107,6 +114,7 @@ function GraphForm({
 
   return (
     <div className="graph-form-container">
+
       <h2>
         {isEditMode
           ? "Update KnowledgeGraph"
@@ -126,6 +134,7 @@ function GraphForm({
       )}
 
       <form onSubmit={handleSubmit}>
+
         <div>
           <label htmlFor="title">
             Mesh Title
@@ -176,18 +185,22 @@ function GraphForm({
         </div>
 
         <div className="public-checkbox">
+
           <input
             id="isPublic"
             type="checkbox"
             checked={isPublic}
             onChange={(e) =>
-              setIsPublic(e.target.checked)
+              setIsPublic(
+                e.target.checked
+              )
             }
           />
 
           <label htmlFor="isPublic">
             Public
           </label>
+
         </div>
 
         <button type="submit">
@@ -204,6 +217,7 @@ function GraphForm({
             Cancel
           </button>
         )}
+
       </form>
     </div>
   );
