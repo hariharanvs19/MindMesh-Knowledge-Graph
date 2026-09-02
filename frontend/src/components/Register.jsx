@@ -1,10 +1,7 @@
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
 import authService from "../services/authService";
 
 function Register() {
-  const dispatch = useDispatch();
-
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -29,7 +26,7 @@ function Register() {
     setError("");
 
     try {
-      await dispatch(registerUser(formData)).unwrap();
+      await authService.register(formData);
 
       setMessage("Registration successful!");
 
@@ -43,14 +40,18 @@ function Register() {
       setError(
         typeof err === "string"
           ? err
-          : "Registration failed. Please try again."
+          : err?.response?.data?.message ||
+            "Registration failed. Please try again."
       );
     }
   };
 
   return (
     <div className="register-container">
-      <form className="register-form" onSubmit={handleSubmit}>
+      <form
+        className="register-form"
+        onSubmit={handleSubmit}
+      >
         <h1>Join MindMesh</h1>
 
         {message && (
@@ -66,9 +67,12 @@ function Register() {
         )}
 
         <div>
-          <label>Username</label>
+          <label htmlFor="username">
+            Username
+          </label>
 
           <input
+            id="username"
             type="text"
             name="username"
             placeholder="Username"
@@ -79,9 +83,12 @@ function Register() {
         </div>
 
         <div>
-          <label>Email Address</label>
+          <label htmlFor="email">
+            Email Address
+          </label>
 
           <input
+            id="email"
             type="email"
             name="email"
             placeholder="Email Address"
@@ -92,9 +99,12 @@ function Register() {
         </div>
 
         <div>
-          <label>Password</label>
+          <label htmlFor="password">
+            Password
+          </label>
 
           <input
+            id="password"
             type="password"
             name="password"
             placeholder="Enter Password"
@@ -105,9 +115,12 @@ function Register() {
         </div>
 
         <div>
-          <label>Domain Role</label>
+          <label htmlFor="domainRole">
+            Domain Role
+          </label>
 
           <select
+            id="domainRole"
             name="domainRole"
             value={formData.domainRole}
             onChange={handleChange}
