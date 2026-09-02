@@ -18,7 +18,7 @@ function Login() {
 
     try {
       await dispatch(
-        loginUser({
+        login({
           username,
           password,
         })
