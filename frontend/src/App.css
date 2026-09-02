@@ -2880,3 +2880,815 @@ a {
   }
 
 }
+/* =========================================================
+   MINDMESH LOGIN PAGE
+========================================================= */
+
+.mm-login-wrapper {
+  min-height:
+    calc(100vh - 168px);
+
+  max-width: 1250px;
+
+  margin: auto;
+
+  padding:
+    55px 6%;
+
+  display: grid;
+
+  grid-template-columns:
+    0.78fr
+    1fr;
+
+  gap: 80px;
+
+  align-items: center;
+
+  position: relative;
+
+  z-index: 5;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+
+.mm-login-card {
+  width: 100%;
+
+  max-width: 450px;
+
+  padding: 35px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,0.96);
+
+  border:
+    1px solid #eadde8;
+
+  box-shadow:
+    0 30px 70px
+    rgba(72, 27, 68, 0.12);
+
+  position: relative;
+}
+
+
+.mm-login-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 30px;
+
+  right: 30px;
+
+  height: 2px;
+
+  border-radius: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d91b97,
+      #a638da
+    );
+}
+
+
+/* =========================================================
+   PASSWORD LABEL
+========================================================= */
+
+.mm-password-label {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+
+.mm-forgot-button {
+  border: none;
+
+  background: transparent;
+
+  color: #c5238e;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  padding: 0;
+}
+
+
+.mm-forgot-button:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   LOGIN OPTIONS
+========================================================= */
+
+.mm-login-options {
+  margin-top: -3px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+
+.mm-remember {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #817382;
+
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+
+.mm-remember input {
+  width: 14px;
+  height: 14px;
+
+  accent-color: #d02091;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   LOGIN DIVIDER
+========================================================= */
+
+.mm-login-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 24px;
+
+  color: #b1a4b0;
+
+  font-size: 7px;
+
+  letter-spacing: 1.5px;
+
+  font-weight: 700;
+}
+
+
+.mm-login-divider span {
+  height: 1px;
+
+  flex: 1;
+
+  background:
+    #eee5ed;
+}
+
+
+/* =========================================================
+   LOGIN INTRO
+========================================================= */
+
+.mm-login-intro {
+  max-width: 610px;
+}
+
+
+.mm-login-intro h1 {
+  margin-top: 25px;
+
+  font-family:
+    "Space Grotesk",
+    sans-serif;
+
+  font-size:
+    clamp(45px, 5.5vw, 70px);
+
+  line-height: 0.98;
+
+  letter-spacing: -3px;
+
+  color: #28192d;
+}
+
+
+.mm-login-intro h1 span {
+  color: #d21f91;
+}
+
+
+.mm-login-intro > p {
+  max-width: 490px;
+
+  margin-top: 22px;
+
+  color: #766879;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   LOGIN GRAPH VISUAL
+========================================================= */
+
+.mm-login-visual {
+  height: 300px;
+
+  max-width: 600px;
+
+  margin-top: 25px;
+
+  position: relative;
+
+  border-radius: 25px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(212, 31, 147, 0.09),
+      transparent 38%
+    );
+}
+
+
+.mm-login-visual::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      rgba(205, 32, 144, 0.16) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    25px 25px;
+
+  opacity: 0.45;
+}
+
+
+/* =========================================================
+   MAIN NODE
+========================================================= */
+
+.login-main-node {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  width: 120px;
+
+  height: 120px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background:
+    rgba(255,255,255,0.96);
+
+  border:
+    2px solid #e1a2cf;
+
+  box-shadow:
+    0 0 0 10px
+    rgba(213, 31, 147, 0.04),
+
+    0 0 45px
+    rgba(213, 31, 147, 0.16);
+
+  z-index: 8;
+
+  animation:
+    loginCenterPulse 4s ease-in-out infinite;
+}
+
+
+.login-main-logo {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d91d97,
+      #9c39d8
+    );
+
+  color: white;
+
+  font-size: 22px;
+
+  font-weight: 800;
+
+  box-shadow:
+    0 8px 20px
+    rgba(207, 30, 145, 0.25);
+}
+
+
+.login-main-node strong {
+  margin-top: 7px;
+
+  color: #382239;
+
+  font-size: 11px;
+}
+
+
+.login-main-node small {
+  margin-top: 2px;
+
+  color: #9b8999;
+
+  font-size: 7px;
+}
+
+
+/* =========================================================
+   FLOATING NODES
+========================================================= */
+
+.login-floating-node {
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 135px;
+
+  padding:
+    10px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255,255,255,0.94);
+
+  border:
+    1px solid #ead6e5;
+
+  box-shadow:
+    0 12px 30px
+    rgba(71, 27, 68, 0.09);
+
+  z-index: 7;
+
+  animation:
+    loginNodeFloat 4s ease-in-out infinite;
+}
+
+
+.login-floating-node strong {
+  display: block;
+
+  color: #4b354a;
+
+  font-size: 9px;
+}
+
+
+.login-floating-node small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #a18fa0;
+
+  font-size: 6px;
+}
+
+
+.node-symbol {
+  width: 29px;
+  height: 29px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background:
+    #fff1fa;
+
+  color:
+    #cf218f;
+
+  border:
+    1px solid #efd5e8;
+
+  font-size: 9px;
+
+  font-weight: 800;
+}
+
+
+.node-one {
+  left: 3%;
+  top: 18%;
+}
+
+
+.node-two {
+  right: 2%;
+  top: 15%;
+
+  animation-delay: 0.8s;
+}
+
+
+.node-three {
+  left: 3%;
+  bottom: 14%;
+
+  animation-delay: 1.5s;
+}
+
+
+.node-four {
+  right: 2%;
+  bottom: 13%;
+
+  animation-delay: 2.2s;
+}
+
+
+/* =========================================================
+   CONNECTIONS
+========================================================= */
+
+.login-connection {
+  position: absolute;
+
+  width: 190px;
+
+  height: 1px;
+
+  left: 50%;
+  top: 50%;
+
+  transform-origin:
+    left center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(210, 31, 145, 0.38),
+      transparent
+    );
+
+  z-index: 2;
+}
+
+
+.lc1 {
+  transform:
+    rotate(205deg);
+}
+
+
+.lc2 {
+  transform:
+    rotate(335deg);
+}
+
+
+.lc3 {
+  transform:
+    rotate(155deg);
+}
+
+
+.lc4 {
+  transform:
+    rotate(25deg);
+}
+
+
+.lc5 {
+  transform:
+    rotate(90deg);
+
+  width: 130px;
+}
+
+
+.lc6 {
+  transform:
+    rotate(270deg);
+
+  width: 130px;
+}
+
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.login-orbit {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  border:
+    1px solid
+    rgba(208, 31, 145, 0.15);
+
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+
+.orbit-one {
+  width: 205px;
+  height: 205px;
+
+  animation:
+    loginOrbit 12s linear infinite;
+}
+
+
+.orbit-two {
+  width: 270px;
+  height: 170px;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(25deg);
+
+  animation:
+    loginOrbitReverse 16s linear infinite;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.mm-login-features {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+
+.mm-login-features div {
+  padding:
+    9px;
+
+  border:
+    1px solid #eee2ec;
+
+  border-radius: 8px;
+
+  background:
+    rgba(255,255,255,0.55);
+
+  color: #847485;
+
+  font-size: 8px;
+
+  line-height: 1.5;
+}
+
+
+.mm-login-features span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #d01e91;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes loginNodeFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-8px);
+  }
+
+}
+
+
+@keyframes loginCenterPulse {
+
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      scale(1.04);
+  }
+
+}
+
+
+@keyframes loginOrbit {
+
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+
+}
+
+
+@keyframes loginOrbitReverse {
+
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(25deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(-335deg);
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE LOGIN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .mm-login-wrapper {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding-top: 45px;
+  }
+
+  .mm-login-card {
+    justify-self: center;
+  }
+
+  .mm-login-intro {
+    order: -1;
+
+    max-width: 650px;
+
+    margin: auto;
+
+    text-align: center;
+  }
+
+  .mm-login-intro > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mm-login-visual {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .mm-login-wrapper {
+    padding:
+      35px 5%;
+  }
+
+  .mm-login-card {
+    padding:
+      25px 20px;
+  }
+
+  .mm-login-intro h1 {
+    font-size: 43px;
+
+    letter-spacing: -2px;
+  }
+
+  .mm-login-visual {
+    height: 240px;
+  }
+
+  .login-floating-node {
+    min-width: 105px;
+
+    transform:
+      scale(0.85);
+  }
+
+  .node-one,
+  .node-three {
+    left: -8px;
+  }
+
+  .node-two,
+  .node-four {
+    right: -8px;
+  }
+
+  .mm-login-features {
+    grid-template-columns: 1fr;
+  }
+
+}
