@@ -1,35 +1,31 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import axios from "axios";
 
-import Login from "./components/Login";
-import Register from "./components/Register";
-import Account from "./components/Account";
+const api = axios.create({
+  baseURL: "http://localhost:8080/api"
+});
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
 
-        <Route path="/" element={<Login />} />
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
-        <Route
-          path="/register"
-          element={<Register />}
-        />
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      localStorage.removeItem("token");
+    }
 
-        <Route
-          path="/account"
-          element={<Account />}
-        />
+    return Promise.reject(error);
+  }
+);
 
-      </Routes>
-    </BrowserRouter>
-  );
-}
-
-export default App;
+export default api;
