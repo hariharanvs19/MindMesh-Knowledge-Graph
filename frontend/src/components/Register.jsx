@@ -1,239 +1,171 @@
-import {
-  createAsyncThunk,
-  createSlice
-} from "@reduxjs/toolkit";
-
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "../store/slices/authSlice";
 
+function Register() {
+  const dispatch = useDispatch();
 
-// ============================================================
-// INITIAL STATE
-// ============================================================
+  const { loading } = useSelector(
+    (state) => state.auth
+  );
 
-const initialState = {
-  user: null,
-  loading: false,
-  error: null,
-  success: false
-};
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    domainRole: "KNOWLEDGE_ARCHITECT",
+  });
 
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
-// ============================================================
-// REGISTER THUNK
-// ============================================================
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-export const registerUser = createAsyncThunk(
-  "auth/register",
-  async (userData, thunkAPI) => {
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
 
-    try {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-      const response =
-        await authService.register(userData);
-
-      return response;
-
-    } catch (error) {
-
-      return thunkAPI.rejectWithValue(
-        error?.response?.data?.message ||
-        "Registration failed. Please try again."
-      );
-
-    }
-
-  }
-);
-
-
-// ============================================================
-// LOGIN THUNK
-// ============================================================
-
-export const loginUser = createAsyncThunk(
-  "auth/login",
-  async (credentials, thunkAPI) => {
+    setMessage("");
+    setError("");
 
     try {
+      await dispatch(
+        registerUser(formData)
+      ).unwrap();
 
-      const response =
-        await authService.login(credentials);
+      setMessage("Registration successful!");
 
-      // Backend returns accessToken
-      if (response?.accessToken) {
-
-        localStorage.setItem(
-          "token",
-          response.accessToken
-        );
-      }
-
-      // Store user information
-      const user = {
-        id: response.id,
-        username: response.username,
-        role: response.role
-      };
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(user)
+      setFormData({
+        username: "",
+        email: "",
+        password: "",
+        domainRole: "KNOWLEDGE_ARCHITECT",
+      });
+    } catch (err) {
+      setError(
+        typeof err === "string"
+          ? err
+          : "Registration failed. Please try again."
       );
-
-      return user;
-
-    } catch (error) {
-
-      return thunkAPI.rejectWithValue(
-        error?.response?.data?.message ||
-        error?.message ||
-        "Login failed. Please check your credentials."
-      );
-
     }
+  };
 
-  }
-);
+  return (
+    <div className="register-container">
+      <form
+        className="register-form"
+        onSubmit={handleSubmit}
+      >
+        <h1>Join MindMesh</h1>
 
+        <p>
+          Build and explore your
+          knowledge graph.
+        </p>
 
-// ============================================================
-// SLICE
-// ============================================================
+        {message && (
+          <div className="success-message">
+            {message}
+          </div>
+        )}
 
-const authSlice = createSlice({
+        {error && (
+          <div className="error-message">
+            {error}
+          </div>
+        )}
 
-  name: "auth",
+        <div>
+          <label htmlFor="username">
+            Username
+          </label>
 
-  initialState,
+          <input
+            id="username"
+            type="text"
+            name="username"
+            placeholder="Username"
+            value={formData.username}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-  reducers: {
+        <div>
+          <label htmlFor="email">
+            Email Address
+          </label>
 
-    login: (state, action) => {
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-      state.user = action.payload;
-      state.error = null;
+        <div>
+          <label htmlFor="password">
+            Password
+          </label>
 
-    },
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-    logout: (state) => {
+        <div>
+          <label htmlFor="domainRole">
+            Domain Role
+          </label>
 
-      state.user = null;
-      state.error = null;
-      state.success = false;
+          <select
+            id="domainRole"
+            name="domainRole"
+            value={formData.domainRole}
+            onChange={handleChange}
+            required
+          >
+            <option value="KNOWLEDGE_ARCHITECT">
+              Knowledge Architect
+            </option>
 
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+            <option value="RESEARCH_STRATEGIST">
+              Research Strategist
+            </option>
 
-    },
+            <option value="VIEW_ANALYST">
+              View Analyst
+            </option>
+          </select>
+        </div>
 
-    clearError: (state) => {
+        <button
+          type="submit"
+          disabled={loading}
+        >
+          {loading
+            ? "Creating Account..."
+            : "Create Account"}
+        </button>
+      </form>
+    </div>
+  );
+}
 
-      state.error = null;
-
-    }
-
-  },
-
-  extraReducers: (builder) => {
-
-    // ============================
-    // REGISTER
-    // ============================
-
-    builder
-
-      .addCase(
-        registerUser.pending,
-        (state) => {
-
-          state.loading = true;
-          state.error = null;
-          state.success = false;
-
-        }
-      )
-
-      .addCase(
-        registerUser.fulfilled,
-        (state) => {
-
-          state.loading = false;
-          state.success = true;
-          state.error = null;
-
-        }
-      )
-
-      .addCase(
-        registerUser.rejected,
-        (state, action) => {
-
-          state.loading = false;
-          state.success = false;
-
-          state.error =
-            action.payload ||
-            "Registration failed.";
-
-        }
-      );
-
-
-    // ============================
-    // LOGIN
-    // ============================
-
-    builder
-
-      .addCase(
-        loginUser.pending,
-        (state) => {
-
-          state.loading = true;
-          state.error = null;
-
-        }
-      )
-
-      .addCase(
-        loginUser.fulfilled,
-        (state, action) => {
-
-          state.loading = false;
-          state.user = action.payload;
-          state.error = null;
-          state.success = true;
-
-        }
-      )
-
-      .addCase(
-        loginUser.rejected,
-        (state, action) => {
-
-          state.loading = false;
-          state.user = null;
-
-          state.error =
-            action.payload ||
-            "Login failed.";
-
-        }
-      );
-
-  }
-
-});
-
-
-// ============================================================
-// EXPORTS
-// ============================================================
-
-export const {
-  login,
-  logout,
-  clearError
-} = authSlice.actions;
-
-export default authSlice.reducer;
+export default Register;
