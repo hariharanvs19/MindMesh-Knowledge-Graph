@@ -3,6 +3,7 @@ import api from "./api";
 const authService = {
 
   register: async (userData) => {
+
     const response = await api.post(
       "/auth/register",
       userData
@@ -12,6 +13,7 @@ const authService = {
   },
 
   login: async (credentials) => {
+
     const response = await api.post(
       "/auth/login",
       credentials
@@ -21,8 +23,10 @@ const authService = {
   },
 
   logout: () => {
+
     localStorage.removeItem("token");
-  }
+
+  },
 
 };
 
