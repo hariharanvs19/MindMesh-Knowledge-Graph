@@ -1,500 +1,239 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import authService from "../services/authService";
+import {
+  createAsyncThunk,
+  createSlice
+} from "@reduxjs/toolkit";
 
-function Register() {
-  const navigate = useNavigate();
+import { registerUser } from "../store/slices/authSlice";
 
-  const [formData, setFormData] = useState({
-    username: "",
-    email: "",
-    password: "",
-    domainRole: "KNOWLEDGE_ARCHITECT",
-  });
 
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+// ============================================================
+// INITIAL STATE
+// ============================================================
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+const initialState = {
+  user: null,
+  loading: false,
+  error: null,
+  success: false
+};
 
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+// ============================================================
+// REGISTER THUNK
+// ============================================================
 
-    setError("");
-    setSuccess("");
-    setLoading(true);
+export const registerUser = createAsyncThunk(
+  "auth/register",
+  async (userData, thunkAPI) => {
 
     try {
-      await authService.register(formData);
 
-      setSuccess("Account created successfully!");
+      const response =
+        await authService.register(userData);
 
-      setTimeout(() => {
-        navigate("/login");
-      }, 1200);
+      return response;
 
-    } catch (err) {
-      setError(
-        err?.response?.data?.message ||
-        err?.response?.data ||
+    } catch (error) {
+
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ||
         "Registration failed. Please try again."
       );
-    } finally {
-      setLoading(false);
+
     }
-  };
 
-  return (
-    <div className="mm-auth-page">
+  }
+);
 
-      {/* =========================================
-          BACKGROUND
-      ========================================= */}
 
-      <div className="mm-auth-background">
-        <div className="mm-auth-glow glow-a"></div>
-        <div className="mm-auth-glow glow-b"></div>
-        <div className="mm-auth-grid"></div>
-      </div>
+// ============================================================
+// LOGIN THUNK
+// ============================================================
 
+export const loginUser = createAsyncThunk(
+  "auth/login",
+  async (credentials, thunkAPI) => {
 
-      {/* =========================================
-          TOP BRAND
-      ========================================= */}
+    try {
 
-      <header className="mm-auth-navbar">
+      const response =
+        await authService.login(credentials);
 
-        <Link to="/" className="mm-brand">
+      // Backend returns accessToken
+      if (response?.accessToken) {
 
-          <div className="mm-logo">
-            M
-          </div>
+        localStorage.setItem(
+          "token",
+          response.accessToken
+        );
+      }
 
-          <div className="mm-brand-text">
-            <strong>MindMesh</strong>
-            <span>KNOWLEDGEGRAPH</span>
-          </div>
+      // Store user information
+      const user = {
+        id: response.id,
+        username: response.username,
+        role: response.role
+      };
 
-        </Link>
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
 
-        <div className="mm-auth-nav-text">
+      return user;
 
-          Already have an account?
+    } catch (error) {
 
-          <Link to="/login">
-            Sign in
-          </Link>
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ||
+        error?.message ||
+        "Login failed. Please check your credentials."
+      );
 
-        </div>
+    }
 
-      </header>
+  }
+);
 
 
-      {/* =========================================
-          REGISTER CONTENT
-      ========================================= */}
+// ============================================================
+// SLICE
+// ============================================================
 
-      <main className="mm-register-wrapper">
+const authSlice = createSlice({
 
+  name: "auth",
 
-        {/* =====================================
-            LEFT INFORMATION PANEL
-        ===================================== */}
+  initialState,
 
-        <section className="mm-register-intro">
+  reducers: {
 
-          <div className="mm-intro-badge">
-            <span></span>
-            JOIN THE KNOWLEDGE NETWORK
-          </div>
+    login: (state, action) => {
 
+      state.user = action.payload;
+      state.error = null;
 
-          <h1>
-            Build your
-            <br />
+    },
 
-            <span>knowledge universe.</span>
-          </h1>
+    logout: (state) => {
 
+      state.user = null;
+      state.error = null;
+      state.success = false;
 
-          <p>
-            Create your MindMesh account and start connecting
-            ideas, concepts and information in one intelligent
-            KnowledgeGraph workspace.
-          </p>
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
 
+    },
 
-          {/* GRAPH VISUAL */}
+    clearError: (state) => {
 
-          <div className="mm-register-graph">
+      state.error = null;
 
-            <div className="register-line r-line-1"></div>
-            <div className="register-line r-line-2"></div>
-            <div className="register-line r-line-3"></div>
-            <div className="register-line r-line-4"></div>
-            <div className="register-line r-line-5"></div>
+    }
 
+  },
 
-            <div className="register-node register-center">
-              <strong>M</strong>
-              <small>MindMesh</small>
-            </div>
+  extraReducers: (builder) => {
 
+    // ============================
+    // REGISTER
+    // ============================
 
-            <div className="register-node register-ai">
-              <strong>AI</strong>
-              <small>Intelligence</small>
-            </div>
+    builder
 
+      .addCase(
+        registerUser.pending,
+        (state) => {
 
-            <div className="register-node register-data">
-              <strong>DATA</strong>
-              <small>Information</small>
-            </div>
+          state.loading = true;
+          state.error = null;
+          state.success = false;
 
+        }
+      )
 
-            <div className="register-node register-iot">
-              <strong>IoT</strong>
-              <small>Connected</small>
-            </div>
+      .addCase(
+        registerUser.fulfilled,
+        (state) => {
 
+          state.loading = false;
+          state.success = true;
+          state.error = null;
 
-            <div className="register-node register-research">
-              <strong>RESEARCH</strong>
-              <small>Knowledge</small>
-            </div>
+        }
+      )
 
+      .addCase(
+        registerUser.rejected,
+        (state, action) => {
 
-            <div className="register-particle rp1"></div>
-            <div className="register-particle rp2"></div>
-            <div className="register-particle rp3"></div>
+          state.loading = false;
+          state.success = false;
 
-          </div>
+          state.error =
+            action.payload ||
+            "Registration failed.";
 
+        }
+      );
 
-          <div className="mm-register-benefits">
 
-            <div>
-              <span>✓</span>
-              Build intelligent knowledge graphs
-            </div>
+    // ============================
+    // LOGIN
+    // ============================
 
-            <div>
-              <span>✓</span>
-              Connect concepts and relationships
-            </div>
+    builder
 
-            <div>
-              <span>✓</span>
-              Collaborate with your knowledge team
-            </div>
+      .addCase(
+        loginUser.pending,
+        (state) => {
 
-          </div>
+          state.loading = true;
+          state.error = null;
 
-        </section>
+        }
+      )
 
+      .addCase(
+        loginUser.fulfilled,
+        (state, action) => {
 
-        {/* =====================================
-            REGISTER CARD
-        ===================================== */}
+          state.loading = false;
+          state.user = action.payload;
+          state.error = null;
+          state.success = true;
 
-        <section className="mm-register-card">
+        }
+      )
 
-          <div className="mm-register-card-header">
+      .addCase(
+        loginUser.rejected,
+        (state, action) => {
 
-            <div className="mm-card-icon">
-              ✦
-            </div>
+          state.loading = false;
+          state.user = null;
 
-            <div>
+          state.error =
+            action.payload ||
+            "Login failed.";
 
-              <div className="mm-card-eyebrow">
-                CREATE ACCOUNT
-              </div>
+        }
+      );
 
-              <h2>
-                Join MindMesh
-              </h2>
+  }
 
-              <p>
-                Start building your knowledge network.
-              </p>
+});
 
-            </div>
 
-          </div>
+// ============================================================
+// EXPORTS
+// ============================================================
 
+export const {
+  login,
+  logout,
+  clearError
+} = authSlice.actions;
 
-          {/* ERROR */}
-
-          {error && (
-            <div className="mm-auth-error">
-              <span>!</span>
-              {String(error)}
-            </div>
-          )}
-
-
-          {/* SUCCESS */}
-
-          {success && (
-            <div className="mm-auth-success">
-              <span>✓</span>
-              {success}
-            </div>
-          )}
-
-
-          <form
-            className="mm-register-form"
-            onSubmit={handleSubmit}
-          >
-
-
-            {/* USERNAME */}
-
-            <div className="mm-form-group">
-
-              <label htmlFor="username">
-                Username
-              </label>
-
-              <div className="mm-input-wrapper">
-
-                <span className="mm-input-icon">
-                  ◉
-                </span>
-
-                <input
-                  id="username"
-                  name="username"
-                  type="text"
-                  placeholder="Choose a username"
-                  value={formData.username}
-                  onChange={handleChange}
-                  required
-                />
-
-              </div>
-
-            </div>
-
-
-            {/* EMAIL */}
-
-            <div className="mm-form-group">
-
-              <label htmlFor="email">
-                Email Address
-              </label>
-
-              <div className="mm-input-wrapper">
-
-                <span className="mm-input-icon">
-                  @
-                </span>
-
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-
-              </div>
-
-            </div>
-
-
-            {/* PASSWORD */}
-
-            <div className="mm-form-group">
-
-              <label htmlFor="password">
-                Password
-              </label>
-
-              <div className="mm-input-wrapper">
-
-                <span className="mm-input-icon">
-                  ◆
-                </span>
-
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Create a secure password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
-
-                <button
-                  type="button"
-                  className="mm-password-toggle"
-                  onClick={() =>
-                    setShowPassword((previous) => !previous)
-                  }
-                  aria-label={
-                    showPassword
-                      ? "Hide password"
-                      : "Show password"
-                  }
-                >
-                  {showPassword ? "◉" : "○"}
-                </button>
-
-              </div>
-
-            </div>
-
-
-            {/* ROLE */}
-
-            <div className="mm-form-group">
-
-              <label htmlFor="domainRole">
-                Domain Role
-              </label>
-
-              <div className="mm-input-wrapper">
-
-                <span className="mm-input-icon">
-                  ◈
-                </span>
-
-                <select
-                  id="domainRole"
-                  name="domainRole"
-                  value={formData.domainRole}
-                  onChange={handleChange}
-                  required
-                >
-
-                  <option value="KNOWLEDGE_ARCHITECT">
-                    Knowledge Architect
-                  </option>
-
-                  <option value="RESEARCH_STRATEGIST">
-                    Research Strategist
-                  </option>
-
-                  <option value="VIEW_ANALYST">
-                    View Analyst
-                  </option>
-
-                  <option value="ADMIN">
-                    Administrator
-                  </option>
-
-                </select>
-
-              </div>
-
-            </div>
-
-
-            {/* TERMS */}
-
-            <div className="mm-terms">
-
-              <span className="mm-check-mark">
-                ✓
-              </span>
-
-              <span>
-                By creating an account, you agree to use
-                MindMesh responsibly and securely.
-              </span>
-
-            </div>
-
-
-            {/* SUBMIT */}
-
-            <button
-              type="submit"
-              className="mm-register-button"
-              disabled={loading}
-            >
-
-              {loading ? (
-                <>
-                  <span className="mm-spinner"></span>
-                  Creating account...
-                </>
-              ) : (
-                <>
-                  Create MindMesh Account
-                  <span>→</span>
-                </>
-              )}
-
-            </button>
-
-
-          </form>
-
-
-          {/* LOGIN */}
-
-          <div className="mm-register-login">
-
-            Already registered?
-
-            <Link to="/login">
-              Sign in to MindMesh
-            </Link>
-
-          </div>
-
-
-          {/* SECURITY */}
-
-          <div className="mm-security">
-
-            <span>◆</span>
-
-            Your account information is securely handled.
-
-          </div>
-
-        </section>
-
-      </main>
-
-
-      {/* =========================================
-          FOOTER
-      ========================================= */}
-
-      <footer className="mm-auth-footer">
-
-        <span>
-          © 2026 MindMesh KnowledgeGraph
-        </span>
-
-        <span>
-          Intelligent • Connected • Collaborative
-        </span>
-
-      </footer>
-
-    </div>
-  );
-}
-
-export default Register;
+export default authSlice.reducer;
