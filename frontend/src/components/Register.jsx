@@ -3,62 +3,78 @@ import { Link, useNavigate } from "react-router-dom";
 import authService from "../services/authService";
 import "./Register.css";
 
-function Register() {
+const Register = () => {
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [domainRole, setDomainRole] = useState(
-    "KNOWLEDGE_ARCHITECT"
-  );
+  const [formData, setFormData] = useState({
+    username: "",
+    email: "",
+    password: "",
+    role: "KNOWLEDGE_ARCHITECT",
+  });
 
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-    setMessage("");
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
     setError("");
+    setSuccess("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setError("");
+    setSuccess("");
+
+    if (!formData.username.trim()) {
+      setError("Please enter your username.");
+      return;
+    }
+
+    if (!formData.email.trim()) {
+      setError("Please enter your email address.");
+      return;
+    }
+
+    if (!formData.password) {
+      setError("Please enter your password.");
+      return;
+    }
+
     setLoading(true);
 
-    const registrationData = {
-      username: username.trim(),
-      email: email.trim(),
-      password: password,
-      role: domainRole
-    };
-
     try {
-      await authService.register(registrationData);
+      await authService.register({
+        username: formData.username.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+        role: formData.role,
+      });
 
-      setMessage("Registration successful!");
-
-      setUsername("");
-      setEmail("");
-      setPassword("");
-      setDomainRole("KNOWLEDGE_ARCHITECT");
+      setSuccess("Registration successful! Redirecting to login...");
 
       setTimeout(() => {
         navigate("/login");
-      }, 1000);
-
+      }, 1200);
     } catch (err) {
       console.error("Registration error:", err);
 
-      const backendMessage =
+      const message =
         err?.response?.data?.message ||
-        err?.response?.data ||
+        err?.response?.data?.error ||
+        err?.message ||
         "Registration failed. Please try again.";
 
-      setError(
-        typeof backendMessage === "string"
-          ? backendMessage
-          : "Registration failed. Please try again."
-      );
-
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -67,117 +83,212 @@ function Register() {
   return (
     <div className="register-page">
 
+      {/* ================= BACKGROUND DECORATION ================= */}
+
+      <div className="register-orb register-orb-one"></div>
+      <div className="register-orb register-orb-two"></div>
+      <div className="register-orb register-orb-three"></div>
+
+      <div className="register-floating-node node-one">
+        <span>AI</span>
+      </div>
+
+      <div className="register-floating-node node-two">
+        <span>DATA</span>
+      </div>
+
+      <div className="register-floating-node node-three">
+        <span>RESEARCH</span>
+      </div>
+
+      <div className="register-floating-node node-four">
+        <span>IoT</span>
+      </div>
+
       {/* ================= NAVBAR ================= */}
 
-      <nav className="register-navbar">
+      <header className="register-navbar">
 
-        <Link to="/" className="register-logo">
+        <Link to="/" className="register-brand">
 
-          <div className="logo-box">
+          <div className="register-brand-logo">
             M
           </div>
 
-          <div className="logo-text">
-            <span className="logo-name">
+          <div className="register-brand-text">
+            <div className="register-brand-name">
               MindMesh
-            </span>
+            </div>
 
-            <span className="logo-subtitle">
+            <div className="register-brand-subtitle">
               KNOWLEDGEGRAPH
-            </span>
+            </div>
           </div>
 
         </Link>
 
-        <div className="register-nav-links">
-          <a href="#features">Features</a>
-          <a href="#platform">Platform</a>
-          <a href="#about">About</a>
-        </div>
+        <nav className="register-nav-links">
+
+          <a href="#features">
+            Features
+          </a>
+
+          <a href="#platform">
+            Platform
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+        </nav>
 
         <div className="register-nav-actions">
 
           <Link
             to="/login"
-            className="nav-signin"
+            className="register-signin"
           >
             Sign in
           </Link>
 
           <Link
             to="/register"
-            className="nav-get-started"
+            className="register-nav-button"
           >
             Get started
           </Link>
 
         </div>
 
-      </nav>
+      </header>
 
+      {/* ================= MAIN CONTENT ================= */}
 
-      {/* ================= HERO ================= */}
+      <main className="register-main">
 
-      <main className="register-hero">
+        {/* ================= LEFT SECTION ================= */}
 
-        {/* LEFT CONTENT */}
-
-        <section className="register-content">
+        <section className="register-intro">
 
           <div className="register-eyebrow">
+
             <span className="eyebrow-dot"></span>
+
             JOIN THE KNOWLEDGE NETWORK
+
           </div>
 
-          <h1>
+          <h1 className="register-heading">
+
             Build your
             <span> knowledge.</span>
+
             <br />
+
             Connect ideas.
+
             <br />
+
             Discover more.
+
           </h1>
 
           <p className="register-description">
+
             Create your MindMesh account and transform
             scattered information into connected knowledge.
             Build meaningful relationships between ideas,
             concepts and data.
+
           </p>
 
+          <div className="register-benefits">
 
-          {/* ================= FORM CARD ================= */}
+            <div className="benefit-item">
 
-          <div className="register-form-card">
+              <div className="benefit-icon">
+                ✦
+              </div>
 
-            <div className="form-card-heading">
+              <div>
+                <strong>
+                  Connect knowledge
+                </strong>
+
+                <span>
+                  Link ideas and concepts together.
+                </span>
+              </div>
+
+            </div>
+
+            <div className="benefit-item">
+
+              <div className="benefit-icon">
+                ◈
+              </div>
+
+              <div>
+                <strong>
+                  Organize information
+                </strong>
+
+                <span>
+                  Build structured knowledge graphs.
+                </span>
+              </div>
+
+            </div>
+
+            <div className="benefit-item">
+
+              <div className="benefit-icon">
+                ◎
+              </div>
+
+              <div>
+                <strong>
+                  Discover relationships
+                </strong>
+
+                <span>
+                  Explore meaningful connections.
+                </span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= REGISTER CARD ================= */}
+
+        <section className="register-card-wrapper">
+
+          <div className="register-card">
+
+            <div className="register-card-header">
+
+              <div className="register-card-eyebrow">
+                CREATE ACCOUNT
+              </div>
+
               <h2>
-                Create your MindMesh
+                Join MindMesh
               </h2>
 
               <p>
                 Start building your knowledge network today.
               </p>
+
             </div>
 
-
-            {message && (
-              <div className="success-message">
-                <span>✓</span>
-                {message}
-              </div>
-            )}
-
-
-            {error && (
-              <div className="error-message">
-                <span>!</span>
-                {error}
-              </div>
-            )}
-
-
-            <form onSubmit={handleSubmit}>
+            <form
+              className="register-form"
+              onSubmit={handleSubmit}
+            >
 
               {/* USERNAME */}
 
@@ -187,21 +298,30 @@ function Register() {
                   Username
                 </label>
 
-                <input
-                  id="username"
-                  name="username"
-                  type="text"
-                  placeholder="MindMesh Username"
-                  value={username}
-                  onChange={(e) =>
-                    setUsername(e.target.value)
-                  }
-                  required
-                  autoComplete="username"
-                />
+                <div className="register-input-wrapper">
+
+                  <span className="register-input-icon">
+                    ◯
+                  </span>
+
+                  <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Username"
+                    value={formData.username}
+                    onChange={handleChange}
+                    autoComplete="username"
+                    required
+                  />
+
+                </div>
+
+                <small>
+                  Choose a unique username
+                </small>
 
               </div>
-
 
               {/* EMAIL */}
 
@@ -211,21 +331,30 @@ function Register() {
                   Email Address
                 </label>
 
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="MindMesh Email Address"
-                  value={email}
-                  onChange={(e) =>
-                    setEmail(e.target.value)
-                  }
-                  required
-                  autoComplete="email"
-                />
+                <div className="register-input-wrapper">
+
+                  <span className="register-input-icon">
+                    @
+                  </span>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="Email Address"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                  />
+
+                </div>
+
+                <small>
+                  Enter your email address
+                </small>
 
               </div>
-
 
               {/* PASSWORD */}
 
@@ -235,78 +364,120 @@ function Register() {
                   Password
                 </label>
 
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="Enter Password"
-                  value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
-                  required
-                  autoComplete="new-password"
-                />
+                <div className="register-input-wrapper">
+
+                  <span className="register-input-icon">
+                    ◆
+                  </span>
+
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter Password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                </div>
+
+                <small>
+                  Create a secure password
+                </small>
 
               </div>
 
-
-              {/* ROLE */}
+              {/* DOMAIN ROLE */}
 
               <div className="register-field">
 
-                <label htmlFor="domainRole">
+                <label htmlFor="role">
                   Domain Role
                 </label>
 
-                <select
-                  id="domainRole"
-                  name="domainRole"
-                  value={domainRole}
-                  onChange={(e) =>
-                    setDomainRole(e.target.value)
-                  }
-                  required
-                >
+                <div className="register-input-wrapper">
 
-                  <option value="KNOWLEDGE_ARCHITECT">
-                    Knowledge Architect
-                  </option>
+                  <span className="register-input-icon">
+                    ◇
+                  </span>
 
-                  <option value="RESEARCH_STRATEGIST">
-                    Research Strategist
-                  </option>
+                  <select
+                    id="role"
+                    name="role"
+                    value={formData.role}
+                    onChange={handleChange}
+                    required
+                  >
 
-                  <option value="VIEW_ANALYST">
-                    View Analyst
-                  </option>
+                    <option value="KNOWLEDGE_ARCHITECT">
+                      Knowledge Architect
+                    </option>
 
-                  <option value="ADMIN">
-                    Admin
-                  </option>
+                    <option value="RESEARCH_STRATEGIST">
+                      Research Strategist
+                    </option>
 
-                </select>
+                    <option value="VIEW_ANALYST">
+                      View Analyst
+                    </option>
+
+                    <option value="ADMIN">
+                      Admin
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <small>
+                  Select your MindMesh domain role
+                </small>
 
               </div>
 
+              {/* ERROR */}
 
-              {/* BUTTON */}
+              {error && (
+                <div
+                  className="error-message"
+                  role="alert"
+                >
+                  {error}
+                </div>
+              )}
+
+              {/* SUCCESS */}
+
+              {success && (
+                <div
+                  className="success-message"
+                  role="status"
+                >
+                  {success}
+                </div>
+              )}
+
+              {/* SUBMIT */}
 
               <button
                 type="submit"
-                className="create-account-button"
+                className="register-submit"
                 disabled={loading}
               >
 
                 {loading ? (
                   <>
                     <span className="button-spinner"></span>
-                    Creating Account...
+                    Creating account...
                   </>
                 ) : (
                   <>
                     Create your MindMesh
-                    <span>→</span>
+                    <span className="button-arrow">
+                      →
+                    </span>
                   </>
                 )}
 
@@ -314,12 +485,9 @@ function Register() {
 
             </form>
 
+            <div className="register-login-link">
 
-            <div className="already-account">
-
-              <span>
-                Already have an account?
-              </span>
+              Already have an account?
 
               <Link to="/login">
                 Sign in
@@ -327,133 +495,144 @@ function Register() {
 
             </div>
 
+            <div className="register-security">
+
+              <span>✓</span>
+
+              Your account is protected with secure authentication.
+
+            </div>
+
           </div>
 
         </section>
 
-
-        {/* ================= RIGHT GRAPH ================= */}
+        {/* ================= KNOWLEDGE GRAPH VISUAL ================= */}
 
         <section className="register-visual">
 
           <div className="visual-glow"></div>
 
-          {/* floating labels */}
+          <div className="knowledge-network">
 
-          <div className="floating-label label-top">
-            <span>✦</span>
-            Intelligent
-          </div>
+            {/* CONNECTION LINES */}
 
-          <div className="floating-label label-right">
-            <span>◆</span>
-            Knowledge connected
-          </div>
+            <div className="network-line line-top"></div>
+            <div className="network-line line-right"></div>
+            <div className="network-line line-bottom"></div>
+            <div className="network-line line-left"></div>
+            <div className="network-line line-diagonal-one"></div>
+            <div className="network-line line-diagonal-two"></div>
 
-          <div className="floating-label label-bottom">
-            <span>✓</span>
-            100% organized
-          </div>
+            {/* CENTER */}
 
+            <div className="network-center">
 
-          {/* GRAPH WINDOW */}
-
-          <div className="graph-window">
-
-            <div className="window-header">
-
-              <div className="window-dots">
-                <span></span>
-                <span></span>
-                <span></span>
+              <div className="network-logo">
+                M
               </div>
 
+              <strong>
+                MindMesh
+              </strong>
+
               <span>
-                MindMesh KnowledgeGraph
+                Knowledge
               </span>
 
             </div>
 
+            {/* AI */}
 
-            <div className="graph-area">
+            <div className="network-node network-ai">
 
-              {/* CONNECTION LINES */}
+              <strong>
+                AI
+              </strong>
 
-              <div className="graph-line line-1"></div>
-              <div className="graph-line line-2"></div>
-              <div className="graph-line line-3"></div>
-              <div className="graph-line line-4"></div>
-              <div className="graph-line line-5"></div>
+              <span>
+                Intelligence
+              </span>
 
+            </div>
 
-              {/* NODE: AI */}
+            {/* DATA */}
 
-              <div className="graph-node node-ai">
-                <strong>AI</strong>
-                <small>Intelligence</small>
-              </div>
+            <div className="network-node network-data">
 
+              <strong>
+                DATA
+              </strong>
 
-              {/* NODE: DATA */}
+              <span>
+                Information
+              </span>
 
-              <div className="graph-node node-data">
-                <strong>DATA</strong>
-                <small>Information</small>
-              </div>
+            </div>
 
+            {/* RESEARCH */}
 
-              {/* NODE: IOT */}
+            <div className="network-node network-research">
 
-              <div className="graph-node node-iot">
-                <strong>IoT</strong>
-                <small>Connected</small>
-              </div>
+              <strong>
+                RESEARCH
+              </strong>
 
+              <span>
+                Knowledge
+              </span>
 
-              {/* NODE: RESEARCH */}
+            </div>
 
-              <div className="graph-node node-research">
-                <strong>RESEARCH</strong>
-                <small>Knowledge</small>
-              </div>
+            {/* IoT */}
 
+            <div className="network-node network-iot">
 
-              {/* NODE: CONCEPT */}
+              <strong>
+                IoT
+              </strong>
 
-              <div className="graph-node node-concept">
-                <strong>CONCEPT</strong>
-                <small>Relationship</small>
-              </div>
+              <span>
+                Connected
+              </span>
 
+            </div>
 
-              {/* CENTER NODE */}
+            {/* CONCEPT */}
 
-              <div className="center-node">
+            <div className="network-node network-concept">
 
-                <div className="center-logo">
-                  M
-                </div>
+              <strong>
+                CONCEPT
+              </strong>
 
-                <strong>
-                  MindMesh
-                </strong>
+              <span>
+                Relationship
+              </span>
 
-                <small>
-                  Knowledge
-                </small>
+            </div>
 
-              </div>
+            {/* CONNECTED */}
+
+            <div className="network-node network-connected">
+
+              <strong>
+                ◆ Connected
+              </strong>
 
             </div>
 
           </div>
 
-
-          {/* bottom text */}
-
           <div className="visual-caption">
-            <span className="caption-dot"></span>
-            CONNECT • ORGANIZE • DISCOVER
+
+            <span>•</span>
+            CONNECT
+            <span>•</span>
+            ORGANIZE
+            <span>•</span>
+            DISCOVER
+
           </div>
 
         </section>
@@ -462,6 +641,6 @@ function Register() {
 
     </div>
   );
-}
+};
 
 export default Register;
