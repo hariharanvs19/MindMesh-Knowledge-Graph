@@ -1,5 +1,13 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React, {
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
+import {
+  useDispatch,
+  useSelector,
+} from "react-redux";
 
 import {
   fetchMyGraphs,
@@ -10,13 +18,12 @@ import {
 import EmptyState from "../common/EmptyState";
 import GraphForm from "./GraphForm";
 
-
 const GraphList = () => {
   const dispatch = useDispatch();
 
-  // ------------------------------------------------------------
+  // ============================================================
   // REDUX STATE
-  // ------------------------------------------------------------
+  // ============================================================
 
   const authState = useSelector(
     (state) => state.auth || {}
@@ -28,7 +35,22 @@ const GraphList = () => {
 
   const user = authState.user || null;
 
-  const items = graphState.items || [];
+  /*
+   * FIX FOR ESLINT WARNING
+   *
+   * Previously:
+   *
+   * const items = graphState.items || [];
+   *
+   * The [] could create a new array on every render.
+   *
+   * Using useMemo keeps the same fallback array until
+   * graphState.items actually changes.
+   */
+  const items = useMemo(
+    () => graphState.items || [],
+    [graphState.items]
+  );
 
   const loading =
     graphState.loading || false;
@@ -43,16 +65,15 @@ const GraphList = () => {
     graphState.totalElements ?? items.length;
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // USER / ROLE
-  // ------------------------------------------------------------
+  // ============================================================
 
   const userId =
     user?.id ||
     user?.userId ||
     user?.accountId ||
     authState.userId;
-
 
   const role =
     user?.role ||
@@ -63,12 +84,13 @@ const GraphList = () => {
     authState.domain_role ||
     "";
 
-
   /*
-   * T6 expects RESEARCH_STRATEGIST to have access
-   * to the "+ Create New Mesh" button.
+   * T6:
+   * RESEARCH_STRATEGIST should see
+   * "+ Create New Mesh"
    *
-   * T7 uses ANALYST and expects the button to be absent.
+   * T7:
+   * ANALYST should NOT see it.
    */
 
   const normalizedRole =
@@ -77,17 +99,17 @@ const GraphList = () => {
       .replace(/^ROLE_/i, "")
       .toUpperCase();
 
-
   const isPrivileged =
     normalizedRole === "ADMIN" ||
     normalizedRole === "RESEARCH_STRATEGIST";
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // LOCAL STATE
-  // ------------------------------------------------------------
+  // ============================================================
 
-  const [page, setPage] = useState(0);
+  const [page, setPage] =
+    useState(0);
 
   const [search, setSearch] =
     useState("");
@@ -102,9 +124,9 @@ const GraphList = () => {
     useState(null);
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // LOAD GRAPHS
-  // ------------------------------------------------------------
+  // ============================================================
 
   useEffect(() => {
     if (!userId) {
@@ -125,44 +147,46 @@ const GraphList = () => {
   ]);
 
 
-  // ------------------------------------------------------------
-  // SEARCH
-  // ------------------------------------------------------------
+  // ============================================================
+  // SEARCH / FILTER
+  // ============================================================
 
-  const filteredGraphs =
-    useMemo(() => {
-      const query =
-        search.trim().toLowerCase();
+  const filteredGraphs = useMemo(() => {
+    const query =
+      search.trim().toLowerCase();
 
-      if (!query) {
-        return items;
-      }
+    if (!query) {
+      return items;
+    }
 
-      return items.filter((graph) => {
-        const title =
-          graph?.title ||
-          graph?.name ||
-          "";
+    return items.filter((graph) => {
+      const title =
+        graph?.title ||
+        graph?.name ||
+        "";
 
-        const description =
-          graph?.description ||
-          "";
+      const description =
+        graph?.description ||
+        "";
 
-        return (
-          String(title)
-            .toLowerCase()
-            .includes(query) ||
-          String(description)
-            .toLowerCase()
-            .includes(query)
-        );
-      });
-    }, [items, search]);
+      return (
+        String(title)
+          .toLowerCase()
+          .includes(query) ||
+        String(description)
+          .toLowerCase()
+          .includes(query)
+      );
+    });
+  }, [
+    items,
+    search,
+  ]);
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // CREATE GRAPH
-  // ------------------------------------------------------------
+  // ============================================================
 
   const handleCreateGraph =
     async (graph) => {
@@ -196,6 +220,11 @@ const GraphList = () => {
           }
         }
       } catch (err) {
+        console.error(
+          "Create graph error:",
+          err
+        );
+
         setFeedback(
           "Unable to save KnowledgeGraph"
         );
@@ -203,9 +232,9 @@ const GraphList = () => {
     };
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // DELETE GRAPH
-  // ------------------------------------------------------------
+  // ============================================================
 
   const handleDelete =
     async (graphId) => {
@@ -241,6 +270,11 @@ const GraphList = () => {
           }
         }
       } catch (err) {
+        console.error(
+          "Delete graph error:",
+          err
+        );
+
         setFeedback(
           "Unable to delete KnowledgeGraph"
         );
@@ -250,9 +284,9 @@ const GraphList = () => {
     };
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // EMPTY STATE CTA
-  // ------------------------------------------------------------
+  // ============================================================
 
   const handleBuildFirstMesh =
     () => {
@@ -260,19 +294,67 @@ const GraphList = () => {
     };
 
 
-  // ------------------------------------------------------------
-  // LOADING
-  // ------------------------------------------------------------
+  // ============================================================
+  // LOADING STATE
+  // ============================================================
 
-  if (loading && items.length === 0) {
+  if (
+    loading &&
+    items.length === 0
+  ) {
     return (
       <section
         className="graph-list"
         data-testid="graph-list"
       >
         <div className="graph-list-header">
+
           <div>
-            <h1>Mind Graphs</h1>
+            <h1>
+              Mind Graphs
+            </h1>
+
+            <p>
+              Explore and manage your
+              knowledge graphs.
+            </p>
+          </div>
+
+        </div>
+
+        <div className="graph-loading">
+          <div className="loading-spinner"></div>
+
+          <p>
+            Loading your knowledge graphs...
+          </p>
+        </div>
+
+      </section>
+    );
+  }
+
+
+  // ============================================================
+  // ERROR STATE
+  // ============================================================
+
+  if (
+    error &&
+    items.length === 0
+  ) {
+    return (
+      <section
+        className="graph-list"
+        data-testid="graph-list"
+      >
+
+        <div className="graph-list-header">
+
+          <div>
+            <h1>
+              Mind Graphs
+            </h1>
 
             <p>
               Explore and manage your
@@ -283,6 +365,7 @@ const GraphList = () => {
           {isPrivileged && (
             <button
               type="button"
+              className="create-mesh-button"
               onClick={() =>
                 setShowForm(true)
               }
@@ -290,19 +373,48 @@ const GraphList = () => {
               + Create New Mesh
             </button>
           )}
+
         </div>
 
-        <div>
-          Loading knowledge graphs...
+        <div className="graph-error">
+
+          <h3>
+            Unable to load KnowledgeGraphs
+          </h3>
+
+          <p>
+            {typeof error === "string"
+              ? error
+              : "An unexpected error occurred."}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (userId) {
+                dispatch(
+                  fetchMyGraphs({
+                    userId,
+                    page,
+                    size: 10,
+                  })
+                );
+              }
+            }}
+          >
+            Retry
+          </button>
+
         </div>
+
       </section>
     );
   }
 
 
-  // ------------------------------------------------------------
+  // ============================================================
   // MAIN UI
-  // ------------------------------------------------------------
+  // ============================================================
 
   return (
     <section
@@ -310,31 +422,38 @@ const GraphList = () => {
       data-testid="graph-list"
     >
 
-      {/* -------------------------------------------------- */}
-      {/* HEADER */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          HEADER
+      ====================================================== */}
 
       <div className="graph-list-header">
 
         <div>
+
+          <div className="graph-eyebrow">
+            MINDMESH KNOWLEDGEGRAPH
+          </div>
+
           <h1>
             Mind Graphs
           </h1>
 
           <p>
             Explore and manage your
-            knowledge graphs.
+            connected knowledge.
           </p>
+
         </div>
 
 
-        {/* ------------------------------------------------ */}
-        {/* PRIVILEGED BUTTON */}
-        {/* ------------------------------------------------ */}
+        {/* ====================================================
+            T6 — PRIVILEGED BUTTON
+        ==================================================== */}
 
         {isPrivileged && (
           <button
             type="button"
+            className="create-mesh-button"
             onClick={() =>
               setShowForm(true)
             }
@@ -346,13 +465,13 @@ const GraphList = () => {
       </div>
 
 
-      {/* -------------------------------------------------- */}
-      {/* FEEDBACK */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          FEEDBACK
+      ====================================================== */}
 
       {feedback && (
         <div
-          className="success-message"
+          className="graph-feedback"
           role="alert"
         >
           {feedback}
@@ -360,76 +479,84 @@ const GraphList = () => {
       )}
 
 
-      {/* -------------------------------------------------- */}
-      {/* ERROR */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          CREATE FORM
+      ====================================================== */}
 
-      {error && (
-        <div
-          className="error-message"
-          role="alert"
-        >
-          {typeof error === "string"
-            ? error
-            : error?.message ||
-              "Unable to load KnowledgeGraphs"}
+      {showForm && (
+        <div className="graph-form-wrapper">
+
+          <GraphForm
+            onSuccess={() => {
+              setShowForm(false);
+
+              if (userId) {
+                dispatch(
+                  fetchMyGraphs({
+                    userId,
+                    page: 0,
+                    size: 10,
+                  })
+                );
+              }
+            }}
+
+            onCancel={() =>
+              setShowForm(false)
+            }
+          />
+
         </div>
       )}
 
 
-      {/* -------------------------------------------------- */}
-      {/* CREATE FORM */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          SEARCH
+      ====================================================== */}
 
-      {showForm && (
-        <GraphForm
-          onSubmit={
-            handleCreateGraph
-          }
-          onClose={() =>
-            setShowForm(false)
-          }
-        />
+      {items.length > 0 && (
+        <div className="graph-search">
+
+          <input
+            type="search"
+            placeholder="Search KnowledgeGraphs..."
+            value={search}
+            onChange={(event) =>
+              setSearch(
+                event.target.value
+              )
+            }
+          />
+
+        </div>
       )}
 
 
-      {/* -------------------------------------------------- */}
-      {/* SEARCH */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          EMPTY STATE
+      ====================================================== */}
 
-      <div className="graph-search">
+      {items.length === 0 && !showForm ? (
+        <div className="graph-empty-container">
 
-        <input
-          type="text"
-          aria-label="Search knowledge graphs"
-          placeholder="Search knowledge graphs..."
-          value={search}
-          onChange={(event) => {
-            setSearch(
-              event.target.value
-            );
-            setPage(0);
-          }}
-        />
+          <EmptyState
+            title="No KnowledgeGraphs yet"
+            message="You haven't built any interactive graphs yet"
+            actionLabel="Build First Mesh"
+            onAction={
+              handleBuildFirstMesh
+            }
+          />
 
-      </div>
+        </div>
+      ) : null}
 
 
-      {/* -------------------------------------------------- */}
-      {/* GRAPH CONTENT */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          GRAPH GRID
+      ====================================================== */}
 
-      {!loading &&
-      filteredGraphs.length === 0 ? (
-
-        <EmptyState
-          onAction={
-            handleBuildFirstMesh
-          }
-        />
-
-      ) : (
-
+      {filteredGraphs.length > 0 && (
         <div className="graph-grid">
 
           {filteredGraphs.map(
@@ -442,12 +569,15 @@ const GraphList = () => {
               const title =
                 graph?.title ||
                 graph?.name ||
-                "Untitled Knowledge Graph";
+                "Untitled KnowledgeGraph";
 
               const description =
                 graph?.description ||
                 "No description available.";
 
+              const domain =
+                graph?.domain ||
+                "General Knowledge";
 
               return (
                 <article
@@ -455,16 +585,45 @@ const GraphList = () => {
                   className="graph-card"
                 >
 
-                  <div className="graph-card-content">
+                  <div className="graph-card-top">
 
-                    <h2>
-                      {title}
-                    </h2>
+                    <div className="graph-card-icon">
+                      M
+                    </div>
 
-                    <p>
-                      {description}
-                    </p>
+                    <span
+                      className={
+                        graph?.isPublic
+                          ? "graph-public"
+                          : "graph-private"
+                      }
+                    >
+                      {graph?.isPublic
+                        ? "PUBLIC"
+                        : "PRIVATE"}
+                    </span>
 
+                  </div>
+
+
+                  <h3>
+                    {title}
+                  </h3>
+
+
+                  <p>
+                    {description}
+                  </p>
+
+
+                  <div className="graph-domain">
+                    <span>
+                      DOMAIN
+                    </span>
+
+                    <strong>
+                      {domain}
+                    </strong>
                   </div>
 
 
@@ -473,20 +632,35 @@ const GraphList = () => {
                     <button
                       type="button"
                       onClick={() =>
-                        handleDelete(
+                        console.log(
+                          "Open graph:",
                           graphId
                         )
                       }
-                      disabled={
-                        deletingId ===
-                        graphId
-                      }
                     >
-                      {deletingId ===
-                      graphId
-                        ? "Deleting..."
-                        : "Delete"}
+                      Open
                     </button>
+
+
+                    {isPrivileged && (
+                      <button
+                        type="button"
+                        className="delete-button"
+                        disabled={
+                          deletingId ===
+                          graphId
+                        }
+                        onClick={() =>
+                          handleDelete(
+                            graphId
+                          )
+                        }
+                      >
+                        {deletingId === graphId
+                          ? "Deleting..."
+                          : "Delete"}
+                      </button>
+                    )}
 
                   </div>
 
@@ -499,73 +673,94 @@ const GraphList = () => {
       )}
 
 
-      {/* -------------------------------------------------- */}
-      {/* PAGINATION */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          SEARCH EMPTY STATE
+      ====================================================== */}
+
+      {items.length > 0 &&
+        filteredGraphs.length === 0 && (
+          <div className="graph-search-empty">
+
+            <h3>
+              No matching KnowledgeGraphs
+            </h3>
+
+            <p>
+              Try changing your search term.
+            </p>
+
+          </div>
+        )}
+
+
+      {/* ======================================================
+          PAGINATION
+      ====================================================== */}
 
       {totalPages > 1 && (
-        <div className="pagination">
+        <div className="graph-pagination">
 
           <button
             type="button"
-            disabled={page <= 0}
+            disabled={page === 0}
             onClick={() =>
               setPage(
                 (current) =>
                   Math.max(
-                    current - 1,
-                    0
+                    0,
+                    current - 1
                   )
               )
             }
           >
-            Previous
+            ← Previous
           </button>
 
 
           <span>
-            Page {page + 1} of{" "}
-            {totalPages}
+            Page {page + 1} of {totalPages}
           </span>
 
 
           <button
             type="button"
             disabled={
-              page >=
-              totalPages - 1
+              page >= totalPages - 1
             }
             onClick={() =>
               setPage(
                 (current) =>
                   Math.min(
-                    current + 1,
-                    totalPages - 1
+                    totalPages - 1,
+                    current + 1
                   )
               )
             }
           >
-            Next
+            Next →
           </button>
 
         </div>
       )}
 
 
-      {/* -------------------------------------------------- */}
-      {/* TOTAL */}
-      {/* -------------------------------------------------- */}
+      {/* ======================================================
+          TOTAL
+      ====================================================== */}
 
       {totalElements > 0 && (
         <div className="graph-total">
-          Total graphs:{" "}
-          {totalElements}
+
+          {totalElements} KnowledgeGraph
+          {totalElements !== 1
+            ? "s"
+            : ""}
+
         </div>
       )}
 
     </section>
   );
 };
-
 
 export default GraphList;
