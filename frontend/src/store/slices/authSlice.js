@@ -1,104 +1,239 @@
 import {
-  createSlice,
   createAsyncThunk,
+  createSlice
 } from "@reduxjs/toolkit";
 
 import authService from "../../services/authService";
 
-let storedUser = null;
 
-try {
-  const saved =
-    localStorage.getItem("user");
-
-  if (saved) {
-    storedUser = JSON.parse(saved);
-  }
-} catch (error) {
-  storedUser = null;
-}
+// ============================================================
+// INITIAL STATE
+// ============================================================
 
 const initialState = {
-  user: storedUser,
+  user: null,
   loading: false,
   error: null,
+  success: false
 };
 
-export const login =
-  createAsyncThunk(
-    "auth/login",
-    async (
-      { username, password },
-      thunkAPI
-    ) => {
-      try {
-        return await authService.login(
-          username,
-          password
-        );
-      } catch (error) {
-        return thunkAPI.rejectWithValue(
-          error?.response?.data?.message ||
-            error?.response?.data ||
-            "Login failed."
+
+// ============================================================
+// REGISTER THUNK
+// ============================================================
+
+export const registerUser = createAsyncThunk(
+  "auth/register",
+  async (userData, thunkAPI) => {
+
+    try {
+
+      const response =
+        await authService.register(userData);
+
+      return response;
+
+    } catch (error) {
+
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ||
+        "Registration failed. Please try again."
+      );
+
+    }
+
+  }
+);
+
+
+// ============================================================
+// LOGIN THUNK
+// ============================================================
+
+export const loginUser = createAsyncThunk(
+  "auth/login",
+  async (credentials, thunkAPI) => {
+
+    try {
+
+      const response =
+        await authService.login(credentials);
+
+      // Backend returns accessToken
+      if (response?.accessToken) {
+
+        localStorage.setItem(
+          "token",
+          response.accessToken
         );
       }
+
+      // Store user information
+      const user = {
+        id: response.id,
+        username: response.username,
+        role: response.role
+      };
+
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
+
+      return user;
+
+    } catch (error) {
+
+      return thunkAPI.rejectWithValue(
+        error?.response?.data?.message ||
+        error?.message ||
+        "Login failed. Please check your credentials."
+      );
+
     }
-  );
+
+  }
+);
+
+
+// ============================================================
+// SLICE
+// ============================================================
 
 const authSlice = createSlice({
+
   name: "auth",
 
   initialState,
 
   reducers: {
+
+    login: (state, action) => {
+
+      state.user = action.payload;
+      state.error = null;
+
+    },
+
     logout: (state) => {
+
       state.user = null;
       state.error = null;
-      authService.logout();
+      state.success = false;
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+
     },
 
     clearError: (state) => {
+
       state.error = null;
-    },
+
+    }
+
   },
 
   extraReducers: (builder) => {
+
+    // ============================
+    // REGISTER
+    // ============================
+
     builder
 
       .addCase(
-        login.pending,
+        registerUser.pending,
         (state) => {
+
           state.loading = true;
           state.error = null;
+          state.success = false;
+
         }
       )
 
       .addCase(
-        login.fulfilled,
-        (state, action) => {
+        registerUser.fulfilled,
+        (state) => {
+
           state.loading = false;
-          state.user =
-            action.payload;
+          state.success = true;
           state.error = null;
+
         }
       )
 
       .addCase(
-        login.rejected,
+        registerUser.rejected,
         (state, action) => {
+
           state.loading = false;
+          state.success = false;
+
+          state.error =
+            action.payload ||
+            "Registration failed.";
+
+        }
+      );
+
+
+    // ============================
+    // LOGIN
+    // ============================
+
+    builder
+
+      .addCase(
+        loginUser.pending,
+        (state) => {
+
+          state.loading = true;
+          state.error = null;
+
+        }
+      )
+
+      .addCase(
+        loginUser.fulfilled,
+        (state, action) => {
+
+          state.loading = false;
+          state.user = action.payload;
+          state.error = null;
+          state.success = true;
+
+        }
+      )
+
+      .addCase(
+        loginUser.rejected,
+        (state, action) => {
+
+          state.loading = false;
+          state.user = null;
+
           state.error =
             action.payload ||
             "Login failed.";
+
         }
       );
-  },
+
+  }
+
 });
 
+
+// ============================================================
+// EXPORTS
+// ============================================================
+
 export const {
+  login,
   logout,
-  clearError,
+  clearError
 } = authSlice.actions;
 
 export default authSlice.reducer;
