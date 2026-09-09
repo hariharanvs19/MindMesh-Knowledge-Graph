@@ -1,34 +1,29 @@
 /* =========================================================
    MINDMESH LOGIN PAGE
-   Premium UI matching Landing Page
-========================================================= */
-
-* {
-  box-sizing: border-box;
-}
+   ========================================================= */
 
 .mm-login-page {
   min-height: 100vh;
   width: 100%;
   background:
     radial-gradient(
-      circle at 15% 30%,
-      rgba(255, 191, 235, 0.35),
-      transparent 35%
+      circle at 15% 45%,
+      rgba(255, 180, 225, 0.28),
+      transparent 32%
     ),
     radial-gradient(
-      circle at 85% 60%,
-      rgba(220, 190, 255, 0.35),
+      circle at 82% 55%,
+      rgba(210, 170, 255, 0.28),
       transparent 35%
     ),
     linear-gradient(
-      135deg,
-      #fff8fc 0%,
-      #fff4fb 45%,
-      #f8efff 100%
+      120deg,
+      #fff7fc 0%,
+      #fdf5fc 48%,
+      #f7efff 100%
     );
 
-  color: #20152b;
+  color: #171322;
   font-family:
     Inter,
     -apple-system,
@@ -42,21 +37,23 @@
 
 /* =========================================================
    NAVBAR
-========================================================= */
+   ========================================================= */
 
 .mm-login-page .mm-navbar {
   height: 78px;
   width: 100%;
 
+  padding: 0 7%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  padding: 0 7%;
+  background: rgba(255, 255, 255, 0.94);
 
-  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(40, 20, 50, 0.08);
 
-  border-bottom: 1px solid rgba(180, 120, 180, 0.15);
+  box-sizing: border-box;
 
   position: relative;
   z-index: 10;
@@ -69,110 +66,118 @@
   display: flex;
   align-items: center;
 
+  gap: 12px;
+
   text-decoration: none;
 
-  color: #24152d;
-
-  gap: 12px;
+  color: #191322;
 }
 
-
-/* LOGO */
 
 .mm-logo {
   width: 42px;
   height: 42px;
 
-  border-radius: 11px;
-
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background:
-    linear-gradient(
-      135deg,
-      #d9168c,
-      #a72be0
-    );
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #df1491,
+    #a928e5
+  );
 
   color: white;
 
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
 
   box-shadow:
-    0 10px 25px rgba(205, 20, 143, 0.25);
+    0 10px 25px rgba(205, 22, 151, 0.25);
 }
 
-
-/* BRAND TEXT */
 
 .mm-brand-text {
   display: flex;
   flex-direction: column;
+
   line-height: 1;
 }
+
 
 .mm-brand-text strong {
   font-size: 18px;
   font-weight: 750;
+
   letter-spacing: -0.4px;
 }
+
 
 .mm-brand-text span {
   margin-top: 5px;
 
   font-size: 7px;
+  font-weight: 800;
+
   letter-spacing: 3px;
 
-  color: #c51b91;
-
-  font-weight: 700;
+  color: #c01b8d;
 }
 
 
 /* HEADER RIGHT */
 
 .mm-login-header-text {
-  font-size: 14px;
-
-  color: #766b7c;
-
   display: flex;
   align-items: center;
   gap: 8px;
+
+  font-size: 14px;
+
+  color: #6f6675;
 }
+
 
 .mm-login-header-text a {
-  color: #d21891;
-
-  font-weight: 700;
+  color: #d21691;
 
   text-decoration: none;
+
+  font-weight: 700;
 }
 
+
 .mm-login-header-text a:hover {
-  text-decoration: underline;
+  color: #a915bc;
 }
 
 
 /* =========================================================
    MAIN LOGIN AREA
-========================================================= */
+   ========================================================= */
 
 .mm-login-main {
   width: 100%;
+  max-width: 1440px;
 
   min-height: calc(100vh - 78px);
 
+  margin: 0 auto;
+
+  padding: 70px 7% 80px;
+
+  box-sizing: border-box;
+
   display: grid;
 
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns:
+    minmax(430px, 560px)
+    minmax(500px, 1fr);
 
-  gap: 70px;
-
-  padding: 70px 8%;
+  gap: 9%;
 
   align-items: center;
 }
@@ -180,27 +185,26 @@
 
 /* =========================================================
    LOGIN CARD
-========================================================= */
+   ========================================================= */
 
 .mm-login-card {
   width: 100%;
-  max-width: 530px;
 
-  margin: auto;
+  box-sizing: border-box;
 
-  padding: 45px;
+  background: rgba(255, 255, 255, 0.96);
 
-  background:
-    rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(190, 160, 190, 0.25);
 
-  border: 1px solid rgba(205, 27, 143, 0.12);
+  border-radius: 22px;
 
-  border-radius: 24px;
-
-  box-shadow:
-    0 30px 80px rgba(143, 52, 145, 0.12);
+  padding: 36px 40px 34px;
 
   position: relative;
+
+  box-shadow:
+    0 30px 70px rgba(116, 45, 107, 0.12),
+    0 8px 25px rgba(40, 20, 50, 0.05);
 
   overflow: hidden;
 }
@@ -215,67 +219,62 @@
   left: 0;
 
   width: 100%;
-  height: 5px;
+  height: 4px;
 
-  background:
-    linear-gradient(
-      90deg,
-      #d9168c,
-      #a72be0
-    );
+  background: linear-gradient(
+    90deg,
+    #df148f,
+    #b829e1
+  );
 }
 
 
-/* =========================================================
-   LOGIN ICON
-========================================================= */
+/* LOGIN ICON */
 
 .mm-login-icon {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
+
+  border-radius: 14px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border-radius: 14px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #d9168c,
-      #a72be0
-    );
+  background: linear-gradient(
+    135deg,
+    #df168f,
+    #ad27df
+  );
 
   color: white;
 
   font-size: 23px;
+  font-weight: 700;
 
-  margin-bottom: 25px;
+  margin-bottom: 26px;
 
   box-shadow:
-    0 12px 30px rgba(207, 23, 145, 0.25);
+    0 15px 30px rgba(206, 24, 143, 0.23);
 }
 
 
 /* EYEBROW */
 
 .mm-login-eyebrow {
-  color: #d21991;
-
   font-size: 11px;
 
   font-weight: 800;
 
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
 
-  margin-bottom: 10px;
+  color: #d11691;
+
+  margin-bottom: 12px;
 }
 
 
-/* =========================================================
-   LOGIN TITLE
-========================================================= */
+/* LOGIN TITLE */
 
 .mm-login-card h1 {
   margin: 0;
@@ -284,82 +283,85 @@
 
   line-height: 0.98;
 
-  letter-spacing: -2.5px;
+  letter-spacing: -2.7px;
 
   font-weight: 800;
 
-  color: #24152d;
+  color: #171322;
 }
 
+
 .mm-login-card h1 span {
-  background:
-    linear-gradient(
-      90deg,
-      #d51891,
-      #a72be0
-    );
+  color: transparent;
 
-  -webkit-background-clip: text;
+  background: linear-gradient(
+    90deg,
+    #d81591,
+    #a72cdf
+  );
+
   background-clip: text;
-
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 
 
 /* DESCRIPTION */
 
 .mm-login-description {
-  margin-top: 20px;
+  max-width: 440px;
 
-  margin-bottom: 30px;
-
-  max-width: 420px;
+  margin: 25px 0 28px;
 
   font-size: 15px;
 
   line-height: 1.7;
 
-  color: #746b7c;
+  color: #6e6677;
 }
 
 
 /* =========================================================
    ERROR
-========================================================= */
+   ========================================================= */
 
 .mm-login-error {
-  margin-bottom: 20px;
+  width: 100%;
+
+  box-sizing: border-box;
 
   padding: 13px 16px;
 
+  margin-bottom: 22px;
+
   border-radius: 10px;
 
-  background: #fff0f3;
+  background: #fff1f4;
 
-  border: 1px solid #ffccd8;
+  border: 1px solid #ffcbd7;
 
-  color: #c6284f;
+  color: #d1274d;
 
   font-size: 13px;
 
-  font-weight: 600;
+  font-weight: 650;
 }
 
 
 /* =========================================================
    INPUT GROUP
-========================================================= */
+   ========================================================= */
 
 .mm-input-group {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
+
 
 .mm-input-group label {
   display: block;
 
   margin-bottom: 8px;
 
-  color: #3d3344;
+  color: #292332;
 
   font-size: 13px;
 
@@ -367,74 +369,95 @@
 }
 
 
-/* PASSWORD HEADER */
+/* PASSWORD LABEL */
 
 .mm-password-label {
   display: flex;
 
-  justify-content: space-between;
-
   align-items: center;
+  justify-content: space-between;
 
   margin-bottom: 8px;
 }
+
 
 .mm-password-label label {
   margin: 0;
 }
 
+
 .mm-password-label span {
-  font-size: 11px;
+  color: #d11691;
 
-  color: #c91b8f;
+  font-size: 12px;
 
-  font-weight: 600;
+  font-weight: 700;
 
   cursor: pointer;
 }
 
 
-/* =========================================================
-   INPUT WRAPPER
-========================================================= */
+/* INPUT WRAPPER */
 
 .mm-input-wrapper {
-  height: 54px;
+  height: 50px;
+
+  width: 100%;
 
   display: flex;
-
   align-items: center;
 
-  gap: 12px;
+  box-sizing: border-box;
 
-  padding: 0 16px;
+  border: 1px solid #ddd4df;
 
-  border-radius: 12px;
+  border-radius: 9px;
 
-  background: #fff;
+  background: #ffffff;
 
-  border: 1px solid #ded5e1;
+  overflow: hidden;
 
-  transition: all 0.25s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
 
 .mm-input-wrapper:focus-within {
-  border-color: #cf1b91;
+  border-color: #d21a91;
 
   box-shadow:
-    0 0 0 4px rgba(207, 27, 145, 0.08);
+    0 0 0 3px rgba(210, 26, 145, 0.09);
 }
+
 
 .mm-input-wrapper > span {
-  color: #c61b91;
+  width: 52px;
 
-  font-size: 18px;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   flex-shrink: 0;
+
+  color: #d21a91;
+
+  font-size: 17px;
+
+  border-right: 1px solid #eee5ef;
 }
 
+
 .mm-input-wrapper input {
+  flex: 1;
+
   width: 100%;
+
+  height: 100%;
+
+  padding: 0 15px;
 
   border: none;
 
@@ -442,37 +465,39 @@
 
   background: transparent;
 
-  color: #2b2031;
+  color: #25202d;
 
   font-size: 14px;
+
+  font-family: inherit;
 }
 
+
 .mm-input-wrapper input::placeholder {
-  color: #aaa1ad;
+  color: #a29aa8;
 }
 
 
 /* =========================================================
    LOGIN BUTTON
-========================================================= */
+   ========================================================= */
 
 .mm-login-button {
   width: 100%;
 
-  height: 55px;
+  height: 56px;
 
-  margin-top: 8px;
+  margin-top: 6px;
 
   border: none;
 
-  border-radius: 12px;
+  border-radius: 10px;
 
-  background:
-    linear-gradient(
-      90deg,
-      #d61791,
-      #b42bdc
-    );
+  background: linear-gradient(
+    90deg,
+    #d91691,
+    #ad29df
+  );
 
   color: white;
 
@@ -480,101 +505,114 @@
 
   font-weight: 750;
 
+  font-family: inherit;
+
   cursor: pointer;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
-  gap: 16px;
+  gap: 15px;
 
   box-shadow:
-    0 14px 30px rgba(205, 22, 144, 0.22);
+    0 14px 28px rgba(202, 22, 145, 0.23);
 
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
 
+
 .mm-login-button span {
   font-size: 20px;
+
+  transition:
+    transform 0.2s ease;
 }
 
-.mm-login-button:hover:not(:disabled) {
+
+.mm-login-button:hover {
   transform: translateY(-2px);
 
   box-shadow:
-    0 18px 35px rgba(205, 22, 144, 0.3);
+    0 18px 35px rgba(202, 22, 145, 0.3);
 }
 
-.mm-login-button:active:not(:disabled) {
-  transform: translateY(0);
+
+.mm-login-button:hover span {
+  transform: translateX(4px);
 }
+
 
 .mm-login-button:disabled {
-  opacity: 0.65;
+  opacity: 0.7;
 
   cursor: not-allowed;
+
+  transform: none;
 }
 
 
 /* =========================================================
    DIVIDER
-========================================================= */
+   ========================================================= */
 
 .mm-login-divider {
   display: flex;
-
   align-items: center;
 
   gap: 12px;
 
-  margin: 28px 0;
+  margin: 27px 0 20px;
 
-  color: #aaa0ae;
+  color: #b1a8b5;
 
-  font-size: 9px;
+  font-size: 8px;
 
   font-weight: 800;
 
   letter-spacing: 2px;
+
+  white-space: nowrap;
 }
+
 
 .mm-login-divider::before,
 .mm-login-divider::after {
   content: "";
 
-  flex: 1;
-
   height: 1px;
 
-  background: #e8e0ea;
+  flex: 1;
+
+  background: #eee7ef;
 }
 
 
 /* =========================================================
-   REGISTER TEXT
-========================================================= */
+   REGISTER
+   ========================================================= */
 
 .mm-login-register {
   text-align: center;
 
-  color: #77707d;
-
   font-size: 13px;
+
+  color: #77707c;
 }
+
 
 .mm-login-register a {
-  margin-left: 5px;
+  margin-left: 6px;
 
-  color: #d01990;
-
-  font-weight: 700;
+  color: #d11691;
 
   text-decoration: none;
+
+  font-weight: 750;
 }
+
 
 .mm-login-register a:hover {
   text-decoration: underline;
@@ -583,84 +621,77 @@
 
 /* =========================================================
    PROTECTED MESSAGE
-========================================================= */
+   ========================================================= */
 
 .mm-login-protected {
-  margin-top: 25px;
+  margin-top: 22px;
 
-  padding-top: 20px;
+  padding-top: 18px;
 
-  border-top: 1px solid #eee7f0;
+  border-top: 1px solid #eee7ef;
 
   display: flex;
+  align-items: center;
+  justify-content: center;
 
-  align-items: flex-start;
+  gap: 7px;
 
-  gap: 9px;
-
-  color: #918895;
+  color: #a09aa5;
 
   font-size: 11px;
 
   line-height: 1.5;
 
   text-align: center;
-
-  justify-content: center;
 }
 
+
 .mm-login-protected span {
-  color: #c91a90;
+  color: #d11691;
+
+  font-size: 10px;
 }
 
 
 /* =========================================================
    RIGHT SIDE
-========================================================= */
+   ========================================================= */
 
 .mm-login-right {
-  min-height: 560px;
+  min-width: 0;
 
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  position: relative;
+  padding-top: 5px;
 }
 
 
-/* EYEBROW */
-
 .mm-login-right-eyebrow {
   display: flex;
-
   align-items: center;
 
-  gap: 9px;
+  gap: 10px;
 
-  color: #c91a90;
+  margin-bottom: 20px;
+
+  color: #d11691;
 
   font-size: 11px;
 
   font-weight: 800;
 
-  letter-spacing: 2px;
-
-  margin-bottom: 18px;
+  letter-spacing: 2.2px;
 }
 
+
 .mm-login-right-eyebrow span {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 
   border-radius: 50%;
 
-  background: #d51b93;
+  background: #d11691;
 
   box-shadow:
-    0 0 0 5px rgba(213, 27, 147, 0.08);
+    0 0 0 6px rgba(209, 22, 145, 0.08);
 }
 
 
@@ -669,63 +700,62 @@
 .mm-login-right h2 {
   margin: 0;
 
-  font-size: clamp(50px, 6vw, 82px);
+  font-size: clamp(58px, 6vw, 88px);
 
-  line-height: 0.95;
+  line-height: 0.92;
 
-  letter-spacing: -4px;
+  letter-spacing: -5px;
 
-  font-weight: 800;
+  font-weight: 850;
 
-  color: #24152d;
+  color: #171322;
 }
 
+
 .mm-login-right h2 span {
-  background:
-    linear-gradient(
-      90deg,
-      #d81791,
-      #a62bdc
-    );
+  color: transparent;
 
-  -webkit-background-clip: text;
+  background: linear-gradient(
+    90deg,
+    #d91491,
+    #a82bdf
+  );
+
   background-clip: text;
-
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
 }
 
 
 /* RIGHT DESCRIPTION */
 
 .mm-login-right > p {
-  max-width: 550px;
+  max-width: 590px;
 
-  margin-top: 25px;
+  margin: 28px 0 0;
 
   font-size: 16px;
 
   line-height: 1.7;
 
-  color: #716878;
+  color: #6f6677;
 }
 
 
 /* =========================================================
    BRAIN VISUAL
-========================================================= */
+   ========================================================= */
 
 .mm-brain-visual {
-  width: 520px;
-  height: 300px;
+  width: 100%;
 
-  margin-top: 30px;
+  height: 330px;
+
+  margin-top: 28px;
 
   position: relative;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 }
 
@@ -735,74 +765,63 @@
 .mm-orbit {
   position: absolute;
 
-  border: 1px solid rgba(207, 27, 145, 0.18);
+  border: 1px solid rgba(214, 30, 151, 0.18);
 
   border-radius: 50%;
 
-  animation: mmOrbit 8s linear infinite;
+  transform: rotate(-20deg);
 }
+
 
 .orbit-one {
-  width: 210px;
-  height: 110px;
-
-  transform: rotate(20deg);
+  width: 245px;
+  height: 125px;
 }
+
 
 .orbit-two {
-  width: 310px;
+  width: 320px;
   height: 160px;
 
-  transform: rotate(-25deg);
-
-  animation-duration: 11s;
+  transform: rotate(55deg);
 }
+
 
 .orbit-three {
-  width: 430px;
-  height: 220px;
+  width: 410px;
+  height: 190px;
 
-  transform: rotate(12deg);
-
-  animation-duration: 14s;
-}
-
-@keyframes mmOrbit {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+  transform: rotate(-55deg);
 }
 
 
 /* BRAIN */
 
 .mm-brain {
-  width: 105px;
-  height: 105px;
-
-  border-radius: 28px;
+  width: 110px;
+  height: 110px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  font-size: 48px;
+  border-radius: 25px;
 
   background:
-    linear-gradient(
-      135deg,
-      rgba(255,255,255,0.95),
-      rgba(255,239,251,0.95)
+    radial-gradient(
+      circle at center,
+      #ffe7f7,
+      #fff5fc
     );
 
-  border: 1px solid rgba(208, 27, 145, 0.18);
+  border: 1px solid rgba(218, 25, 146, 0.16);
 
   box-shadow:
-    0 25px 60px rgba(181, 39, 153, 0.18);
+    0 18px 45px rgba(202, 27, 146, 0.15);
+
+  font-size: 50px;
+
+  position: relative;
 
   z-index: 3;
 }
@@ -810,115 +829,120 @@
 
 /* =========================================================
    BRAIN NODES
-========================================================= */
+   ========================================================= */
 
 .mm-brain-node {
   position: absolute;
 
-  min-width: 115px;
+  min-width: 110px;
 
-  padding: 12px 16px;
+  padding: 13px 16px;
 
-  border-radius: 12px;
+  box-sizing: border-box;
 
-  background: rgba(255,255,255,0.95);
+  border-radius: 13px;
 
-  border: 1px solid rgba(206, 27, 145, 0.13);
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 1px solid rgba(215, 201, 217, 0.55);
 
   box-shadow:
-    0 12px 35px rgba(157, 54, 151, 0.12);
+    0 15px 35px rgba(70, 30, 70, 0.08);
 
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
+  text-align: center;
 
   z-index: 4;
 }
 
+
 .mm-brain-node strong {
-  color: #312536;
+  display: block;
+
+  color: #302936;
 
   font-size: 12px;
 
   font-weight: 800;
 }
 
+
 .mm-brain-node small {
+  display: block;
+
   margin-top: 4px;
 
-  color: #a096a5;
+  color: #aaa1ad;
 
   font-size: 9px;
 }
 
 
-/* NODE POSITIONS */
-
 .node-one {
-  top: 5px;
-  left: 40px;
+  top: 35px;
+  left: 3%;
 }
+
 
 .node-two {
-  top: 30px;
-  right: 25px;
+  top: 25px;
+  right: 4%;
 }
+
 
 .node-three {
   bottom: 15px;
-  left: 65px;
+  left: 3%;
 }
 
+
 .node-four {
-  bottom: 0;
-  right: 65px;
+  bottom: 10px;
+  right: 3%;
 }
 
 
 /* =========================================================
-   FEATURES
-========================================================= */
+   FEATURE LIST
+   ========================================================= */
 
 .mm-login-features {
+  margin-top: 5px;
+
   display: flex;
 
-  flex-direction: column;
+  flex-wrap: wrap;
 
-  gap: 13px;
+  gap: 22px;
 
-  margin-top: 15px;
+  color: #6e6575;
+
+  font-size: 12px;
 }
+
 
 .mm-login-features div {
   display: flex;
-
   align-items: center;
 
-  gap: 10px;
-
-  color: #665d6d;
-
-  font-size: 13px;
+  gap: 7px;
 }
 
+
 .mm-login-features span {
-  width: 21px;
-  height: 21px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
+  width: 19px;
+  height: 19px;
 
   border-radius: 50%;
 
-  background: rgba(211, 24, 145, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  color: #ce1b91;
+  background: rgba(213, 20, 144, 0.09);
 
-  font-size: 11px;
+  color: #d31591;
+
+  font-size: 10px;
 
   font-weight: 800;
 }
@@ -926,62 +950,114 @@
 
 /* =========================================================
    RESPONSIVE
-========================================================= */
+   ========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
+
+  .mm-login-main {
+    grid-template-columns:
+      minmax(400px, 520px)
+      1fr;
+
+    gap: 5%;
+  }
+
+
+  .mm-login-right h2 {
+    font-size: 65px;
+
+    letter-spacing: -3.5px;
+  }
+
+
+  .mm-brain-visual {
+    height: 290px;
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .mm-login-page .mm-navbar {
+    padding: 0 5%;
+  }
+
 
   .mm-login-main {
     grid-template-columns: 1fr;
 
-    padding: 60px 6%;
+    max-width: 650px;
+
+    padding: 55px 5% 70px;
+
+    gap: 65px;
   }
 
-  .mm-login-card {
-    max-width: 600px;
-  }
 
   .mm-login-right {
-    align-items: center;
-
     text-align: center;
   }
+
 
   .mm-login-right-eyebrow {
     justify-content: center;
   }
 
+
   .mm-login-right > p {
-    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
   }
 
+
   .mm-login-features {
-    align-items: center;
+    justify-content: center;
   }
 }
 
 
-@media (max-width: 650px) {
+@media (max-width: 600px) {
 
   .mm-login-page .mm-navbar {
+    height: 70px;
+
     padding: 0 20px;
   }
+
+
+  .mm-brand-text strong {
+    font-size: 16px;
+  }
+
 
   .mm-login-header-text {
     font-size: 11px;
   }
 
-  .mm-login-main {
-    padding: 40px 20px;
+
+  .mm-login-header-text a {
+    font-size: 11px;
   }
 
-  .mm-login-card {
-    padding: 30px 24px;
-    border-radius: 20px;
+
+  .mm-login-main {
+    padding: 35px 18px 55px;
   }
+
+
+  .mm-login-card {
+    padding: 30px 23px;
+    border-radius: 18px;
+  }
+
 
   .mm-login-card h1 {
     font-size: 43px;
+
+    letter-spacing: -2px;
   }
+
 
   .mm-login-right h2 {
     font-size: 55px;
@@ -989,30 +1065,58 @@
     letter-spacing: -3px;
   }
 
+
   .mm-brain-visual {
-    width: 100%;
-    max-width: 430px;
-
-    transform: scale(0.8);
-  }
-}
-
-
-@media (max-width: 450px) {
-
-  .mm-brand-text strong {
-    font-size: 16px;
+    height: 300px;
   }
 
-  .mm-login-header-text {
-    display: none;
+
+  .mm-brain {
+    width: 90px;
+    height: 90px;
+
+    font-size: 40px;
   }
 
-  .mm-login-card {
-    padding: 26px 20px;
+
+  .mm-orbit.orbit-three {
+    width: 300px;
   }
 
-  .mm-login-right {
-    display: none;
+
+  .mm-brain-node {
+    min-width: 90px;
+
+    padding: 10px;
   }
+
+
+  .node-one {
+    left: 0;
+  }
+
+
+  .node-two {
+    right: 0;
+  }
+
+
+  .node-three {
+    left: 0;
+  }
+
+
+  .node-four {
+    right: 0;
+  }
+
+
+  .mm-login-features {
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+  }
+
 }
