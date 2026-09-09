@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "./Login.css";
 
 function Login() {
-
   const navigate = useNavigate();
 
   const [username, setUsername] = useState("");
@@ -11,14 +11,16 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  /* =========================================================
+     LOGIN HANDLER
+  ========================================================= */
 
   const handleLogin = async (e) => {
-
     e.preventDefault();
 
     setError("");
 
-    if (!username || !password) {
+    if (!username.trim() || !password) {
       setError("Please enter username and password.");
       return;
     }
@@ -26,103 +28,99 @@ function Login() {
     setLoading(true);
 
     try {
-
       const response = await fetch(
         "http://localhost:8080/api/auth/login",
         {
           method: "POST",
 
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
           },
 
           body: JSON.stringify({
-            username: username,
-            password: password
-          })
+            username: username.trim(),
+            password: password,
+          }),
         }
       );
 
+      let data = {};
 
-      const data = await response.json();
-
-
-      if (!response.ok) {
-
-        throw new Error(
-          data.message ||
-          "Invalid username or password"
-        );
-
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
       }
 
+      if (!response.ok) {
+        throw new Error(
+          data.message ||
+            data.error ||
+            "Invalid username or password"
+        );
+      }
 
-      /*
-       * Backend response:
-       *
-       * {
-       *   id,
-       *   username,
-       *   role,
-       *   accessToken
-       * }
-       */
+      /* =====================================================
+         SAVE LOGIN INFORMATION
+      ===================================================== */
 
-
-      localStorage.setItem(
-        "accessToken",
-        data.accessToken
-      );
+      if (data.accessToken) {
+        localStorage.setItem(
+          "accessToken",
+          data.accessToken
+        );
+      }
 
       localStorage.setItem(
         "username",
-        data.username
+        data.username || username.trim()
       );
 
-      localStorage.setItem(
-        "role",
-        data.role
-      );
+      if (data.role) {
+        localStorage.setItem(
+          "role",
+          data.role
+        );
+      }
 
-      localStorage.setItem(
-        "userId",
-        data.id
-      );
+      if (data.id !== undefined && data.id !== null) {
+        localStorage.setItem(
+          "userId",
+          String(data.id)
+        );
+      }
 
+      if (data.email) {
+        localStorage.setItem(
+          "email",
+          data.email
+        );
+      }
 
-      /*
-       * Login successful
-       * Go directly to Account page
-       */
+      /* =====================================================
+         LOGIN SUCCESS
+         REDIRECT TO ACCOUNT PAGE
+      ===================================================== */
 
-      navigate("/account");
-
-    }
-
-    catch (err) {
-
+      navigate("/account", {
+        replace: true,
+      });
+    } catch (err) {
       setError(
         err.message ||
-        "Unable to connect to server."
+          "Unable to connect to server."
       );
-
-    }
-
-    finally {
-
+    } finally {
       setLoading(false);
-
     }
-
   };
 
-
   return (
-
     <div className="mm-login-page">
 
-
-      {/* HEADER */}
+      {/* =====================================================
+          NAVBAR
+      ===================================================== */}
 
       <header className="mm-navbar">
 
@@ -152,7 +150,9 @@ function Login() {
 
         <div className="mm-login-header-text">
 
-          Don't have an account?
+          <span>
+            Don't have an account?
+          </span>
 
           <Link to="/register">
             Create account
@@ -163,35 +163,49 @@ function Login() {
       </header>
 
 
-
-      {/* LOGIN CONTENT */}
+      {/* =====================================================
+          LOGIN MAIN CONTENT
+      ===================================================== */}
 
       <main className="mm-login-main">
 
 
-        {/* LOGIN CARD */}
+        {/* ===================================================
+            LOGIN CARD
+        =================================================== */}
 
         <div className="mm-login-card">
 
           <div className="mm-login-top-line"></div>
 
 
+          {/* LOGIN ICON */}
+
           <div className="mm-login-icon">
             ◈
           </div>
 
+
+          {/* EYEBROW */}
 
           <div className="mm-login-eyebrow">
             WELCOME BACK
           </div>
 
 
+          {/* TITLE */}
+
           <h1>
             Sign in to
             <br />
-            <span>MindMesh</span>
+
+            <span>
+              MindMesh
+            </span>
           </h1>
 
+
+          {/* DESCRIPTION */}
 
           <p className="mm-login-description">
             Continue exploring your connected
@@ -199,36 +213,47 @@ function Login() {
           </p>
 
 
-          {error && (
+          {/* ERROR MESSAGE */}
 
-            <div className="mm-login-error">
+          {error && (
+            <div
+              className="mm-login-error"
+              role="alert"
+            >
               {error}
             </div>
-
           )}
 
 
+          {/* =================================================
+              LOGIN FORM
+          ================================================= */}
+
           <form onSubmit={handleLogin}>
 
-
-            {/* USERNAME */}
+            {/* =================================================
+                USERNAME
+                T4 + T23
+            ================================================= */}
 
             <div className="mm-input-group">
 
-              <label>
+              <label htmlFor="username">
                 Username
               </label>
 
               <div className="mm-input-wrapper">
 
-                <span>
+                <span aria-hidden="true">
                   ◎
                 </span>
 
                 <input
+                  id="username"
+                  name="username"
                   type="text"
                   value={username}
-                  placeholder="Enter your username"
+                  placeholder="MindMesh Username"
                   onChange={(e) =>
                     setUsername(e.target.value)
                   }
@@ -240,13 +265,16 @@ function Login() {
             </div>
 
 
-            {/* PASSWORD */}
+            {/* =================================================
+                PASSWORD
+                T4 + T24
+            ================================================= */}
 
             <div className="mm-input-group">
 
               <div className="mm-password-label">
 
-                <label>
+                <label htmlFor="password">
                   Password
                 </label>
 
@@ -259,14 +287,16 @@ function Login() {
 
               <div className="mm-input-wrapper">
 
-                <span>
+                <span aria-hidden="true">
                   ◆
                 </span>
 
                 <input
+                  id="password"
+                  name="password"
                   type="password"
                   value={password}
-                  placeholder="Enter your password"
+                  placeholder="Enter Password"
                   onChange={(e) =>
                     setPassword(e.target.value)
                   }
@@ -278,7 +308,9 @@ function Login() {
             </div>
 
 
-            {/* BUTTON */}
+            {/* =================================================
+                LOGIN BUTTON
+            ================================================= */}
 
             <button
               type="submit"
@@ -288,8 +320,7 @@ function Login() {
 
               {loading
                 ? "Signing in..."
-                : "Sign in to MindMesh"
-              }
+                : "Sign in to MindMesh"}
 
               <span>
                 →
@@ -297,18 +328,27 @@ function Login() {
 
             </button>
 
-
           </form>
 
+
+          {/* =================================================
+              DIVIDER
+          ================================================= */}
 
           <div className="mm-login-divider">
             SECURE KNOWLEDGE ACCESS
           </div>
 
 
+          {/* =================================================
+              REGISTER LINK
+          ================================================= */}
+
           <div className="mm-login-register">
 
-            New to MindMesh?
+            <span>
+              New to MindMesh?
+            </span>
 
             <Link to="/register">
               Create your account
@@ -317,25 +357,34 @@ function Login() {
           </div>
 
 
+          {/* =================================================
+              SECURITY MESSAGE
+          ================================================= */}
+
           <div className="mm-login-protected">
 
             <span>
               ◆
             </span>
 
-            Protected access to your
-            KnowledgeGraph workspace.
+            <span>
+              Protected access to your
+              KnowledgeGraph workspace.
+            </span>
 
           </div>
 
         </div>
 
 
-
-        {/* RIGHT SIDE */}
+        {/* ===================================================
+            RIGHT SIDE
+        =================================================== */}
 
         <div className="mm-login-right">
 
+
+          {/* EYEBROW */}
 
           <div className="mm-login-right-eyebrow">
 
@@ -345,6 +394,8 @@ function Login() {
 
           </div>
 
+
+          {/* RIGHT TITLE */}
 
           <h2>
 
@@ -362,6 +413,8 @@ function Login() {
           </h2>
 
 
+          {/* DESCRIPTION */}
+
           <p>
 
             MindMesh transforms scattered information
@@ -371,24 +424,36 @@ function Login() {
           </p>
 
 
-
-          {/* BRAIN / KNOWLEDGE VISUAL */}
+          {/* =================================================
+              KNOWLEDGE VISUAL
+          ================================================= */}
 
           <div className="mm-brain-visual">
 
-            <div className="mm-orbit orbit-one"></div>
 
-            <div className="mm-orbit orbit-two"></div>
+            {/* ORBITS */}
 
-            <div className="mm-orbit orbit-three"></div>
+            <div
+              className="mm-orbit orbit-one"
+            ></div>
 
+            <div
+              className="mm-orbit orbit-two"
+            ></div>
+
+            <div
+              className="mm-orbit orbit-three"
+            ></div>
+
+
+            {/* CENTER */}
 
             <div className="mm-brain">
-
               🧠
-
             </div>
 
+
+            {/* AI */}
 
             <div className="mm-brain-node node-one">
 
@@ -403,6 +468,8 @@ function Login() {
             </div>
 
 
+            {/* DATA */}
+
             <div className="mm-brain-node node-two">
 
               <strong>
@@ -416,6 +483,8 @@ function Login() {
             </div>
 
 
+            {/* RESEARCH */}
+
             <div className="mm-brain-node node-three">
 
               <strong>
@@ -428,6 +497,8 @@ function Login() {
 
             </div>
 
+
+            {/* CONCEPTS */}
 
             <div className="mm-brain-node node-four">
 
@@ -444,17 +515,21 @@ function Login() {
           </div>
 
 
+          {/* =================================================
+              FEATURES
+          ================================================= */}
 
           <div className="mm-login-features">
 
-
             <div>
 
               <span>
                 ✓
               </span>
 
-              Intelligent knowledge mapping
+              <span>
+                Intelligent knowledge mapping
+              </span>
 
             </div>
 
@@ -465,7 +540,9 @@ function Login() {
                 ✓
               </span>
 
-              Collaborative research workspace
+              <span>
+                Collaborative research workspace
+              </span>
 
             </div>
 
@@ -476,20 +553,19 @@ function Login() {
                 ✓
               </span>
 
-              Secure role-based access
+              <span>
+                Secure role-based access
+              </span>
 
             </div>
-
 
           </div>
-
 
         </div>
 
       </main>
 
     </div>
-
   );
 }
 
