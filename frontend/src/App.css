@@ -1,39 +1,71 @@
 /* =========================================================
-   MINDMESH ACCOUNT PAGE
-========================================================= */
+   MINDMESH LANDING PAGE
+   Premium Pink / Purple Knowledge Graph Theme
+   ========================================================= */
 
-.mm-account-page {
-  min-height: 100vh;
+/* ---------- GLOBAL RESET ---------- */
 
-  background:
-    radial-gradient(
-      circle at 10% 20%,
-      rgba(255, 206, 239, 0.55),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 90% 25%,
-      rgba(225, 201, 255, 0.50),
-      transparent 32%
-    ),
-    linear-gradient(
-      135deg,
-      #fff8fd 0%,
-      #ffffff 48%,
-      #fbf3ff 100%
-    );
+* {
+  box-sizing: border-box;
+}
 
-  color: #21152c;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  color: #171323;
+  background: #ffffff;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
 }
 
 
 /* =========================================================
-   ACCOUNT NAVBAR
-========================================================= */
+   LANDING PAGE
+   ========================================================= */
 
-.mm-account-page .mm-navbar {
-  width: 100%;
+.mm-landing {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.mm-landing .mm-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   height: 78px;
+  width: 100%;
 
   display: flex;
   align-items: center;
@@ -41,718 +73,2036 @@
 
   padding: 0 7%;
 
-  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
 
-  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(216, 26, 143, 0.08);
 
-  border-bottom: 1px solid #f0e4ef;
-
-  position: relative;
-  z-index: 10;
+  box-shadow:
+    0 4px 25px rgba(41, 18, 54, 0.04);
 }
 
 
-.mm-account-page .mm-nav-actions {
+/* ---------- BRAND ---------- */
+
+.mm-landing .mm-brand {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 13px;
+
+  color: #191426;
+
+  flex-shrink: 0;
+}
+
+.mm-landing .mm-logo {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e5148c,
+      #a829df
+    );
+
+  color: white;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  box-shadow:
+    0 8px 22px rgba(207, 24, 146, 0.25);
+}
+
+.mm-landing .mm-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.mm-landing .mm-brand-text strong {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.mm-landing .mm-brand-text span {
+  margin-top: 5px;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  color: #c41a8e;
 }
 
 
 /* =========================================================
-   KNOWLEDGE GRAPHS LINK
-========================================================= */
+   NAVIGATION
+   ========================================================= */
 
-.mm-account-graphs-link {
-  position: relative;
+.mm-landing .mm-nav {
+  display: flex;
+  align-items: center;
+  gap: 42px;
 
-  color: #302233;
-
-  text-decoration: none;
-
-  font-size: 14px;
-  font-weight: 700;
-
-  transition: color 0.25s ease;
+  margin-left: auto;
+  margin-right: 50px;
 }
 
+.mm-landing .mm-nav a {
+  position: relative;
 
-.mm-account-graphs-link::after {
+  color: #6f6877;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.mm-landing .mm-nav a::after {
   content: "";
 
   position: absolute;
 
-  left: 0;
-  bottom: -7px;
+  left: 50%;
+  bottom: -8px;
 
   width: 0;
   height: 2px;
 
-  background: linear-gradient(
-    90deg,
-    #d4148e,
-    #aa21d2
-  );
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #df168e,
+      #a62be0
+    );
+
+  transform: translateX(-50%);
 
   transition: width 0.25s ease;
 }
 
-
-.mm-account-graphs-link:hover {
-  color: #d4148e;
+.mm-landing .mm-nav a:hover {
+  color: #d1178b;
+  transform: translateY(-1px);
 }
 
-
-.mm-account-graphs-link:hover::after {
+.mm-landing .mm-nav a:hover::after {
   width: 100%;
 }
 
 
 /* =========================================================
-   PROFESSIONAL LOGOUT BUTTON
-========================================================= */
+   NAV ACTIONS
+   ========================================================= */
 
-.mm-logout-button {
+.mm-landing .mm-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
 
-  height: 44px;
+.mm-landing .mm-signin {
+  color: #27202f;
 
-  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: color 0.2s ease;
+}
+
+.mm-landing .mm-signin:hover {
+  color: #d0188d;
+}
+
+.mm-landing .mm-get-started {
+  min-width: 116px;
+  height: 42px;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 9px;
 
   padding: 0 20px;
 
-  border: 0;
+  border-radius: 9px;
 
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #d4148e 0%,
-    #b322d3 100%
-  );
+  background:
+    linear-gradient(
+      135deg,
+      #d9168c,
+      #ad25d8
+    );
 
   color: #ffffff;
 
-  font-family: inherit;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
 
   box-shadow:
-    0 8px 20px rgba(212, 20, 142, 0.20);
+    0 8px 20px rgba(205, 22, 142, 0.22);
 
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+    box-shadow 0.25s ease;
 }
 
-
-.mm-logout-button:hover {
-
+.mm-landing .mm-get-started:hover {
   transform: translateY(-2px);
 
-  background: linear-gradient(
-    135deg,
-    #c70f83 0%,
-    #a819c9 100%
-  );
-
   box-shadow:
-    0 13px 30px rgba(212, 20, 142, 0.30);
+    0 12px 26px rgba(205, 22, 142, 0.32);
 }
 
 
-.mm-logout-button:active {
+/* =========================================================
+   HERO
+   ========================================================= */
 
-  transform: translateY(0);
+.mm-landing .mm-hero {
+  position: relative;
 
-  box-shadow:
-    0 5px 12px rgba(212, 20, 142, 0.18);
-}
+  min-height: 680px;
 
-
-.mm-logout-icon {
-
-  display: inline-flex;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
 
   align-items: center;
+
+  gap: 50px;
+
+  padding:
+    80px
+    7%
+    90px;
+
+  background:
+    radial-gradient(
+      circle at 10% 25%,
+      rgba(247, 153, 215, 0.28),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 90% 45%,
+      rgba(192, 137, 246, 0.22),
+      transparent 36%
+    ),
+    linear-gradient(
+      135deg,
+      #fff4fb 0%,
+      #fffaff 48%,
+      #f9efff 100%
+    );
+
+  overflow: hidden;
+}
+
+.mm-landing .mm-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -250px;
+  top: -200px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(216, 33, 151, 0.08),
+      transparent 65%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO LEFT
+   ========================================================= */
+
+.mm-landing .mm-hero-left {
+  position: relative;
+  z-index: 2;
+
+  max-width: 650px;
+}
+
+.mm-landing .mm-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+
+  color: #c81788;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2.4px;
+}
+
+.mm-landing .mm-eyebrow span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #db188d;
+
+  box-shadow:
+    0 0 0 5px rgba(219, 24, 141, 0.09);
+}
+
+
+/* =========================================================
+   HERO HEADING
+   ========================================================= */
+
+.mm-landing .mm-hero h1 {
+  margin: 0;
+
+  color: #181222;
+
+  font-size: clamp(48px, 5vw, 76px);
+
+  line-height: 0.98;
+
+  font-weight: 800;
+
+  letter-spacing: -4px;
+}
+
+.mm-landing .mm-hero h1 span {
+  background:
+    linear-gradient(
+      90deg,
+      #d8168b,
+      #a82bdd
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.mm-landing .mm-hero-description {
+  max-width: 610px;
+
+  margin:
+    28px
+    0
+    28px;
+
+  color: #706879;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   EMAIL SIGNUP
+   ========================================================= */
+
+.mm-landing .mm-signup-box {
+  width: 100%;
+  max-width: 470px;
+}
+
+.mm-landing .mm-signup-box label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #332c3b;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mm-landing .mm-signup-box input {
+  width: 100%;
+  height: 56px;
+
+  padding: 0 18px;
+
+  border: 1px solid #cfc7d4;
+  border-radius: 9px;
+
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  color: #28202f;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mm-landing .mm-signup-box input::placeholder {
+  color: #aaa3ae;
+}
+
+.mm-landing .mm-signup-box input:focus {
+  border-color: #d51a91;
+
+  box-shadow:
+    0 0 0 4px rgba(213, 26, 145, 0.08);
+}
+
+.mm-landing .mm-signup-box p {
+  margin:
+    8px
+    0
+    16px;
+
+  color: #908794;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   MAIN BUTTON
+   ========================================================= */
+
+.mm-landing .mm-main-button {
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 18px;
 
-  width: 20px;
-  height: 20px;
+  width: 100%;
 
-  font-size: 18px;
+  padding: 0 24px;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #d9168c,
+      #b025d9
+    );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  box-shadow:
+    0 12px 28px rgba(210, 20, 143, 0.22);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mm-landing .mm-main-button span {
+  font-size: 20px;
 
   transition:
     transform 0.25s ease;
 }
 
+.mm-landing .mm-main-button:hover {
+  transform: translateY(-2px);
 
-.mm-logout-button:hover .mm-logout-icon {
-  transform: translateX(3px);
+  box-shadow:
+    0 16px 32px rgba(210, 20, 143, 0.3);
+}
+
+.mm-landing .mm-main-button:hover span {
+  transform: translateX(5px);
 }
 
 
 /* =========================================================
-   ACCOUNT MAIN
-========================================================= */
+   LOGIN TEXT
+   ========================================================= */
 
-.mm-account-main {
+.mm-landing .mm-login-text {
+  margin-top: 17px;
 
-  width: min(1180px, 90%);
+  text-align: center;
 
-  margin: 0 auto;
-
-  padding: 70px 0 100px;
-}
-
-
-/* =========================================================
-   EYEBROW
-========================================================= */
-
-.mm-account-eyebrow {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 11px;
-
-  margin-bottom: 18px;
-
-  color: #d4148e;
+  color: #8a838f;
 
   font-size: 12px;
+}
 
-  font-weight: 800;
+.mm-landing .mm-login-text a {
+  margin-left: 5px;
 
-  letter-spacing: 2px;
+  color: #d0178d;
 
-  text-transform: uppercase;
+  font-weight: 750;
+}
+
+.mm-landing .mm-login-text a:hover {
+  text-decoration: underline;
 }
 
 
-.mm-account-eyebrow span {
+/* =========================================================
+   HERO GRAPH
+   ========================================================= */
+
+.mm-landing .mm-hero-right {
+  position: relative;
+
+  min-height: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- GRAPH WINDOW ---------- */
+
+.mm-landing .mm-graph-window {
+  position: relative;
+
+  width: min(100%, 680px);
+  height: 440px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 249, 253, 0.95)
+    );
+
+  border: 1px solid rgba(218, 207, 221, 0.8);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 35px 70px rgba(105, 48, 111, 0.13);
+
+  overflow: hidden;
+}
+
+.mm-landing .mm-window-top {
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 18px;
+
+  border-bottom: 1px solid #eee6ef;
+
+  color: #918996;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mm-landing .mm-window-dots {
+  display: flex;
+  gap: 6px;
+
+  margin-right: 14px;
+}
+
+.mm-landing .mm-window-dots i {
+  display: block;
 
   width: 8px;
   height: 8px;
 
-  flex-shrink: 0;
-
   border-radius: 50%;
 
-  background: #d4148e;
-
-  box-shadow:
-    0 0 0 5px rgba(212, 20, 142, 0.10);
+  background: #dfd4e1;
 }
 
 
 /* =========================================================
-   WELCOME HEADING
-========================================================= */
+   GRAPH AREA
+   ========================================================= */
 
-.mm-account-main > h1 {
+.mm-landing .mm-graph-area {
+  position: relative;
 
-  margin: 0;
+  height: calc(100% - 50px);
 
-  color: #21152c;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(224, 34, 152, 0.055),
+      transparent 43%
+    );
+}
 
-  font-size: clamp(46px, 5vw, 70px);
 
-  line-height: 1.02;
+/* =========================================================
+   GRAPH CONNECTIONS
+   ========================================================= */
 
-  letter-spacing: -3px;
+.mm-landing .mm-connection {
+  position: absolute;
 
+  left: 50%;
+  top: 50%;
+
+  height: 1px;
+
+  transform-origin: left center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(211, 27, 143, 0.38),
+      rgba(211, 27, 143, 0.05)
+    );
+}
+
+.mm-landing .mm-connection.c1 {
+  width: 190px;
+  transform: rotate(-155deg);
+}
+
+.mm-landing .mm-connection.c2 {
+  width: 210px;
+  transform: rotate(-30deg);
+}
+
+.mm-landing .mm-connection.c3 {
+  width: 190px;
+  transform: rotate(155deg);
+}
+
+.mm-landing .mm-connection.c4 {
+  width: 160px;
+  transform: rotate(35deg);
+}
+
+.mm-landing .mm-connection.c5 {
+  width: 180px;
+  transform: rotate(-90deg);
+}
+
+.mm-landing .mm-connection.c6 {
+  width: 180px;
+  transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   GRAPH NODES
+   ========================================================= */
+
+.mm-landing .mm-node {
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border: 1px solid #eaddea;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 28px rgba(105, 48, 111, 0.1);
+
+  color: #302839;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mm-landing .mm-node:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 32px rgba(105, 48, 111, 0.15);
+}
+
+.mm-landing .mm-node small {
+  margin-top: 5px;
+
+  color: #aaa1ac;
+
+  font-size: 9px;
+}
+
+.mm-landing .mm-center {
+  left: 50%;
+  top: 50%;
+
+  width: 150px;
+  height: 120px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border:
+    2px solid rgba(218, 26, 145, 0.28);
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fff6fc
+    );
+}
+
+.mm-landing .mm-center:hover {
+  transform:
+    translate(-50%, -50%)
+    translateY(-4px);
+}
+
+.mm-landing .mm-node-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 7px;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #db168c,
+      #a927dd
+    );
+
+  color: #ffffff;
+
+  font-size: 20px;
   font-weight: 800;
 }
 
+.mm-landing .mm-center strong {
+  font-size: 12px;
+}
 
-.mm-account-main > h1 span {
+.mm-landing .mm-node-ai {
+  left: 12%;
+  top: 20%;
 
-  background: linear-gradient(
-    90deg,
-    #d4148e,
-    #a91ed0
-  );
+  width: 110px;
+  height: 65px;
+}
 
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.mm-landing .mm-node-data {
+  right: 12%;
+  top: 20%;
 
-  background-clip: text;
+  width: 110px;
+  height: 65px;
+}
+
+.mm-landing .mm-node-iot {
+  left: 10%;
+  bottom: 16%;
+
+  width: 110px;
+  height: 65px;
+}
+
+.mm-landing .mm-node-research {
+  right: 10%;
+  bottom: 16%;
+
+  width: 120px;
+  height: 65px;
+}
+
+.mm-landing .mm-node-concept {
+  left: 50%;
+  bottom: 5%;
+
+  width: 115px;
+  height: 60px;
+
+  transform:
+    translateX(-50%);
 }
 
 
 /* =========================================================
-   DESCRIPTION
-========================================================= */
+   FLOATING CARDS
+   ========================================================= */
 
-.mm-account-description {
+.mm-landing .mm-floating-card {
+  position: absolute;
 
-  max-width: 700px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 
-  margin: 22px 0 48px;
+  padding: 10px 14px;
 
-  color: #756978;
+  border: 1px solid #eee1ef;
+  border-radius: 10px;
 
-  font-size: 17px;
+  background: rgba(255, 255, 255, 0.96);
+
+  color: #5b5261;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  box-shadow:
+    0 10px 25px rgba(95, 47, 100, 0.1);
+}
+
+.mm-landing .mm-floating-card span {
+  color: #d51791;
+}
+
+.mm-landing .card-ai {
+  top: 8%;
+  left: 48%;
+}
+
+.mm-landing .card-connect {
+  right: 3%;
+  top: 51%;
+}
+
+
+/* =========================================================
+   HERO BADGES
+   ========================================================= */
+
+.mm-landing .mm-floating-badge {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.94);
+
+  border: 1px solid #eaddea;
+
+  color: #6d6472;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  box-shadow:
+    0 10px 25px rgba(95, 47, 100, 0.09);
+}
+
+.mm-landing .mm-floating-badge span {
+  color: #d31790;
+}
+
+.mm-landing .badge-top {
+  right: -8px;
+  top: 18%;
+}
+
+.mm-landing .badge-bottom {
+  left: 5%;
+  bottom: 8%;
+}
+
+
+/* =========================================================
+   TRUST SECTION
+   ========================================================= */
+
+.mm-landing .mm-trust {
+  min-height: 150px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 28px;
+
+  padding: 40px 7%;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #f0e9f0;
+}
+
+.mm-landing .mm-trust > span {
+  color: #aaa2ae;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 2.2px;
+
+  text-align: center;
+}
+
+.mm-landing .mm-trust-items {
+  width: 100%;
+  max-width: 850px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mm-landing .mm-trust-items b {
+  color: #756d79;
+
+  font-size: 14px;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+
+.mm-landing .mm-features {
+  padding:
+    110px
+    7%
+    120px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #fff8fc
+    );
+}
+
+.mm-landing .mm-section-heading {
+  max-width: 760px;
+
+  margin:
+    0
+    auto
+    60px;
+
+  text-align: center;
+}
+
+.mm-landing .mm-section-heading .mm-eyebrow {
+  justify-content: center;
+}
+
+.mm-landing .mm-section-heading h2 {
+  margin: 0;
+
+  color: #191323;
+
+  font-size: clamp(34px, 4vw, 52px);
+
+  line-height: 1.08;
+
+  letter-spacing: -2px;
+}
+
+.mm-landing .mm-section-heading h2 span {
+  background:
+    linear-gradient(
+      90deg,
+      #d6178b,
+      #a52bdc
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+.mm-landing .mm-section-heading p {
+  max-width: 580px;
+
+  margin:
+    22px
+    auto
+    0;
+
+  color: #7d7480;
+
+  font-size: 15px;
 
   line-height: 1.7;
 }
 
 
 /* =========================================================
-   ACCOUNT CARDS
-========================================================= */
+   FEATURE GRID
+   ========================================================= */
 
-.mm-account-grid {
+.mm-landing .mm-feature-grid {
+  max-width: 1180px;
+
+  margin: 0 auto;
 
   display: grid;
 
   grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+    repeat(4, 1fr);
 
-  gap: 22px;
-
-  margin-bottom: 30px;
+  gap: 18px;
 }
 
-
-.mm-account-card {
-
+.mm-landing .mm-feature-card {
   position: relative;
 
-  display: flex;
+  min-height: 285px;
 
-  gap: 20px;
+  padding: 30px 26px;
 
-  min-height: 150px;
+  border:
+    1px solid #eee5ef;
 
-  padding: 30px;
-
-  box-sizing: border-box;
+  border-radius: 16px;
 
   background:
-    rgba(255, 255, 255, 0.90);
-
-  border: 1px solid #f0ddeb;
-
-  border-radius: 20px;
+    rgba(255, 255, 255, 0.9);
 
   box-shadow:
-    0 15px 45px rgba(91, 36, 92, 0.07);
+    0 12px 35px rgba(76, 39, 81, 0.05);
 
   overflow: hidden;
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-
-.mm-account-card::before {
-
+.mm-landing .mm-feature-card::before {
   content: "";
 
   position: absolute;
 
-  top: 0;
   left: 0;
+  top: 0;
 
   width: 100%;
   height: 3px;
 
-  background: linear-gradient(
-    90deg,
-    #d4148e,
-    #b522d1
-  );
+  background:
+    linear-gradient(
+      90deg,
+      #d9188c,
+      #a92cde
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
 }
 
+.mm-landing .mm-feature-card:hover {
+  transform: translateY(-7px);
 
-.mm-account-card:hover {
-
-  transform: translateY(-5px);
-
-  border-color: #e6b8df;
+  border-color: #e7cce3;
 
   box-shadow:
-    0 22px 50px rgba(91, 36, 92, 0.12);
+    0 22px 45px rgba(76, 39, 81, 0.1);
 }
 
+.mm-landing .mm-feature-card:hover::before {
+  opacity: 1;
+}
 
-/* =========================================================
-   CARD ICON
-========================================================= */
-
-.mm-account-card-icon {
-
-  width: 56px;
-  height: 56px;
-
-  flex-shrink: 0;
+.mm-landing .mm-feature-icon {
+  width: 48px;
+  height: 48px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
-  border-radius: 15px;
+  margin-bottom: 25px;
 
-  background: linear-gradient(
-    135deg,
-    #d4148e,
-    #a91ed0
-  );
+  border-radius: 12px;
 
-  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(218, 22, 141, 0.1),
+      rgba(166, 38, 219, 0.12)
+    );
 
-  font-size: 20px;
-
-  font-weight: 800;
-
-  box-shadow:
-    0 10px 22px rgba(212, 20, 142, 0.20);
-}
-
-
-/* =========================================================
-   CARD CONTENT
-========================================================= */
-
-.mm-card-label {
-
-  display: block;
-
-  margin-bottom: 7px;
-
-  color: #d4148e;
-
-  font-size: 10px;
-
-  font-weight: 800;
-
-  letter-spacing: 1.8px;
-}
-
-
-.mm-account-card h2 {
-
-  margin: 0 0 8px;
-
-  color: #26192f;
+  color: #d1178c;
 
   font-size: 21px;
-
-  line-height: 1.2;
 }
 
+.mm-landing .mm-feature-card h3 {
+  margin:
+    0
+    0
+    13px;
 
-.mm-account-card p {
+  color: #241d2c;
 
+  font-size: 18px;
+}
+
+.mm-landing .mm-feature-card p {
   margin: 0;
 
-  color: #817583;
-
-  font-size: 14px;
-
-  line-height: 1.6;
-}
-
-
-/* =========================================================
-   OPEN GRAPHS BUTTON
-========================================================= */
-
-.mm-card-button {
-
-  display: inline-flex;
-
-  margin-top: 16px;
-
-  color: #d4148e;
-
-  text-decoration: none;
+  color: #817985;
 
   font-size: 13px;
 
-  font-weight: 750;
-
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
+  line-height: 1.7;
 }
 
+.mm-landing .mm-feature-number {
+  position: absolute;
 
-.mm-card-button:hover {
+  right: 24px;
+  bottom: 20px;
 
-  color: #a91ed0;
-
-  transform: translateX(4px);
-}
-
-
-/* =========================================================
-   HISTORY
-========================================================= */
-
-.mm-history {
-
-  padding: 32px;
-
-  background:
-    rgba(255, 255, 255, 0.92);
-
-  border: 1px solid #f0ddec;
-
-  border-radius: 20px;
-
-  box-shadow:
-    0 15px 45px rgba(91, 36, 92, 0.06);
-}
-
-
-.mm-history-header {
-
-  display: flex;
-
-  align-items: center;
-  justify-content: space-between;
-
-  padding-bottom: 22px;
-
-  border-bottom: 1px solid #f1e6f1;
-}
-
-
-.mm-history-header h2 {
-
-  margin: 5px 0 0;
-
-  color: #24172d;
-
-  font-size: 25px;
-}
-
-
-.mm-history-status {
-
-  padding: 8px 13px;
-
-  border-radius: 20px;
-
-  background: #fdf0f8;
-
-  color: #d4148e;
+  color: #d9cedb;
 
   font-size: 12px;
-
-  font-weight: 700;
+  font-weight: 800;
 }
 
 
 /* =========================================================
-   HISTORY ITEMS
-========================================================= */
+   PLATFORM SECTION
+   ========================================================= */
 
-.mm-history-item {
+.mm-landing .mm-platform {
+  min-height: 650px;
 
   display: grid;
 
   grid-template-columns:
-    42px 1fr auto;
+    1fr
+    1fr;
 
   align-items: center;
 
-  gap: 16px;
+  gap: 80px;
 
-  padding: 22px 0;
+  padding:
+    100px
+    7%;
 
-  border-bottom: 1px solid #f4edf4;
-}
-
-
-.mm-history-item:last-child {
-  border-bottom: none;
-}
-
-
-.mm-history-icon {
-
-  width: 38px;
-  height: 38px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 11px;
-
-  background: #fceaf7;
-
-  color: #d4148e;
-
-  font-weight: 800;
-}
-
-
-.mm-history-item strong {
-
-  color: #2b1b34;
-
-  font-size: 14px;
-}
-
-
-.mm-history-item p {
-
-  margin: 4px 0 0;
-
-  color: #877b89;
-
-  font-size: 13px;
-}
-
-
-.mm-history-item > span {
-
-  color: #9b8e9d;
-
-  font-size: 12px;
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(232, 72, 169, 0.09),
+      transparent 32%
+    ),
+    #ffffff;
 }
 
 
 /* =========================================================
-   RESPONSIVE
-========================================================= */
+   PLATFORM VISUAL
+   ========================================================= */
 
-@media (max-width: 850px) {
+.mm-landing .mm-platform-visual {
+  display: flex;
+  justify-content: center;
+}
 
-  .mm-account-page .mm-navbar {
+.mm-landing .mm-platform-card {
+  width: min(100%, 560px);
+  height: 400px;
 
-    padding: 0 5%;
+  padding: 20px;
 
-  }
+  border-radius: 20px;
 
+  background:
+    linear-gradient(
+      145deg,
+      #fffaff,
+      #fdf3ff
+    );
 
-  .mm-account-main {
+  border: 1px solid #ecddea;
 
-    padding-top: 50px;
+  box-shadow:
+    0 30px 65px rgba(91, 43, 101, 0.1);
+}
 
-  }
+.mm-landing .mm-platform-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 
+  color: #6e6571;
 
-  .mm-account-grid {
+  font-size: 12px;
+  font-weight: 700;
+}
 
-    grid-template-columns: 1fr;
+.mm-landing .mm-platform-header span {
+  width: 7px;
+  height: 7px;
 
-  }
+  border-radius: 50%;
 
+  background: #d61990;
 }
 
 
-@media (max-width: 600px) {
+/* =========================================================
+   MINI NETWORK
+   ========================================================= */
 
-  .mm-account-page .mm-navbar {
+.mm-landing .mm-mini-network {
+  position: relative;
 
+  width: 100%;
+  height: 330px;
+
+  margin-top: 10px;
+}
+
+.mm-landing .mini-center {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  width: 80px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d9188d,
+      #a92add
+    );
+
+  color: #ffffff;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  box-shadow:
+    0 12px 30px rgba(205, 22, 142, 0.25);
+
+  z-index: 5;
+}
+
+.mm-landing .mini-node {
+  position: absolute;
+
+  min-width: 82px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 12px;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  border: 1px solid #eaddea;
+
+  color: #514957;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  box-shadow:
+    0 10px 22px rgba(82, 43, 90, 0.08);
+
+  z-index: 5;
+}
+
+.mm-landing .mini-one {
+  left: 10%;
+  top: 18%;
+}
+
+.mm-landing .mini-two {
+  right: 10%;
+  top: 18%;
+}
+
+.mm-landing .mini-three {
+  left: 8%;
+  bottom: 18%;
+}
+
+.mm-landing .mini-four {
+  right: 7%;
+  bottom: 18%;
+}
+
+
+/* ---------- MINI LINES ---------- */
+
+.mm-landing .mini-line {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  height: 1px;
+
+  width: 160px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(210, 26, 144, 0.35),
+      rgba(210, 26, 144, 0.04)
+    );
+
+  transform-origin: left center;
+}
+
+.mm-landing .ml1 {
+  transform: rotate(-150deg);
+}
+
+.mm-landing .ml2 {
+  transform: rotate(-30deg);
+}
+
+.mm-landing .ml3 {
+  transform: rotate(150deg);
+}
+
+.mm-landing .ml4 {
+  transform: rotate(30deg);
+}
+
+
+/* =========================================================
+   PLATFORM CONTENT
+   ========================================================= */
+
+.mm-landing .mm-platform-content {
+  max-width: 560px;
+}
+
+.mm-landing .mm-platform-content h2 {
+  margin: 0;
+
+  color: #191322;
+
+  font-size: clamp(38px, 4vw, 56px);
+
+  line-height: 1.08;
+
+  letter-spacing: -2.5px;
+}
+
+.mm-landing .mm-platform-content h2 span {
+  color: #c91a91;
+}
+
+.mm-landing .mm-platform-content > p {
+  margin:
+    22px
+    0
+    28px;
+
+  color: #77707d;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   CHECK LIST
+   ========================================================= */
+
+.mm-landing .mm-check-list {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 15px;
+
+  margin-bottom: 30px;
+}
+
+.mm-landing .mm-check-list div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #504755;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mm-landing .mm-check-list span {
+  width: 22px;
+  height: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(211, 23, 143, 0.1);
+
+  color: #d1178c;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   OUTLINE BUTTON
+   ========================================================= */
+
+.mm-landing .mm-outline-button {
+  min-height: 50px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding:
+    0
+    24px;
+
+  border:
+    1px solid #d41b90;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #c9178b;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.mm-landing .mm-outline-button:hover {
+  background:
+    linear-gradient(
+      90deg,
+      #d9168c,
+      #b126d8
+    );
+
+  color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+
+.mm-landing .mm-final-cta {
+  position: relative;
+
+  min-height: 480px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 80px 7%;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff1fa,
+      #faf0ff
+    );
+}
+
+.mm-landing .mm-cta-glow {
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(214, 25, 143, 0.14),
+      transparent 65%
+    );
+
+  filter: blur(10px);
+}
+
+.mm-landing .mm-cta-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 780px;
+
+  text-align: center;
+}
+
+.mm-landing .mm-cta-content .mm-eyebrow {
+  justify-content: center;
+}
+
+.mm-landing .mm-cta-content h2 {
+  margin: 0;
+
+  color: #1b1425;
+
+  font-size: clamp(40px, 5vw, 62px);
+
+  line-height: 1.06;
+
+  letter-spacing: -3px;
+}
+
+.mm-landing .mm-cta-content h2 span {
+  background:
+    linear-gradient(
+      90deg,
+      #d9168c,
+      #a92cde
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+.mm-landing .mm-cta-content p {
+  max-width: 560px;
+
+  margin:
+    22px
+    auto
+    30px;
+
+  color: #776e7d;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+.mm-landing .mm-cta-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.mm-landing .mm-cta-buttons .mm-main-button {
+  width: auto;
+
+  min-width: 230px;
+}
+
+.mm-landing .mm-cta-buttons .mm-outline-button {
+  min-width: 110px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.mm-landing .mm-footer {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding:
+    28px
+    7%;
+
+  background: #ffffff;
+
+  border-top:
+    1px solid #eee7ef;
+}
+
+.mm-landing .mm-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mm-landing .mm-footer-brand .mm-logo {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  font-size: 18px;
+}
+
+.mm-landing .mm-footer-brand > div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-landing .mm-footer-brand strong {
+  color: #27202f;
+
+  font-size: 15px;
+}
+
+.mm-landing .mm-footer-brand span {
+  margin-top: 3px;
+
+  color: #a49ba7;
+
+  font-size: 9px;
+}
+
+.mm-landing .mm-footer-links {
+  display: flex;
+  gap: 28px;
+}
+
+.mm-landing .mm-footer-links a {
+  color: #77707b;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.mm-landing .mm-footer-links a:hover {
+  color: #d0178c;
+}
+
+.mm-landing .mm-footer-copy {
+  color: #a19aa4;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .mm-landing .mm-navbar {
+    padding: 0 4%;
+  }
+
+  .mm-landing .mm-nav {
+    gap: 24px;
+    margin-right: 25px;
+  }
+
+  .mm-landing .mm-hero {
+    grid-template-columns: 1fr;
+
+    padding:
+      70px
+      6%
+      80px;
+
+    text-align: center;
+  }
+
+  .mm-landing .mm-hero-left {
+    max-width: 720px;
+
+    margin: 0 auto;
+  }
+
+  .mm-landing .mm-eyebrow {
+    justify-content: center;
+  }
+
+  .mm-landing .mm-hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mm-landing .mm-signup-box {
+    margin: 0 auto;
+
+    text-align: left;
+  }
+
+  .mm-landing .mm-hero-right {
+    min-height: 500px;
+  }
+
+  .mm-landing .mm-feature-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .mm-landing .mm-platform {
+    grid-template-columns: 1fr;
+
+    gap: 60px;
+  }
+
+  .mm-landing .mm-platform-content {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    text-align: center;
+  }
+
+  .mm-landing .mm-platform-content .mm-eyebrow {
+    justify-content: center;
+  }
+
+  .mm-landing .mm-check-list {
+    max-width: 500px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .mm-landing .mm-navbar {
     height: 70px;
 
+    padding:
+      0
+      18px;
   }
 
-
-  .mm-account-page .mm-brand-text {
-
+  .mm-landing .mm-nav {
     display: none;
+  }
 
+  .mm-landing .mm-nav-actions {
+    gap: 12px;
+  }
+
+  .mm-landing .mm-signin {
+    font-size: 12px;
+  }
+
+  .mm-landing .mm-get-started {
+    min-width: 92px;
+    height: 38px;
+
+    padding: 0 12px;
+
+    font-size: 11px;
+  }
+
+  .mm-landing .mm-brand-text strong {
+    font-size: 16px;
+  }
+
+  .mm-landing .mm-brand-text span {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .mm-landing .mm-logo {
+    width: 38px;
+    height: 38px;
   }
 
 
-  .mm-account-page .mm-nav-actions {
+  /* HERO */
 
-    gap: 10px;
+  .mm-landing .mm-hero {
+    min-height: auto;
 
+    padding:
+      65px
+      20px
+      70px;
+
+    gap: 55px;
+  }
+
+  .mm-landing .mm-hero h1 {
+    font-size: 48px;
+
+    letter-spacing: -2.5px;
+  }
+
+  .mm-landing .mm-hero-description {
+    font-size: 14px;
+
+    line-height: 1.7;
   }
 
 
-  .mm-account-graphs-link {
+  /* GRAPH */
 
+  .mm-landing .mm-hero-right {
+    min-height: 350px;
+  }
+
+  .mm-landing .mm-graph-window {
+    height: 330px;
+
+    border-radius: 14px;
+  }
+
+  .mm-landing .mm-node-ai,
+  .mm-landing .mm-node-data,
+  .mm-landing .mm-node-iot,
+  .mm-landing .mm-node-research {
+    width: 80px;
+    height: 50px;
+  }
+
+  .mm-landing .mm-node small {
+    font-size: 7px;
+  }
+
+  .mm-landing .mm-center {
+    width: 110px;
+    height: 95px;
+  }
+
+  .mm-landing .mm-node-icon {
+    width: 30px;
+    height: 30px;
+
+    font-size: 16px;
+  }
+
+  .mm-landing .mm-center strong {
+    font-size: 10px;
+  }
+
+  .mm-landing .mm-floating-card,
+  .mm-landing .mm-floating-badge {
     display: none;
-
   }
 
 
-  .mm-logout-button {
+  /* TRUST */
 
-    height: 40px;
-
-    padding: 0 15px;
-
-    font-size: 13px;
-
+  .mm-landing .mm-trust {
+    padding:
+      35px
+      20px;
   }
 
-
-  .mm-account-main {
-
-    width: 90%;
-
-    padding-top: 40px;
-
-  }
-
-
-  .mm-account-main > h1 {
-
-    font-size: 43px;
-
-    letter-spacing: -1.5px;
-
-  }
-
-
-  .mm-account-description {
-
-    font-size: 15px;
-
-  }
-
-
-  .mm-account-card {
-
-    padding: 23px;
-
-  }
-
-
-  .mm-history {
-
-    padding: 22px;
-
-  }
-
-
-  .mm-history-item {
+  .mm-landing .mm-trust-items {
+    display: grid;
 
     grid-template-columns:
-      38px 1fr;
+      repeat(2, 1fr);
 
+    gap: 18px;
+
+    text-align: center;
   }
 
 
-  .mm-history-item > span {
+  /* FEATURES */
 
-    grid-column: 2;
-
+  .mm-landing .mm-features {
+    padding:
+      75px
+      20px
+      80px;
   }
 
+  .mm-landing .mm-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mm-landing .mm-section-heading h2 {
+    font-size: 38px;
+  }
+
+
+  /* PLATFORM */
+
+  .mm-landing .mm-platform {
+    padding:
+      75px
+      20px
+      80px;
+  }
+
+  .mm-landing .mm-platform-card {
+    height: 330px;
+  }
+
+  .mm-landing .mm-mini-network {
+    height: 270px;
+  }
+
+  .mm-landing .mm-platform-content h2 {
+    font-size: 40px;
+  }
+
+  .mm-landing .mm-check-list {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* CTA */
+
+  .mm-landing .mm-final-cta {
+    padding:
+      75px
+      20px;
+  }
+
+  .mm-landing .mm-cta-content h2 {
+    font-size: 42px;
+  }
+
+  .mm-landing .mm-cta-buttons {
+    flex-direction: column;
+  }
+
+  .mm-landing .mm-cta-buttons .mm-main-button {
+    width: 100%;
+  }
+
+  .mm-landing .mm-cta-buttons .mm-outline-button {
+    width: 100%;
+  }
+
+
+  /* FOOTER */
+
+  .mm-landing .mm-footer {
+    flex-direction: column;
+
+    gap: 22px;
+
+    text-align: center;
+  }
+
+  .mm-landing .mm-footer-links {
+    order: 2;
+  }
+
+  .mm-landing .mm-footer-copy {
+    order: 3;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .mm-landing .mm-hero h1 {
+    font-size: 41px;
+  }
+
+  .mm-landing .mm-section-heading h2 {
+    font-size: 34px;
+  }
+
+  .mm-landing .mm-platform-content h2 {
+    font-size: 35px;
+  }
+
+  .mm-landing .mm-cta-content h2 {
+    font-size: 36px;
+  }
+
+  .mm-landing .mm-trust-items {
+    grid-template-columns: 1fr;
+  }
 }
