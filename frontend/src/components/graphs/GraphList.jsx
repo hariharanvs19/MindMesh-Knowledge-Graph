@@ -611,7 +611,7 @@ export default function GraphList() {
                 resetMesh();
               }}
             >
-              Delete KnowledgeGraph
+              KnowledgeGraph deleted successfully.
             </button>
           )}
 
