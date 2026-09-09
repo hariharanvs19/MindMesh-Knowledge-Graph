@@ -1,519 +1,765 @@
+import React from "react";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Link,
+  useNavigate
+} from "react-router-dom";
+
+import { Provider } from "react-redux";
+import store from "./store";
+
+import Login from "./components/Login";
+import Register from "./components/Register";
+import GraphList from "./components/graphs/GraphList";
+
+import "./App.css";
+
+
 /* =========================================================
-   ACCOUNT PAGE
+   LANDING PAGE
 ========================================================= */
 
-function Account() {
-
-  const navigate = useNavigate();
-
-  const username =
-    localStorage.getItem("username") || "User";
-
-  const role =
-    localStorage.getItem("role") || "VIEW_ANALYST";
-
-  const email =
-    localStorage.getItem("email") || "Not available";
-
-
-  const handleLogout = () => {
-
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("username");
-    localStorage.removeItem("role");
-    localStorage.removeItem("email");
-    localStorage.removeItem("userId");
-
-    navigate("/login");
-  };
-
-
-  const formattedRole = role
-    .replace(/_/g, " ")
-    .toLowerCase()
-    .replace(/\b\w/g, (letter) =>
-      letter.toUpperCase()
-    );
-
-
+function LandingPage() {
   return (
+    <div className="mm-landing">
 
-    <div className="mm-account-page">
+      {/* HEADER */}
+      <header className="mm-navbar">
 
-      {/* =================================================
-          NAVBAR
-      ================================================= */}
-
-      <header className="mm-account-navbar">
-
-        <Link
-          to="/"
-          className="mm-brand"
-        >
+        <Link to="/" className="mm-brand">
 
           <div className="mm-logo">
             M
           </div>
 
           <div className="mm-brand-text">
-
-            <strong>
-              MindMesh
-            </strong>
-
-            <span>
-              KNOWLEDGEGRAPH
-            </span>
-
+            <strong>MindMesh</strong>
+            <span>KNOWLEDGEGRAPH</span>
           </div>
 
         </Link>
 
 
-        <div className="mm-account-nav-actions">
+        <nav className="mm-nav">
+
+          <a href="#features">
+            Features
+          </a>
+
+          <a href="#platform">
+            Platform
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+        </nav>
+
+
+        <div className="mm-nav-actions">
 
           <Link
-            to="/graphs"
-            className="mm-account-graph-link"
+            to="/login"
+            className="mm-signin"
           >
-            Knowledge Graphs
+            Sign in
           </Link>
 
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="mm-account-logout"
+          <Link
+            to="/register"
+            className="mm-get-started"
           >
-            Sign out
-          </button>
+            Get started
+          </Link>
 
         </div>
 
       </header>
 
 
+      {/* HERO */}
+      <section className="mm-hero">
 
-      {/* =================================================
-          MAIN
-      ================================================= */}
+        <div className="mm-hero-left">
 
-      <main className="mm-account-main">
-
-
-        {/* =================================================
-            WELCOME
-        ================================================= */}
-
-        <section className="mm-account-hero">
-
-          <div className="mm-account-eyebrow">
+          <div className="mm-eyebrow">
 
             <span></span>
 
-            YOUR KNOWLEDGE WORKSPACE
+            INTELLIGENT KNOWLEDGE PLATFORM
 
           </div>
 
 
           <h1>
 
-            Welcome back,
+            Connect ideas.
 
             <br />
 
             <span>
-              {username}
+              Build knowledge.
             </span>
+
+            <br />
+
+            Discover more.
 
           </h1>
 
 
-          <p className="mm-account-description">
+          <p className="mm-hero-description">
 
-            Manage your MindMesh knowledge workspace,
-            explore your activity and continue building
-            connected knowledge.
+            MindMesh KnowledgeGraph helps you transform
+            scattered information into connected knowledge.
+            Create, organize and explore meaningful
+            relationships between ideas, concepts and data.
 
           </p>
 
-        </section>
 
+          <div className="mm-signup-box">
 
+            <label>
+              Work email
+            </label>
 
-        {/* =================================================
-            DASHBOARD CARDS
-        ================================================= */}
-
-        <section className="mm-account-grid">
-
-
-          {/* PROFILE CARD */}
-
-          <div className="mm-account-card">
-
-            <div className="mm-account-card-top">
-
-              <div className="mm-account-card-icon">
-                M
-              </div>
-
-              <span className="mm-card-number">
-                01
-              </span>
-
-            </div>
-
-
-            <div className="mm-card-label">
-              ACCOUNT
-            </div>
-
-
-            <h2>
-              {username}
-            </h2>
-
+            <input
+              type="email"
+              placeholder="you@company.com"
+            />
 
             <p>
-              {email}
-            </p>
-
-
-            <div className="mm-card-line"></div>
-
-
-            <div className="mm-card-status">
-
-              <span className="mm-status-dot"></span>
-
-              Account active
-
-            </div>
-
-          </div>
-
-
-
-          {/* ROLE CARD */}
-
-          <div className="mm-account-card">
-
-            <div className="mm-account-card-top">
-
-              <div className="mm-account-card-icon">
-                ◈
-              </div>
-
-              <span className="mm-card-number">
-                02
-              </span>
-
-            </div>
-
-
-            <div className="mm-card-label">
-              DOMAIN ROLE
-            </div>
-
-
-            <h2>
-              {formattedRole}
-            </h2>
-
-
-            <p>
-              Your current MindMesh access role.
-            </p>
-
-
-            <div className="mm-card-line"></div>
-
-
-            <div className="mm-role-badge">
-              Role based access
-            </div>
-
-          </div>
-
-
-
-          {/* KNOWLEDGE GRAPH CARD */}
-
-          <div className="mm-account-card mm-account-card-highlight">
-
-            <div className="mm-account-card-top">
-
-              <div className="mm-account-card-icon">
-                ⬡
-              </div>
-
-              <span className="mm-card-number">
-                03
-              </span>
-
-            </div>
-
-
-            <div className="mm-card-label">
-              KNOWLEDGE
-            </div>
-
-
-            <h2>
-              Knowledge Graphs
-            </h2>
-
-
-            <p>
-              Create, explore and manage your
-              connected knowledge.
+              Start building your knowledge network today.
             </p>
 
 
             <Link
-              to="/graphs"
-              className="mm-card-button"
+              to="/register"
+              className="mm-main-button"
             >
-              Open graphs
-              <span>→</span>
-            </Link>
 
-          </div>
-
-
-
-          {/* ACTIVITY CARD */}
-
-          <div className="mm-account-card">
-
-            <div className="mm-account-card-top">
-
-              <div className="mm-account-card-icon">
-                ◎
-              </div>
-
-              <span className="mm-card-number">
-                04
-              </span>
-
-            </div>
-
-
-            <div className="mm-card-label">
-              ACTIVITY
-            </div>
-
-
-            <h2>
-              Recent History
-            </h2>
-
-
-            <p>
-              View your recent MindMesh
-              workspace activity.
-            </p>
-
-
-            <div className="mm-card-line"></div>
-
-
-            <div className="mm-activity-indicator">
+              Create your MindMesh
 
               <span>
-                ●
+                →
               </span>
 
-              Workspace ready
+            </Link>
+
+
+            <div className="mm-login-text">
+
+              Already have an account?
+
+              <Link to="/login">
+                Sign in
+              </Link>
 
             </div>
 
           </div>
 
-
-        </section>
-
+        </div>
 
 
-        {/* =================================================
-            HISTORY SECTION
-        ================================================= */}
+        {/* HERO GRAPH */}
+        <div className="mm-hero-right">
 
-        <section className="mm-history">
+          <div className="mm-graph-window">
 
+            <div className="mm-window-top">
 
-          <div className="mm-history-header">
+              <div className="mm-window-dots">
 
-            <div>
+                <i></i>
+                <i></i>
+                <i></i>
 
-              <div className="mm-card-label">
-                KNOWLEDGE ACTIVITY
               </div>
 
-              <h2>
-                Your History
-              </h2>
+              <span>
+                MindMesh KnowledgeGraph
+              </span>
 
             </div>
 
 
-            <div className="mm-history-status">
+            <div className="mm-graph-area">
 
-              <span></span>
+              <div className="mm-connection c1"></div>
+              <div className="mm-connection c2"></div>
+              <div className="mm-connection c3"></div>
+              <div className="mm-connection c4"></div>
+              <div className="mm-connection c5"></div>
+              <div className="mm-connection c6"></div>
 
-              Active
+
+              {/* CENTER NODE */}
+              <div className="mm-node mm-center">
+
+                <div className="mm-node-icon">
+                  M
+                </div>
+
+                <strong>
+                  MindMesh
+                </strong>
+
+                <small>
+                  Knowledge
+                </small>
+
+              </div>
+
+
+              {/* AI */}
+              <div className="mm-node mm-node-ai">
+
+                <b>
+                  AI
+                </b>
+
+                <small>
+                  Intelligence
+                </small>
+
+              </div>
+
+
+              {/* DATA */}
+              <div className="mm-node mm-node-data">
+
+                <b>
+                  DATA
+                </b>
+
+                <small>
+                  Information
+                </small>
+
+              </div>
+
+
+              {/* IOT */}
+              <div className="mm-node mm-node-iot">
+
+                <b>
+                  IoT
+                </b>
+
+                <small>
+                  Connected
+                </small>
+
+              </div>
+
+
+              {/* RESEARCH */}
+              <div className="mm-node mm-node-research">
+
+                <b>
+                  RESEARCH
+                </b>
+
+                <small>
+                  Knowledge
+                </small>
+
+              </div>
+
+
+              {/* CONCEPT */}
+              <div className="mm-node mm-node-concept">
+
+                <b>
+                  CONCEPT
+                </b>
+
+                <small>
+                  Relationship
+                </small>
+
+              </div>
+
+
+              <div className="mm-floating-card card-ai">
+
+                <span>
+                  ✦
+                </span>
+
+                Intelligent
+
+              </div>
+
+
+              <div className="mm-floating-card card-connect">
+
+                <span>
+                  ◈
+                </span>
+
+                Connected
+
+              </div>
 
             </div>
 
           </div>
 
 
+          <div className="mm-floating-badge badge-top">
 
-          {/* HISTORY ITEM 1 */}
-
-          <div className="mm-history-item">
-
-            <div className="mm-history-icon">
-              ✓
-            </div>
-
-
-            <div className="mm-history-content">
-
-              <strong>
-                Successful login
-              </strong>
-
-              <p>
-                You successfully signed in to MindMesh.
-              </p>
-
-            </div>
-
-
-            <span className="mm-history-time">
-              Just now
+            <span>
+              ●
             </span>
 
+            Knowledge connected
+
           </div>
 
 
+          <div className="mm-floating-badge badge-bottom">
 
-          {/* HISTORY ITEM 2 */}
+            <span>
+              ✓
+            </span>
 
-          <div className="mm-history-item">
+            100% organized
 
-            <div className="mm-history-icon">
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* TRUST */}
+      <section className="mm-trust">
+
+        <span>
+          BUILT FOR PEOPLE WHO WORK WITH KNOWLEDGE
+        </span>
+
+
+        <div className="mm-trust-items">
+
+          <div>
+            <b>Research</b>
+          </div>
+
+          <div>
+            <b>Engineering</b>
+          </div>
+
+          <div>
+            <b>Education</b>
+          </div>
+
+          <div>
+            <b>Innovation</b>
+          </div>
+
+          <div>
+            <b>Teams</b>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* FEATURES */}
+      <section
+        id="features"
+        className="mm-features"
+      >
+
+        <div className="mm-section-heading">
+
+          <div className="mm-eyebrow">
+
+            <span></span>
+
+            POWERFUL BY DESIGN
+
+          </div>
+
+
+          <h2>
+
+            Everything your knowledge
+
+            <br />
+
+            <span>
+              needs to stay connected.
+            </span>
+
+          </h2>
+
+
+          <p>
+
+            One workspace for creating, organizing and
+            exploring your knowledge ecosystem.
+
+          </p>
+
+        </div>
+
+
+        <div className="mm-feature-grid">
+
+
+          {/* FEATURE 1 */}
+          <div className="mm-feature-card">
+
+            <div className="mm-feature-icon">
               ◈
             </div>
 
+            <h3>
+              Knowledge Graphs
+            </h3>
 
-            <div className="mm-history-content">
+            <p>
 
-              <strong>
-                Knowledge workspace
-              </strong>
+              Create visual knowledge structures that
+              connect concepts, ideas and information.
 
-              <p>
-                Your knowledge workspace is ready.
-              </p>
+            </p>
 
-            </div>
-
-
-            <span className="mm-history-time">
-              Today
+            <span className="mm-feature-number">
+              01
             </span>
 
           </div>
 
 
+          {/* FEATURE 2 */}
+          <div className="mm-feature-card">
 
-          {/* HISTORY ITEM 3 */}
+            <div className="mm-feature-icon">
+              ⬡
+            </div>
 
-          <div className="mm-history-item">
+            <h3>
+              Connected Concepts
+            </h3>
 
-            <div className="mm-history-icon">
+            <p>
+
+              Build relationships between concepts and
+              reveal how your knowledge fits together.
+
+            </p>
+
+            <span className="mm-feature-number">
+              02
+            </span>
+
+          </div>
+
+
+          {/* FEATURE 3 */}
+          <div className="mm-feature-card">
+
+            <div className="mm-feature-icon">
+              ◎
+            </div>
+
+            <h3>
+              Collaboration
+            </h3>
+
+            <p>
+
+              Work with your team to build and expand
+              shared knowledge.
+
+            </p>
+
+            <span className="mm-feature-number">
+              03
+            </span>
+
+          </div>
+
+
+          {/* FEATURE 4 */}
+          <div className="mm-feature-card">
+
+            <div className="mm-feature-icon">
               ✦
             </div>
 
+            <h3>
+              Intelligent Discovery
+            </h3>
 
-            <div className="mm-history-content">
+            <p>
 
-              <strong>
-                MindMesh account
-              </strong>
+              Explore connections and discover meaningful
+              relationships hidden within your information.
 
-              <p>
-                Continue exploring connected knowledge.
-              </p>
+            </p>
 
-            </div>
-
-
-            <span className="mm-history-time">
-              Today
+            <span className="mm-feature-number">
+              04
             </span>
 
           </div>
 
+        </div>
 
-        </section>
+      </section>
 
 
+      {/* PLATFORM */}
+      <section
+        id="platform"
+        className="mm-platform"
+      >
 
-        {/* =================================================
-            BOTTOM CTA
-        ================================================= */}
+        <div className="mm-platform-visual">
 
-        <section className="mm-account-cta">
+          <div className="mm-platform-card">
 
-          <div>
+            <div className="mm-platform-header">
 
-            <div className="mm-card-label">
-              KEEP BUILDING
+              <span></span>
+
+              Knowledge Network
+
             </div>
 
-            <h2>
-              Turn your ideas into
-              <span> connected knowledge.</span>
-            </h2>
 
-            <p>
-              Start creating your first KnowledgeGraph
-              and connect the ideas that matter.
-            </p>
+            <div className="mm-mini-network">
+
+              <div className="mini-center">
+                M
+              </div>
+
+
+              <div className="mini-node mini-one">
+                AI
+              </div>
+
+
+              <div className="mini-node mini-two">
+                DATA
+              </div>
+
+
+              <div className="mini-node mini-three">
+                IoT
+              </div>
+
+
+              <div className="mini-node mini-four">
+                RESEARCH
+              </div>
+
+
+              <div className="mini-line ml1"></div>
+
+              <div className="mini-line ml2"></div>
+
+              <div className="mini-line ml3"></div>
+
+              <div className="mini-line ml4"></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div className="mm-platform-content">
+
+          <div className="mm-eyebrow">
+
+            <span></span>
+
+            ONE CONNECTED WORKSPACE
+
+          </div>
+
+
+          <h2>
+
+            Your knowledge is a
+
+            <span>
+              network.
+            </span>
+
+          </h2>
+
+
+          <p>
+
+            MindMesh gives you a structured environment
+            to organize your knowledge and visualize the
+            relationships between the things that matter.
+
+          </p>
+
+
+          <div className="mm-check-list">
+
+            <div>
+
+              <span>
+                ✓
+              </span>
+
+              Create KnowledgeGraphs
+
+            </div>
+
+
+            <div>
+
+              <span>
+                ✓
+              </span>
+
+              Organize concepts
+
+            </div>
+
+
+            <div>
+
+              <span>
+                ✓
+              </span>
+
+              Connect relationships
+
+            </div>
+
+
+            <div>
+
+              <span>
+                ✓
+              </span>
+
+              Collaborate with your team
+
+            </div>
 
           </div>
 
 
           <Link
-            to="/graphs"
-            className="mm-account-cta-button"
+            to="/register"
+            className="mm-outline-button"
           >
-            Explore Knowledge Graphs
-            <span>→</span>
+
+            Start building
+
+            <span>
+              →
+            </span>
+
           </Link>
 
-        </section>
+        </div>
+
+      </section>
 
 
-      </main>
+      {/* FINAL CTA */}
+      <section
+        id="about"
+        className="mm-final-cta"
+      >
+
+        <div className="mm-cta-glow"></div>
 
 
+        <div className="mm-cta-content">
 
-      {/* =================================================
-          FOOTER
-      ================================================= */}
+          <div className="mm-eyebrow">
 
-      <footer className="mm-account-footer">
+            <span></span>
+
+            START TODAY
+
+          </div>
+
+
+          <h2>
+
+            Turn information into
+
+            <br />
+
+            <span>
+              connected knowledge.
+            </span>
+
+          </h2>
+
+
+          <p>
+
+            Build your first MindMesh KnowledgeGraph
+            and start discovering connections.
+
+          </p>
+
+
+          <div className="mm-cta-buttons">
+
+            <Link
+              to="/register"
+              className="mm-main-button"
+            >
+
+              Create your MindMesh
+
+              <span>
+                →
+              </span>
+
+            </Link>
+
+
+            <Link
+              to="/login"
+              className="mm-outline-button"
+            >
+              Sign in
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* FOOTER */}
+      <footer className="mm-footer">
 
         <div className="mm-footer-brand">
 
           <div className="mm-logo">
             M
           </div>
+
 
           <div>
 
@@ -530,14 +776,505 @@ function Account() {
         </div>
 
 
-        <div className="mm-account-footer-copy">
-          © 2026 MindMesh. Connected knowledge workspace.
+        <div className="mm-footer-links">
+
+          <a href="#features">
+            Features
+          </a>
+
+          <a href="#platform">
+            Platform
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+        </div>
+
+
+        <div className="mm-footer-copy">
+
+          © 2026 MindMesh
+
         </div>
 
       </footer>
 
+    </div>
+  );
+}
+
+
+/* =========================================================
+   ACCOUNT PAGE
+========================================================= */
+
+function Account() {
+
+  const navigate = useNavigate();
+
+
+  const username =
+    localStorage.getItem("username") || "User";
+
+
+  const role =
+    localStorage.getItem("role") || "VIEW_ANALYST";
+
+
+  const email =
+    localStorage.getItem("email") || "Not available";
+
+
+  /* =====================================================
+     LOGOUT
+  ===================================================== */
+
+  const handleLogout = () => {
+
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("username");
+    localStorage.removeItem("role");
+    localStorage.removeItem("email");
+    localStorage.removeItem("userId");
+
+    navigate("/login");
+
+  };
+
+
+  return (
+
+    <div className="mm-account-page">
+
+
+      {/* HEADER */}
+      <header className="mm-navbar">
+
+        <Link
+          to="/"
+          className="mm-brand"
+        >
+
+          <div className="mm-logo">
+            M
+          </div>
+
+
+          <div className="mm-brand-text">
+
+            <strong>
+              MindMesh
+            </strong>
+
+            <span>
+              KNOWLEDGEGRAPH
+            </span>
+
+          </div>
+
+        </Link>
+
+
+        <div className="mm-nav-actions">
+
+          <Link
+            to="/graphs"
+            className="mm-signin"
+          >
+            Knowledge Graphs
+          </Link>
+
+
+          <button
+            onClick={handleLogout}
+            className="mm-get-started"
+          >
+            Sign out
+          </button>
+
+        </div>
+
+      </header>
+
+
+      {/* MAIN ACCOUNT CONTENT */}
+      <main className="mm-account-main">
+
+
+        <div className="mm-account-eyebrow">
+
+          <span></span>
+
+          YOUR KNOWLEDGE WORKSPACE
+
+        </div>
+
+
+        <h1>
+
+          Welcome back,
+
+          <br />
+
+          <span>
+            {username}
+          </span>
+
+        </h1>
+
+
+        <p className="mm-account-description">
+
+          Manage your MindMesh knowledge workspace,
+          explore your activity and continue building
+          connected knowledge.
+
+        </p>
+
+
+        <div className="mm-account-grid">
+
+
+          {/* PROFILE */}
+          <div className="mm-account-card">
+
+            <div className="mm-account-card-icon">
+              M
+            </div>
+
+
+            <div>
+
+              <span className="mm-card-label">
+                ACCOUNT
+              </span>
+
+
+              <h2>
+                {username}
+              </h2>
+
+
+              <p>
+                {email}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* ROLE */}
+          <div className="mm-account-card">
+
+            <div className="mm-account-card-icon">
+              ◈
+            </div>
+
+
+            <div>
+
+              <span className="mm-card-label">
+                DOMAIN ROLE
+              </span>
+
+
+              <h2>
+
+                {role
+                  .replaceAll("_", " ")
+                  .replace(/\b\w/g, (char) =>
+                    char.toUpperCase()
+                  )
+                }
+
+              </h2>
+
+
+              <p>
+                Your current MindMesh access role.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* KNOWLEDGE GRAPH */}
+          <div className="mm-account-card">
+
+            <div className="mm-account-card-icon">
+              ⬡
+            </div>
+
+
+            <div>
+
+              <span className="mm-card-label">
+                KNOWLEDGE
+              </span>
+
+
+              <h2>
+                Knowledge Graphs
+              </h2>
+
+
+              <p>
+                Create and manage connected knowledge.
+              </p>
+
+
+              <Link
+                to="/graphs"
+                className="mm-card-button"
+              >
+                Open graphs →
+              </Link>
+
+            </div>
+
+          </div>
+
+
+          {/* ACTIVITY */}
+          <div className="mm-account-card">
+
+            <div className="mm-account-card-icon">
+              ◎
+            </div>
+
+
+            <div>
+
+              <span className="mm-card-label">
+                ACTIVITY
+              </span>
+
+
+              <h2>
+                Recent History
+              </h2>
+
+
+              <p>
+
+                Your recent MindMesh activity will
+                appear here.
+
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* HISTORY */}
+        <section className="mm-history">
+
+
+          <div className="mm-history-header">
+
+            <div>
+
+              <span className="mm-card-label">
+                KNOWLEDGE ACTIVITY
+              </span>
+
+
+              <h2>
+                Your History
+              </h2>
+
+            </div>
+
+
+            <span className="mm-history-status">
+              ● Active
+            </span>
+
+          </div>
+
+
+          {/* HISTORY ITEM 1 */}
+          <div className="mm-history-item">
+
+            <div className="mm-history-icon">
+              ✓
+            </div>
+
+
+            <div>
+
+              <strong>
+                Successful login
+              </strong>
+
+
+              <p>
+
+                You successfully signed in to MindMesh.
+
+              </p>
+
+            </div>
+
+
+            <span>
+              Just now
+            </span>
+
+          </div>
+
+
+          {/* HISTORY ITEM 2 */}
+          <div className="mm-history-item">
+
+            <div className="mm-history-icon">
+              ◈
+            </div>
+
+
+            <div>
+
+              <strong>
+                Knowledge workspace
+              </strong>
+
+
+              <p>
+
+                Your knowledge workspace is ready.
+
+              </p>
+
+            </div>
+
+
+            <span>
+              Today
+            </span>
+
+          </div>
+
+
+          {/* HISTORY ITEM 3 */}
+          <div className="mm-history-item">
+
+            <div className="mm-history-icon">
+              ✦
+            </div>
+
+
+            <div>
+
+              <strong>
+                MindMesh account
+              </strong>
+
+
+              <p>
+
+                Continue exploring connected knowledge.
+
+              </p>
+
+            </div>
+
+
+            <span>
+              Today
+            </span>
+
+          </div>
+
+        </section>
+
+      </main>
 
     </div>
 
   );
 }
+
+
+/* =========================================================
+   APP ROUTER
+========================================================= */
+
+function App() {
+
+  return (
+
+    <Provider store={store}>
+
+      <BrowserRouter>
+
+        <Routes>
+
+
+          {/* LANDING PAGE */}
+          <Route
+            path="/"
+            element={<LandingPage />}
+          />
+
+
+          {/* LOGIN */}
+          <Route
+            path="/login"
+            element={<Login />}
+          />
+
+
+          {/* REGISTER */}
+          <Route
+            path="/register"
+            element={<Register />}
+          />
+
+
+          {/* ACCOUNT */}
+          <Route
+            path="/account"
+            element={<Account />}
+          />
+
+
+          {/* KNOWLEDGE GRAPHS */}
+          <Route
+            path="/graphs"
+            element={<GraphList />}
+          />
+
+
+          {/* UNKNOWN ROUTE */}
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to="/"
+                replace
+              />
+            }
+          />
+
+        </Routes>
+
+      </BrowserRouter>
+
+    </Provider>
+
+  );
+}
+
+
+/* =========================================================
+   DEFAULT EXPORT
+========================================================= */
+
+export default App;
