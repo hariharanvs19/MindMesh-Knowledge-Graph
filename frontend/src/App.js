@@ -23,31 +23,31 @@ function App() {
           element={<LandingPage />}
         />
 
-        {/* Login */}
+        {/* Login Page */}
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* Register */}
+        {/* Register Page */}
         <Route
           path="/register"
           element={<Register />}
         />
 
-        {/* Account */}
+        {/* Account Page */}
         <Route
           path="/account"
           element={<Account />}
         />
 
-        {/* Knowledge Graphs */}
+        {/* Knowledge Graph Page */}
         <Route
           path="/graphs"
           element={<GraphList />}
         />
 
-        {/* Invalid URL */}
+        {/* Redirect unknown URLs to Landing Page */}
         <Route
           path="*"
           element={<Navigate to="/" replace />}
