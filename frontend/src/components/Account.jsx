@@ -5,50 +5,114 @@ import "./Account.css";
 function Account() {
   const navigate = useNavigate();
 
-  const username = localStorage.getItem("username") || "MindMesh User";
-  const role = localStorage.getItem("role") || "VIEW_ANALYST";
+  /* =========================================================
+     GET LOGIN INFORMATION
+  ========================================================= */
+
+  const username =
+    localStorage.getItem("username") || "MindMesh User";
+
+  const role =
+    localStorage.getItem("role") || "VIEW_ANALYST";
+
+  const email =
+    localStorage.getItem("email") || "";
+
+  /* =========================================================
+     FORMAT ROLE
+  ========================================================= */
+
+  const formattedRole = role
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+
+  /* =========================================================
+     GET USER INITIAL
+  ========================================================= */
+
+  const userInitial =
+    username.charAt(0).toUpperCase();
+
+  /* =========================================================
+     LOGOUT
+  ========================================================= */
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    // Login page stores the JWT as "accessToken"
+    localStorage.removeItem("accessToken");
+
+    // Remove user information
     localStorage.removeItem("username");
     localStorage.removeItem("role");
     localStorage.removeItem("userId");
+    localStorage.removeItem("email");
 
-    navigate("/login");
+    // Redirect to login
+    navigate("/login", {
+      replace: true,
+    });
   };
 
   return (
     <div className="account-page">
 
-      {/* NAVBAR */}
+      {/* =====================================================
+          NAVBAR
+      ===================================================== */}
+
       <header className="account-navbar">
 
-        <Link to="/" className="account-brand">
+        {/* BRAND */}
+
+        <Link
+          to="/"
+          className="account-brand"
+        >
 
           <div className="account-logo">
             M
           </div>
 
           <div className="account-brand-text">
-            <strong>MindMesh</strong>
-            <span>KNOWLEDGEGRAPH</span>
+
+            <strong>
+              MindMesh
+            </strong>
+
+            <span>
+              KNOWLEDGEGRAPH
+            </span>
+
           </div>
 
         </Link>
 
+
+        {/* NAVIGATION */}
+
         <nav className="account-nav">
 
-          <Link to="/account" className="active">
+          <Link
+            to="/account"
+            className="active"
+          >
             Account
           </Link>
 
-          <Link to="/graphs">
+          <Link
+            to="/graphs"
+          >
             Knowledge Graphs
           </Link>
 
         </nav>
 
+
+        {/* LOGOUT */}
+
         <button
+          type="button"
           className="logout-button"
           onClick={handleLogout}
         >
@@ -58,24 +122,42 @@ function Account() {
       </header>
 
 
-      {/* MAIN CONTENT */}
+      {/* =====================================================
+          MAIN CONTENT
+      ===================================================== */}
+
       <main className="account-main">
 
-        {/* HEADER */}
+
+        {/* ===================================================
+            WELCOME SECTION
+        =================================================== */}
+
         <section className="account-welcome">
 
           <div>
 
             <div className="account-eyebrow">
+
               <span></span>
+
               YOUR KNOWLEDGE. CONNECTED.
+
             </div>
 
+
             <h1>
+
               Welcome back,
+
               <br />
-              <span>{username}</span>
+
+              <span>
+                {username}
+              </span>
+
             </h1>
+
 
             <p>
               Manage your MindMesh workspace and explore
@@ -84,53 +166,121 @@ function Account() {
 
           </div>
 
-          <div className="profile-circle">
-            {username.charAt(0).toUpperCase()}
+
+          {/* PROFILE INITIAL */}
+
+          <div
+            className="profile-circle"
+            title={email || username}
+          >
+            {userInitial}
           </div>
 
         </section>
 
 
-        {/* PROFILE CARD */}
+        {/* ===================================================
+            ACCOUNT + WORKSPACE
+        =================================================== */}
+
         <section className="account-grid">
+
+
+          {/* =================================================
+              MY ACCOUNT CARD
+          ================================================= */}
 
           <div className="profile-card">
 
             <div className="card-title">
+
               <div className="card-icon">
                 ◈
               </div>
 
               <div>
-                <h2>My Account</h2>
-                <p>Account information</p>
+
+                <h2>
+                  My Account
+                </h2>
+
+                <p>
+                  Account information
+                </p>
+
               </div>
+
             </div>
 
 
+            {/* PROFILE DETAILS */}
+
             <div className="profile-details">
 
-              <div className="detail-item">
-                <span>Username</span>
-                <strong>{username}</strong>
-              </div>
+
+              {/* USERNAME */}
 
               <div className="detail-item">
-                <span>Role</span>
+
+                <span>
+                  Username
+                </span>
+
                 <strong>
-                  {role
-                    .replaceAll("_", " ")
-                    .toLowerCase()
-                    .replace(/\b\w/g, char => char.toUpperCase())}
+                  {username}
                 </strong>
+
               </div>
 
+
+              {/* EMAIL */}
+
+              {email && (
+                <div className="detail-item">
+
+                  <span>
+                    Email
+                  </span>
+
+                  <strong>
+                    {email}
+                  </strong>
+
+                </div>
+              )}
+
+
+              {/* ROLE */}
+
               <div className="detail-item">
-                <span>Account status</span>
-                <strong className="status">
-                  <i></i>
-                  Active
+
+                <span>
+                  Role
+                </span>
+
+                <strong>
+                  {formattedRole}
                 </strong>
+
+              </div>
+
+
+              {/* STATUS */}
+
+              <div className="detail-item">
+
+                <span>
+                  Account status
+                </span>
+
+                <strong className="status">
+
+                  <i></i>
+
+                  Active
+
+                </strong>
+
               </div>
 
             </div>
@@ -138,7 +288,10 @@ function Account() {
           </div>
 
 
-          {/* QUICK ACTIONS */}
+          {/* =================================================
+              WORKSPACE CARD
+          ================================================= */}
+
           <div className="profile-card">
 
             <div className="card-title">
@@ -148,29 +301,58 @@ function Account() {
               </div>
 
               <div>
-                <h2>Workspace</h2>
-                <p>Continue your knowledge journey</p>
+
+                <h2>
+                  Workspace
+                </h2>
+
+                <p>
+                  Continue your knowledge journey
+                </p>
+
               </div>
 
             </div>
 
 
+            {/* WORKSPACE ACTIONS */}
+
             <div className="workspace-actions">
+
+
+              {/* EXPLORE */}
 
               <Link
                 to="/graphs"
                 className="workspace-button primary"
               >
-                Explore Knowledge Graphs
-                <span>→</span>
+
+                <span>
+                  Explore Knowledge Graphs
+                </span>
+
+                <span>
+                  →
+                </span>
+
               </Link>
+
+
+              {/* CREATE */}
 
               <Link
                 to="/graphs"
                 className="workspace-button secondary"
               >
-                Build a KnowledgeGraph
-                <span>+</span>
+
+                <span>
+                  Build a KnowledgeGraph
+                </span>
+
+                <span>
+                  +
+                </span>
+
               </Link>
 
             </div>
@@ -180,36 +362,58 @@ function Account() {
         </section>
 
 
-        {/* HISTORY */}
+        {/* ===================================================
+            ACTIVITY / HISTORY
+        =================================================== */}
+
         <section className="history-section">
+
+
+          {/* SECTION HEADING */}
 
           <div className="section-heading">
 
             <div>
+
               <div className="account-eyebrow">
+
                 <span></span>
+
                 ACTIVITY
+
               </div>
+
 
               <h2>
                 Your knowledge history.
               </h2>
 
+
               <p>
-                Keep track of your recent activity inside MindMesh.
+                Keep track of your recent activity inside
+                MindMesh.
               </p>
+
             </div>
 
           </div>
 
 
+          {/* HISTORY CARD */}
+
           <div className="history-card">
+
+
+            {/* =================================================
+                LOGIN ACTIVITY
+            ================================================= */}
 
             <div className="history-item">
 
               <div className="history-icon">
                 ✓
               </div>
+
 
               <div className="history-content">
 
@@ -223,6 +427,7 @@ function Account() {
 
               </div>
 
+
               <span className="history-time">
                 Just now
               </span>
@@ -230,11 +435,16 @@ function Account() {
             </div>
 
 
+            {/* =================================================
+                WORKSPACE ACTIVITY
+            ================================================= */}
+
             <div className="history-item">
 
               <div className="history-icon">
                 ◈
               </div>
+
 
               <div className="history-content">
 
@@ -248,6 +458,7 @@ function Account() {
 
               </div>
 
+
               <span className="history-time">
                 Today
               </span>
@@ -255,11 +466,16 @@ function Account() {
             </div>
 
 
+            {/* =================================================
+                ACCOUNT CREATED
+            ================================================= */}
+
             <div className="history-item">
 
               <div className="history-icon">
                 +
               </div>
+
 
               <div className="history-content">
 
@@ -273,6 +489,7 @@ function Account() {
 
               </div>
 
+
               <span className="history-time">
                 Recent
               </span>
@@ -284,30 +501,56 @@ function Account() {
         </section>
 
 
-        {/* BOTTOM CTA */}
+        {/* ===================================================
+            BOTTOM CTA
+        =================================================== */}
+
         <section className="account-cta">
+
+
+          {/* CTA TEXT */}
 
           <div>
 
             <div className="account-eyebrow">
+
               <span></span>
+
               KEEP EXPLORING
+
             </div>
 
+
             <h2>
+
               Turn information into
+
               <br />
-              <span>connected knowledge.</span>
+
+              <span>
+                connected knowledge.
+              </span>
+
             </h2>
 
           </div>
+
+
+          {/* CTA BUTTON */}
 
           <Link
             to="/graphs"
             className="cta-button"
           >
-            Open KnowledgeGraphs
-            <span>→</span>
+
+            <span>
+              Open KnowledgeGraphs
+            </span>
+
+            <span>
+              →
+            </span>
+
           </Link>
 
         </section>
@@ -315,8 +558,14 @@ function Account() {
       </main>
 
 
-      {/* FOOTER */}
+      {/* =====================================================
+          FOOTER
+      ===================================================== */}
+
       <footer className="account-footer">
+
+
+        {/* FOOTER BRAND */}
 
         <div className="account-footer-brand">
 
@@ -324,12 +573,23 @@ function Account() {
             M
           </div>
 
+
           <div>
-            <strong>MindMesh</strong>
-            <span>KnowledgeGraph</span>
+
+            <strong>
+              MindMesh
+            </strong>
+
+            <span>
+              KnowledgeGraph
+            </span>
+
           </div>
 
         </div>
+
+
+        {/* COPYRIGHT */}
 
         <span>
           © 2026 MindMesh
