@@ -65,20 +65,37 @@ function GraphList() {
   // ============================================================
   // USER ROLE
   // ============================================================
+  // T6:
+  // Accept role from multiple possible locations.
+  //
+  // Handles:
+  // ADMIN
+  // ROLE_ADMIN
+  // admin
+  // Admin
+  // RESEARCH_STRATEGIST
+  // Research Strategist
+  // RESEARCH-STRATEGIST
+  // ============================================================
 
-  const role =
-    user?.role ||
-    user?.domainRole ||
-    user?.domain_role ||
-    authState.role ||
-    authState.domainRole ||
-    authState.domain_role ||
-    "";
+  const roleValues = [
+    user?.role,
+    user?.domainRole,
+    user?.domain_role,
+    authState.role,
+    authState.domainRole,
+    authState.domain_role,
+  ];
 
-  const normalizedRole = String(role)
-    .trim()
-    .replace(/^ROLE_/i, "")
-    .toUpperCase();
+  const normalizedRoles = roleValues
+    .filter(Boolean)
+    .map((value) =>
+      String(value)
+        .trim()
+        .replace(/^ROLE_/i, "")
+        .replace(/[\s-]+/g, "_")
+        .toUpperCase()
+    );
 
   // ============================================================
   // T6
@@ -86,8 +103,8 @@ function GraphList() {
   // ============================================================
 
   const isPrivileged =
-    normalizedRole === "ADMIN" ||
-    normalizedRole === "RESEARCH_STRATEGIST";
+    normalizedRoles.includes("ADMIN") ||
+    normalizedRoles.includes("RESEARCH_STRATEGIST");
 
   // ============================================================
   // LOCAL STATE
@@ -182,9 +199,8 @@ function GraphList() {
           "KnowledgeGraph deleted successfully."
         );
 
-        // IMPORTANT:
-        // Immediately remove deleted item from the
-        // displayed page by refreshing the list.
+        // Immediately refresh the displayed page
+        // after deleting a graph.
         if (userId) {
           dispatch(
             fetchMyGraphs({
@@ -243,6 +259,8 @@ function GraphList() {
   // ============================================================
   // LOADING
   // ============================================================
+  // T6 BUTTON IS ALSO AVAILABLE DURING LOADING
+  // ============================================================
 
   if (
     loading &&
@@ -256,22 +274,45 @@ function GraphList() {
         <div className="graph-container">
 
           <div className="graph-page-header">
+
             <div>
               <div className="graph-eyebrow">
                 <span></span>
                 MINDMESH KNOWLEDGEGRAPH
               </div>
 
-              <h1>Mind Graphs</h1>
+              <h1>
+                Mind Graphs
+              </h1>
 
               <p>
                 Explore and manage your
                 connected knowledge.
               </p>
             </div>
+
+            {/* ==================================================
+                T6 — ADMIN / RESEARCH STRATEGIST
+            ================================================== */}
+
+            {isPrivileged && (
+              <button
+                type="button"
+                className="create-mesh-button"
+                onClick={() =>
+                  setShowForm(true)
+                }
+                data-testid="create-mesh-button"
+              >
+                <span>+</span>
+                Create New Mesh
+              </button>
+            )}
+
           </div>
 
           <div className="graph-loading">
+
             <div className="loading-spinner"></div>
 
             <h3>
@@ -282,6 +323,7 @@ function GraphList() {
               Please wait while we load your
               KnowledgeGraphs.
             </p>
+
           </div>
 
         </div>
@@ -312,7 +354,9 @@ function GraphList() {
                 MINDMESH KNOWLEDGEGRAPH
               </div>
 
-              <h1>Mind Graphs</h1>
+              <h1>
+                Mind Graphs
+              </h1>
 
               <p>
                 Explore and manage your
@@ -320,7 +364,10 @@ function GraphList() {
               </p>
             </div>
 
-            {/* T6 */}
+            {/* ==================================================
+                T6
+            ================================================== */}
+
             {isPrivileged && (
               <button
                 type="button"
@@ -328,6 +375,7 @@ function GraphList() {
                 onClick={() =>
                   setShowForm(true)
                 }
+                data-testid="create-mesh-button"
               >
                 <span>+</span>
                 Create New Mesh
@@ -404,7 +452,7 @@ function GraphList() {
 
           {/* ==================================================
               T6 — PRIVILEGED BUTTON
-              ================================================== */}
+          ================================================== */}
 
           {isPrivileged && (
             <button
@@ -432,7 +480,10 @@ function GraphList() {
             role="alert"
             data-testid="graph-feedback"
           >
-            <span>✓</span>
+
+            <span>
+              ✓
+            </span>
 
             {feedback}
 
@@ -445,6 +496,7 @@ function GraphList() {
             >
               ×
             </button>
+
           </div>
         )}
 
@@ -458,6 +510,7 @@ function GraphList() {
             <div className="form-section-header">
 
               <div>
+
                 <div className="graph-eyebrow">
                   <span></span>
                   BUILD YOUR KNOWLEDGE
@@ -471,6 +524,7 @@ function GraphList() {
                   Create a connected knowledge
                   mesh from your ideas.
                 </p>
+
               </div>
 
               <button
@@ -487,6 +541,7 @@ function GraphList() {
 
             <GraphForm
               onSuccess={() => {
+
                 setShowForm(false);
 
                 setFeedback(
@@ -494,6 +549,7 @@ function GraphList() {
                 );
 
                 if (userId) {
+
                   setPage(0);
 
                   dispatch(
@@ -503,7 +559,9 @@ function GraphList() {
                       size: 10,
                     })
                   );
+
                 }
+
               }}
 
               onCancel={() =>
@@ -523,7 +581,9 @@ function GraphList() {
 
             <div className="graph-search">
 
-              <span>⌕</span>
+              <span>
+                ⌕
+              </span>
 
               <input
                 type="search"
@@ -551,10 +611,12 @@ function GraphList() {
             </div>
 
             <div className="graph-count">
+
               {filteredGraphs.length} graph
               {filteredGraphs.length !== 1
                 ? "s"
                 : ""}
+
             </div>
 
           </div>
@@ -572,7 +634,10 @@ function GraphList() {
               data-testid="empty-graph-state"
             >
 
-              {/* Visual */}
+              {/* ==================================================
+                  VISUAL
+              ================================================== */}
+
               <div className="empty-visual">
 
                 <div className="empty-orbit orbit-a"></div>
@@ -597,7 +662,10 @@ function GraphList() {
 
               </div>
 
-              {/* Empty Content */}
+              {/* ==================================================
+                  EMPTY CONTENT
+              ================================================== */}
+
               <div className="empty-content">
 
                 <div className="card-label">
@@ -605,6 +673,7 @@ function GraphList() {
                 </div>
 
                 {/* T11 */}
+
                 <h2>
                   No KnowledgeGraphs yet
                 </h2>
@@ -618,6 +687,7 @@ function GraphList() {
                 </p>
 
                 {/* T25 */}
+
                 <button
                   type="button"
                   className="build-first-button"
@@ -626,9 +696,15 @@ function GraphList() {
                   }
                   data-testid="build-first-mesh"
                 >
-                  <span>✦</span>
+                  <span>
+                    ✦
+                  </span>
+
                   Build First Mesh
-                  <span>→</span>
+
+                  <span>
+                    →
+                  </span>
                 </button>
 
                 {!isPrivileged && (
@@ -677,6 +753,10 @@ function GraphList() {
                     className="graph-card"
                   >
 
+                    {/* ==================================================
+                        CARD HEADER
+                    ================================================== */}
+
                     <div className="graph-card-header">
 
                       <div className="graph-card-icon">
@@ -696,6 +776,10 @@ function GraphList() {
                       </span>
 
                     </div>
+
+                    {/* ==================================================
+                        CARD CONTENT
+                    ================================================== */}
 
                     <div className="graph-card-content">
 
@@ -725,6 +809,10 @@ function GraphList() {
 
                     </div>
 
+                    {/* ==================================================
+                        CARD FOOTER
+                    ================================================== */}
+
                     <div className="graph-card-footer">
 
                       <button
@@ -738,7 +826,11 @@ function GraphList() {
                         }
                       >
                         Open Graph
-                        <span>→</span>
+
+                        <span>
+                          →
+                        </span>
+
                       </button>
 
                       {isPrivileged && (
@@ -828,14 +920,19 @@ function GraphList() {
             </button>
 
             <div className="page-indicator">
+
               Page{" "}
+
               <strong>
                 {page + 1}
-              </strong>{" "}
-              of{" "}
+              </strong>
+
+              {" "}of{" "}
+
               <strong>
                 {totalPages}
               </strong>
+
             </div>
 
             <button
@@ -866,17 +963,21 @@ function GraphList() {
 
         {totalElements > 0 && (
           <div className="graph-total">
+
             <strong>
               {totalElements}
             </strong>{" "}
+
             KnowledgeGraph
             {totalElements !== 1
               ? "s"
               : ""}
+
           </div>
         )}
 
       </div>
+
     </section>
   );
 }
