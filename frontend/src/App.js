@@ -25,20 +25,17 @@ function LandingPage() {
   return (
     <div className="mm-landing">
 
-      {/* NAVBAR */}
+      {/* ================= NAVBAR ================= */}
+
       <header className="mm-navbar">
 
         <Link to="/" className="mm-brand">
-
-          <div className="mm-logo">
-            M
-          </div>
+          <div className="mm-logo">M</div>
 
           <div className="mm-brand-text">
             <strong>MindMesh</strong>
             <span>KNOWLEDGEGRAPH</span>
           </div>
-
         </Link>
 
         <nav className="mm-nav">
@@ -62,7 +59,8 @@ function LandingPage() {
       </header>
 
 
-      {/* HERO */}
+      {/* ================= HERO ================= */}
+
       <section className="mm-hero">
 
         <div className="mm-hero-left">
@@ -76,9 +74,7 @@ function LandingPage() {
             Connect ideas.
             <br />
 
-            <span>
-              Build knowledge.
-            </span>
+            <span>Build knowledge.</span>
 
             <br />
 
@@ -95,9 +91,7 @@ function LandingPage() {
 
           <div className="mm-signup-box">
 
-            <label>
-              Work email
-            </label>
+            <label>Work email</label>
 
             <input
               type="email"
@@ -118,6 +112,7 @@ function LandingPage() {
 
             <div className="mm-login-text">
               Already have an account?
+
               <Link to="/login">
                 Sign in
               </Link>
@@ -128,7 +123,8 @@ function LandingPage() {
         </div>
 
 
-        {/* HERO GRAPH */}
+        {/* ================= HERO GRAPH ================= */}
+
         <div className="mm-hero-right">
 
           <div className="mm-graph-window">
@@ -237,7 +233,8 @@ function LandingPage() {
       </section>
 
 
-      {/* TRUST */}
+      {/* ================= TRUST ================= */}
+
       <section className="mm-trust">
 
         <span>
@@ -271,7 +268,8 @@ function LandingPage() {
       </section>
 
 
-      {/* FEATURES */}
+      {/* ================= FEATURES ================= */}
+
       <section
         id="features"
         className="mm-features"
@@ -287,9 +285,7 @@ function LandingPage() {
           <h2>
             Everything your knowledge
             <br />
-            <span>
-              needs to stay connected.
-            </span>
+            <span>needs to stay connected.</span>
           </h2>
 
           <p>
@@ -394,7 +390,8 @@ function LandingPage() {
       </section>
 
 
-      {/* PLATFORM */}
+      {/* ================= PLATFORM ================= */}
+
       <section
         id="platform"
         className="mm-platform"
@@ -501,7 +498,8 @@ function LandingPage() {
       </section>
 
 
-      {/* FINAL CTA */}
+      {/* ================= FINAL CTA ================= */}
+
       <section
         id="about"
         className="mm-final-cta"
@@ -519,9 +517,7 @@ function LandingPage() {
           <h2>
             Turn information into
             <br />
-            <span>
-              connected knowledge.
-            </span>
+            <span>connected knowledge.</span>
           </h2>
 
           <p>
@@ -554,7 +550,8 @@ function LandingPage() {
       </section>
 
 
-      {/* FOOTER */}
+      {/* ================= FOOTER ================= */}
+
       <footer className="mm-footer">
 
         <div className="mm-footer-brand">
@@ -624,10 +621,6 @@ function Account() {
     localStorage.getItem("email") || "Not available";
 
 
-  /* =======================================================
-     LOGOUT
-  ======================================================= */
-
   const handleLogout = () => {
 
     localStorage.removeItem("accessToken");
@@ -644,9 +637,7 @@ function Account() {
 
     <div className="mm-account-page">
 
-      {/* ===================================================
-         ACCOUNT NAVBAR
-      =================================================== */}
+      {/* ================= ACCOUNT NAVBAR ================= */}
 
       <header className="mm-navbar">
 
@@ -678,28 +669,16 @@ function Account() {
 
           <Link
             to="/graphs"
-            className="mm-account-graphs-link"
+            className="mm-account-graphs-button"
           >
             Knowledge Graphs
           </Link>
 
-
-          {/* NEW PROFESSIONAL LOGOUT BUTTON */}
-
           <button
-            type="button"
             onClick={handleLogout}
-            className="mm-logout-button"
+            className="mm-account-logout"
           >
-
-            <span className="mm-logout-icon">
-              ↪
-            </span>
-
-            <span>
-              Sign out
-            </span>
-
+            Sign out
           </button>
 
         </div>
@@ -707,55 +686,39 @@ function Account() {
       </header>
 
 
-      {/* ===================================================
-         ACCOUNT MAIN
-      =================================================== */}
+      {/* ================= ACCOUNT MAIN ================= */}
 
       <main className="mm-account-main">
 
-        {/* EYEBROW */}
-
         <div className="mm-account-eyebrow">
-
           <span></span>
-
           YOUR KNOWLEDGE WORKSPACE
-
         </div>
 
 
-        {/* WELCOME */}
-
         <h1>
-
           Welcome back,
-
           <br />
 
           <span>
             {username}
           </span>
-
         </h1>
 
 
         <p className="mm-account-description">
-
           Manage your MindMesh knowledge workspace,
           explore your activity and continue building
           connected knowledge.
-
         </p>
 
 
-        {/* =================================================
-           ACCOUNT CARDS
-        ================================================= */}
+        {/* ================= ACCOUNT CARDS ================= */}
 
         <div className="mm-account-grid">
 
 
-          {/* PROFILE CARD */}
+          {/* PROFILE */}
 
           <div className="mm-account-card">
 
@@ -782,7 +745,7 @@ function Account() {
           </div>
 
 
-          {/* ROLE CARD */}
+          {/* ROLE */}
 
           <div className="mm-account-card">
 
@@ -797,7 +760,7 @@ function Account() {
               </span>
 
               <h2>
-                {role.replace(/_/g, " ")}
+                {role.replaceAll("_", " ")}
               </h2>
 
               <p>
@@ -809,7 +772,7 @@ function Account() {
           </div>
 
 
-          {/* KNOWLEDGE CARD */}
+          {/* KNOWLEDGE */}
 
           <div className="mm-account-card">
 
@@ -843,7 +806,7 @@ function Account() {
           </div>
 
 
-          {/* ACTIVITY CARD */}
+          {/* ACTIVITY */}
 
           <div className="mm-account-card">
 
@@ -873,9 +836,7 @@ function Account() {
         </div>
 
 
-        {/* =================================================
-           HISTORY
-        ================================================= */}
+        {/* ================= HISTORY ================= */}
 
         <section className="mm-history">
 
@@ -899,8 +860,6 @@ function Account() {
 
           </div>
 
-
-          {/* HISTORY ITEM 1 */}
 
           <div className="mm-history-item">
 
@@ -927,8 +886,6 @@ function Account() {
           </div>
 
 
-          {/* HISTORY ITEM 2 */}
-
           <div className="mm-history-item">
 
             <div className="mm-history-icon">
@@ -953,8 +910,6 @@ function Account() {
 
           </div>
 
-
-          {/* HISTORY ITEM 3 */}
 
           <div className="mm-history-item">
 
@@ -1003,7 +958,7 @@ function App() {
 
         <Routes>
 
-          {/* LANDING */}
+          {/* LANDING PAGE */}
 
           <Route
             path="/"
@@ -1035,7 +990,7 @@ function App() {
           />
 
 
-          {/* GRAPHS */}
+          {/* KNOWLEDGE GRAPHS */}
 
           <Route
             path="/graphs"
@@ -1043,7 +998,7 @@ function App() {
           />
 
 
-          {/* UNKNOWN ROUTE */}
+          {/* UNKNOWN URL */}
 
           <Route
             path="*"
@@ -1060,12 +1015,9 @@ function App() {
       </BrowserRouter>
 
     </Provider>
+
   );
 }
 
-
-/* =========================================================
-   DEFAULT EXPORT
-========================================================= */
 
 export default App;
