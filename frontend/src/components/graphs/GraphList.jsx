@@ -15,6 +15,7 @@ import {
 } from "../../store/slices/graphSlice";
 
 import GraphForm from "./GraphForm";
+import GraphList from "./"
 
 function GraphList() {
   // ============================================================
