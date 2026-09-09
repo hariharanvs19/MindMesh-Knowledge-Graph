@@ -1,11 +1,12 @@
 import React from "react";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
   Link,
-  useNavigate,
+  useNavigate
 } from "react-router-dom";
 
 import { Provider } from "react-redux";
@@ -13,40 +14,64 @@ import store from "./store";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
 import GraphList from "./components/graphs/GraphList";
 
 import "./App.css";
+
 
 /* =========================================================
    LANDING PAGE
 ========================================================= */
 
 function LandingPage() {
-  return (
-    <div className="mm-landing">
 
-      {/* ================= NAVBAR ================= */}
+  return (
+
+    <div className="mm-landing">
 
       <header className="mm-navbar">
 
-        <Link to="/" className="mm-brand">
+        <Link
+          to="/"
+          className="mm-brand"
+        >
 
           <div className="mm-logo">
             M
           </div>
 
           <div className="mm-brand-text">
-            <strong>MindMesh</strong>
-            <span>KNOWLEDGEGRAPH</span>
+
+            <strong>
+              MindMesh
+            </strong>
+
+            <span>
+              KNOWLEDGEGRAPH
+            </span>
+
           </div>
 
         </Link>
 
+
         <nav className="mm-nav">
-          <a href="#features">Features</a>
-          <a href="#platform">Platform</a>
-          <a href="#about">About</a>
+
+          <a href="#features">
+            Features
+          </a>
+
+          <a href="#platform">
+            Platform
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
         </nav>
+
 
         <div className="mm-nav-actions">
 
@@ -69,18 +94,21 @@ function LandingPage() {
       </header>
 
 
-      {/* ================= HERO ================= */}
-
       <section className="mm-hero">
 
         <div className="mm-hero-left">
 
           <div className="mm-eyebrow">
+
             <span></span>
+
             INTELLIGENT KNOWLEDGE PLATFORM
+
           </div>
 
+
           <h1>
+
             Connect ideas.
             <br />
 
@@ -91,13 +119,17 @@ function LandingPage() {
             <br />
 
             Discover more.
+
           </h1>
 
+
           <p className="mm-hero-description">
+
             MindMesh KnowledgeGraph helps you transform
             scattered information into connected knowledge.
             Create, organize and explore meaningful
             relationships between ideas, concepts and data.
+
           </p>
 
 
@@ -116,13 +148,20 @@ function LandingPage() {
               Start building your knowledge network today.
             </p>
 
+
             <Link
               to="/register"
               className="mm-main-button"
             >
+
               Create your MindMesh
-              <span>→</span>
+
+              <span>
+                →
+              </span>
+
             </Link>
+
 
             <div className="mm-login-text">
 
@@ -139,8 +178,6 @@ function LandingPage() {
         </div>
 
 
-        {/* ================= GRAPH VISUAL ================= */}
-
         <div className="mm-hero-right">
 
           <div className="mm-graph-window">
@@ -148,9 +185,11 @@ function LandingPage() {
             <div className="mm-window-top">
 
               <div className="mm-window-dots">
+
                 <i></i>
                 <i></i>
                 <i></i>
+
               </div>
 
               <span>
@@ -218,73 +257,34 @@ function LandingPage() {
 
 
               <div className="mm-floating-card card-ai">
-                <span>✦</span>
+
+                <span>
+                  ✦
+                </span>
+
                 Intelligent
+
               </div>
 
 
               <div className="mm-floating-card card-connect">
-                <span>◈</span>
+
+                <span>
+                  ◈
+                </span>
+
                 Connected
+
               </div>
 
             </div>
 
           </div>
 
-
-          <div className="mm-floating-badge badge-top">
-            <span>●</span>
-            Knowledge connected
-          </div>
-
-
-          <div className="mm-floating-badge badge-bottom">
-            <span>✓</span>
-            100% organized
-          </div>
-
         </div>
 
       </section>
 
-
-      {/* ================= TRUST ================= */}
-
-      <section className="mm-trust">
-
-        <span>
-          BUILT FOR PEOPLE WHO WORK WITH KNOWLEDGE
-        </span>
-
-        <div className="mm-trust-items">
-
-          <div>
-            <b>Research</b>
-          </div>
-
-          <div>
-            <b>Engineering</b>
-          </div>
-
-          <div>
-            <b>Education</b>
-          </div>
-
-          <div>
-            <b>Innovation</b>
-          </div>
-
-          <div>
-            <b>Teams</b>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ================= FEATURES ================= */}
 
       <section
         id="features"
@@ -294,19 +294,31 @@ function LandingPage() {
         <div className="mm-section-heading">
 
           <div className="mm-eyebrow">
+
             <span></span>
+
             POWERFUL BY DESIGN
+
           </div>
 
+
           <h2>
+
             Everything your knowledge
             <br />
-            <span>needs to stay connected.</span>
+
+            <span>
+              needs to stay connected.
+            </span>
+
           </h2>
 
+
           <p>
+
             One workspace for creating, organizing and
             exploring your knowledge ecosystem.
+
           </p>
 
         </div>
@@ -329,10 +341,6 @@ function LandingPage() {
               connect concepts, ideas and information.
             </p>
 
-            <span className="mm-feature-number">
-              01
-            </span>
-
           </div>
 
 
@@ -350,10 +358,6 @@ function LandingPage() {
               Build relationships between concepts and
               reveal how your knowledge fits together.
             </p>
-
-            <span className="mm-feature-number">
-              02
-            </span>
 
           </div>
 
@@ -373,10 +377,6 @@ function LandingPage() {
               shared knowledge.
             </p>
 
-            <span className="mm-feature-number">
-              03
-            </span>
-
           </div>
 
 
@@ -395,18 +395,12 @@ function LandingPage() {
               relationships hidden within your information.
             </p>
 
-            <span className="mm-feature-number">
-              04
-            </span>
-
           </div>
 
         </div>
 
       </section>
 
-
-      {/* ================= PLATFORM ================= */}
 
       <section
         id="platform"
@@ -418,8 +412,11 @@ function LandingPage() {
           <div className="mm-platform-card">
 
             <div className="mm-platform-header">
+
               <span></span>
+
               Knowledge Network
+
             </div>
 
 
@@ -445,11 +442,6 @@ function LandingPage() {
                 RESEARCH
               </div>
 
-              <div className="mini-line ml1"></div>
-              <div className="mini-line ml2"></div>
-              <div className="mini-line ml3"></div>
-              <div className="mini-line ml4"></div>
-
             </div>
 
           </div>
@@ -460,19 +452,30 @@ function LandingPage() {
         <div className="mm-platform-content">
 
           <div className="mm-eyebrow">
+
             <span></span>
+
             ONE CONNECTED WORKSPACE
+
           </div>
 
+
           <h2>
+
             Your knowledge is a
-            <span> network.</span>
+            <span>
+              network.
+            </span>
+
           </h2>
 
+
           <p>
+
             MindMesh gives you a structured environment
             to organize your knowledge and visualize the
             relationships between the things that matter.
+
           </p>
 
 
@@ -505,8 +508,13 @@ function LandingPage() {
             to="/register"
             className="mm-outline-button"
           >
+
             Start building
-            <span>→</span>
+
+            <span>
+              →
+            </span>
+
           </Link>
 
         </div>
@@ -514,31 +522,39 @@ function LandingPage() {
       </section>
 
 
-      {/* ================= CTA ================= */}
-
       <section
         id="about"
         className="mm-final-cta"
       >
 
-        <div className="mm-cta-glow"></div>
-
         <div className="mm-cta-content">
 
           <div className="mm-eyebrow">
+
             <span></span>
+
             START TODAY
+
           </div>
 
+
           <h2>
+
             Turn information into
             <br />
-            <span>connected knowledge.</span>
+
+            <span>
+              connected knowledge.
+            </span>
+
           </h2>
 
+
           <p>
+
             Build your first MindMesh KnowledgeGraph
             and start discovering connections.
+
           </p>
 
 
@@ -548,9 +564,15 @@ function LandingPage() {
               to="/register"
               className="mm-main-button"
             >
+
               Create your MindMesh
-              <span>→</span>
+
+              <span>
+                →
+              </span>
+
             </Link>
+
 
             <Link
               to="/login"
@@ -565,8 +587,6 @@ function LandingPage() {
 
       </section>
 
-
-      {/* ================= FOOTER ================= */}
 
       <footer className="mm-footer">
 
@@ -591,23 +611,6 @@ function LandingPage() {
         </div>
 
 
-        <div className="mm-footer-links">
-
-          <a href="#features">
-            Features
-          </a>
-
-          <a href="#platform">
-            Platform
-          </a>
-
-          <a href="#about">
-            About
-          </a>
-
-        </div>
-
-
         <div className="mm-footer-copy">
           © 2026 MindMesh
         </div>
@@ -616,22 +619,6 @@ function LandingPage() {
 
     </div>
   );
-}
-
-
-/* =========================================================
-   PROTECTED ROUTE
-========================================================= */
-
-function ProtectedRoute({ children }) {
-
-  const token = localStorage.getItem("accessToken");
-
-  if (!token) {
-    return <Navigate to="/login" replace />;
-  }
-
-  return children;
 }
 
 
@@ -670,8 +657,6 @@ function Account() {
 
     <div className="mm-account-page">
 
-      {/* ================= NAVBAR ================= */}
-
       <header className="mm-navbar">
 
         <Link
@@ -707,6 +692,7 @@ function Account() {
             Knowledge Graphs
           </Link>
 
+
           <button
             onClick={handleLogout}
             className="mm-get-started"
@@ -718,8 +704,6 @@ function Account() {
 
       </header>
 
-
-      {/* ================= ACCOUNT CONTENT ================= */}
 
       <main className="mm-account-main">
 
@@ -753,12 +737,8 @@ function Account() {
         </p>
 
 
-        {/* ================= ACCOUNT CARDS ================= */}
-
         <div className="mm-account-grid">
 
-
-          {/* PROFILE */}
 
           <div className="mm-account-card">
 
@@ -785,8 +765,6 @@ function Account() {
           </div>
 
 
-          {/* ROLE */}
-
           <div className="mm-account-card">
 
             <div className="mm-account-card-icon">
@@ -811,8 +789,6 @@ function Account() {
 
           </div>
 
-
-          {/* KNOWLEDGE GRAPH */}
 
           <div className="mm-account-card">
 
@@ -846,8 +822,6 @@ function Account() {
           </div>
 
 
-          {/* ACTIVITY */}
-
           <div className="mm-account-card">
 
             <div className="mm-account-card-icon">
@@ -865,8 +839,7 @@ function Account() {
               </h2>
 
               <p>
-                Your recent MindMesh activity will
-                appear here.
+                View your recent MindMesh activity.
               </p>
 
             </div>
@@ -875,8 +848,6 @@ function Account() {
 
         </div>
 
-
-        {/* ================= HISTORY ================= */}
 
         <section className="mm-history">
 
@@ -893,6 +864,7 @@ function Account() {
               </h2>
 
             </div>
+
 
             <span className="mm-history-status">
               ● Active
@@ -950,31 +922,6 @@ function Account() {
 
           </div>
 
-
-          <div className="mm-history-item">
-
-            <div className="mm-history-icon">
-              ✦
-            </div>
-
-            <div>
-
-              <strong>
-                MindMesh account
-              </strong>
-
-              <p>
-                Continue exploring connected knowledge.
-              </p>
-
-            </div>
-
-            <span>
-              Today
-            </span>
-
-          </div>
-
         </section>
 
       </main>
@@ -986,7 +933,7 @@ function Account() {
 
 
 /* =========================================================
-   APP ROUTER
+   APP
 ========================================================= */
 
 function App() {
@@ -999,15 +946,11 @@ function App() {
 
         <Routes>
 
-          {/* LANDING */}
-
           <Route
             path="/"
             element={<LandingPage />}
           />
 
-
-          {/* LOGIN */}
 
           <Route
             path="/login"
@@ -1015,15 +958,11 @@ function App() {
           />
 
 
-          {/* REGISTER */}
-
           <Route
             path="/register"
             element={<Register />}
           />
 
-
-          {/* ACCOUNT - PROTECTED */}
 
           <Route
             path="/account"
@@ -1035,8 +974,6 @@ function App() {
           />
 
 
-          {/* KNOWLEDGE GRAPHS */}
-
           <Route
             path="/graphs"
             element={
@@ -1046,8 +983,6 @@ function App() {
             }
           />
 
-
-          {/* INVALID URL */}
 
           <Route
             path="*"
@@ -1066,7 +1001,6 @@ function App() {
     </Provider>
 
   );
-
 }
 
 export default App;
