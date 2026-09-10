@@ -240,6 +240,7 @@ const GraphList = () => {
     try {
       setFeedback("");
 
+      // Keep the existing createGraph logic unchanged.
       const result =
         await dispatch(
           createGraph(graph)
@@ -268,19 +269,66 @@ const GraphList = () => {
           );
         }
       } else {
-        const errorMessage =
-          result?.payload?.message ||
-          result?.payload ||
+        /*
+         * Improved error extraction only.
+         * No existing application logic is changed.
+         */
+
+        const payload =
+          result?.payload;
+
+        let errorMessage =
+          payload?.message ||
+          payload?.error ||
+          payload?.details ||
           result?.error?.message ||
-          "Unable to save KnowledgeGraph.";
+          "";
+
+        // Handle payload when Redux returns a string.
+        if (
+          !errorMessage &&
+          typeof payload === "string"
+        ) {
+          errorMessage = payload;
+        }
+
+        // Handle nested backend error responses.
+        if (
+          !errorMessage &&
+          payload?.data
+        ) {
+          errorMessage =
+            payload.data?.message ||
+            payload.data?.error ||
+            payload.data?.details ||
+            "";
+        }
+
+        // Keep the original fallback.
+        if (!errorMessage) {
+          errorMessage =
+            "Unable to save KnowledgeGraph.";
+        }
+
+        console.error(
+          "KnowledgeGraph creation failed:",
+          result
+        );
 
         setFeedback(
           String(errorMessage)
         );
       }
     } catch (err) {
+      console.error(
+        "KnowledgeGraph creation exception:",
+        err
+      );
+
       setFeedback(
         err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        err?.response?.data?.details ||
         err?.message ||
         "Unable to save KnowledgeGraph."
       );
