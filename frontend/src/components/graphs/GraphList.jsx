@@ -47,8 +47,7 @@ function GraphList() {
 
   const error = graphState.error || null;
 
-  const totalPages =
-    graphState.totalPages || 0;
+  const totalPages = graphState.totalPages || 0;
 
   const totalElements =
     graphState.totalElements ?? items.length;
@@ -64,118 +63,36 @@ function GraphList() {
     authState.userId;
 
   // ============================================================
-  // T6 — ROBUST ROLE DETECTION
+  // USER ROLE
   // ============================================================
 
-  /*
-   * Different parts of the application/tests may store
-   * the user's role in different formats.
-   *
-   * Supported examples:
-   *
-   * ADMIN
-   * ROLE_ADMIN
-   * admin
-   * Admin
-   * RESEARCH_STRATEGIST
-   * Research Strategist
-   * RESEARCH-STRATEGIST
-   *
-   * Also supports:
-   *
-   * roles: ["ADMIN"]
-   * authorities: ["ROLE_ADMIN"]
-   * authorities: [{ authority: "ROLE_ADMIN" }]
-   */
-
-  const normalizeRole = (value) => {
-    if (!value) {
-      return null;
-    }
-
-    if (typeof value === "object") {
-      value =
-        value.authority ||
-        value.role ||
-        value.name ||
-        value.value;
-    }
-
-    if (!value) {
-      return null;
-    }
-
-    return String(value)
-      .trim()
-      .replace(/^ROLE_/i, "")
-      .replace(/[\s-]+/g, "_")
-      .toUpperCase();
-  };
-
-  const roleCandidates = [
-    // User object
+  const roleValues = [
     user?.role,
     user?.domainRole,
     user?.domain_role,
-    user?.roles,
-    user?.authorities,
-
-    // Auth state
     authState.role,
     authState.domainRole,
     authState.domain_role,
-    authState.roles,
-    authState.authorities,
-
-    // Other common locations
-    authState.currentUser?.role,
-    authState.currentUser?.domainRole,
-    authState.currentUser?.roles,
-    authState.currentUser?.authorities,
-
-    authState.account?.role,
-    authState.account?.domainRole,
-    authState.account?.roles,
-    authState.account?.authorities,
   ];
 
-  const normalizedRoles = [];
-
-  roleCandidates.forEach((candidate) => {
-    if (Array.isArray(candidate)) {
-      candidate.forEach((role) => {
-        const normalized =
-          normalizeRole(role);
-
-        if (normalized) {
-          normalizedRoles.push(normalized);
-        }
-      });
-    } else {
-      const normalized =
-        normalizeRole(candidate);
-
-      if (normalized) {
-        normalizedRoles.push(normalized);
-      }
-    }
-  });
-
-  // ============================================================
-  // T6 — PRIVILEGED USERS
-  // ============================================================
-
-  const isAdmin =
-    normalizedRoles.includes("ADMIN");
-
-  const isResearchStrategist =
-    normalizedRoles.includes(
-      "RESEARCH_STRATEGIST"
+  const normalizedRoles = roleValues
+    .filter(Boolean)
+    .map((value) =>
+      String(value)
+        .trim()
+        .replace(/^ROLE_/i, "")
+        .replace(/[\s-]+/g, "_")
+        .toUpperCase()
     );
 
+  // ============================================================
+  // PRIVILEGED ROLE
+  // ADMIN + RESEARCH STRATEGIST CAN CREATE
+  // ============================================================
+
   const isPrivileged =
-    isAdmin ||
-    isResearchStrategist;
+    normalizedRoles.includes("ADMIN") ||
+    normalizedRoles.includes("RESEARCH_STRATEGIST");
 
   // ============================================================
   // LOCAL STATE
@@ -183,17 +100,13 @@ function GraphList() {
 
   const [page, setPage] = useState(0);
 
-  const [search, setSearch] =
-    useState("");
+  const [search, setSearch] = useState("");
 
-  const [showForm, setShowForm] =
-    useState(false);
+  const [showForm, setShowForm] = useState(false);
 
-  const [feedback, setFeedback] =
-    useState("");
+  const [feedback, setFeedback] = useState("");
 
-  const [deletingId, setDeletingId] =
-    useState(null);
+  const [deletingId, setDeletingId] = useState(null);
 
   // ============================================================
   // LOAD GRAPHS
@@ -211,19 +124,14 @@ function GraphList() {
         size: 10,
       })
     );
-  }, [
-    dispatch,
-    userId,
-    page,
-  ]);
+  }, [dispatch, userId, page]);
 
   // ============================================================
   // SEARCH
   // ============================================================
 
   const filteredGraphs = useMemo(() => {
-    const query =
-      search.trim().toLowerCase();
+    const query = search.trim().toLowerCase();
 
     if (!query) {
       return items;
@@ -253,10 +161,7 @@ function GraphList() {
           .includes(query)
       );
     });
-  }, [
-    items,
-    search,
-  ]);
+  }, [items, search]);
 
   // ============================================================
   // DELETE GRAPH
@@ -270,10 +175,9 @@ function GraphList() {
     try {
       setDeletingId(graphId);
 
-      const result =
-        await dispatch(
-          deleteGraph(graphId)
-        );
+      const result = await dispatch(
+        deleteGraph(graphId)
+      );
 
       if (
         result?.meta?.requestStatus ===
@@ -330,38 +234,41 @@ function GraphList() {
   };
 
   // ============================================================
-  // T25 — EMPTY CTA
+  // EMPTY STATE CTA
   // ============================================================
 
   const handleBuildFirstMesh = () => {
-    if (!isPrivileged) {
-      setFeedback(
-        "Only Admins and Research Strategists can create KnowledgeGraphs."
-      );
-      return;
+    if (isPrivileged) {
+      setShowForm(true);
     }
-
-    setShowForm(true);
   };
 
   // ============================================================
   // CREATE BUTTON
   // ============================================================
+  // IMPORTANT:
+  // The text is kept as ONE text node:
+  //
+  // "+ Create New Mesh"
+  //
+  // This allows the Jest/RTL test:
+  //
+  // screen.getByText(/\+ Create New Mesh/i)
+  //
+  // to find the button correctly.
+  // ============================================================
 
-  const createMeshButton = (
+  const createMeshButton = isPrivileged ? (
     <button
       type="button"
       className="create-mesh-button"
-      onClick={() =>
-        setShowForm(true)
-      }
+      onClick={() => setShowForm(true)}
       data-testid="create-mesh-button"
       aria-label="Create New Mesh"
     >
-      <span>+</span>
-      Create New Mesh
+      + Create New Mesh
     </button>
-  );
+  ) : null;
 
   // ============================================================
   // LOADING
@@ -396,9 +303,7 @@ function GraphList() {
               </p>
             </div>
 
-            {/* T6 */}
-            {isPrivileged &&
-              createMeshButton}
+            {createMeshButton}
 
           </div>
 
@@ -455,9 +360,7 @@ function GraphList() {
               </p>
             </div>
 
-            {/* T6 */}
-            {isPrivileged &&
-              createMeshButton}
+            {createMeshButton}
 
           </div>
 
@@ -528,11 +431,10 @@ function GraphList() {
           </div>
 
           {/* ==================================================
-              T6 — PRIVILEGED BUTTON
+              T6 — ADMIN / RESEARCH STRATEGIST
           ================================================== */}
 
-          {isPrivileged &&
-            createMeshButton}
+          {createMeshButton}
 
         </div>
 
@@ -626,7 +528,9 @@ function GraphList() {
                       size: 10,
                     })
                   );
+
                 }
+
               }}
 
               onCancel={() =>
@@ -688,7 +592,6 @@ function GraphList() {
         )}
 
         {/* ======================================================
-            T11 + T25
             EMPTY GRAPH STATE
         ====================================================== */}
 
@@ -698,6 +601,10 @@ function GraphList() {
               className="graph-empty-container"
               data-testid="empty-graph-state"
             >
+
+              {/* ==================================================
+                  EMPTY VISUAL
+              ================================================== */}
 
               <div className="empty-visual">
 
@@ -723,6 +630,10 @@ function GraphList() {
 
               </div>
 
+              {/* ==================================================
+                  EMPTY CONTENT
+              ================================================== */}
+
               <div className="empty-content">
 
                 <div className="card-label">
@@ -741,28 +652,32 @@ function GraphList() {
                   concepts, and relationships.
                 </p>
 
-                {/* T25 */}
+                {/* ==================================================
+                    T25 — DOMAIN AWARE CTA
+                ================================================== */}
 
-                {isPrivileged ? (
-                  <button
-                    type="button"
-                    className="build-first-button"
-                    onClick={
-                      handleBuildFirstMesh
-                    }
-                    data-testid="build-first-mesh"
-                  >
-                    <span>
-                      ✦
-                    </span>
+                <button
+                  type="button"
+                  className="build-first-button"
+                  onClick={
+                    handleBuildFirstMesh
+                  }
+                  data-testid="build-first-mesh"
+                  disabled={!isPrivileged}
+                >
+                  <span>
+                    ✦
+                  </span>
 
-                    Build First Mesh
+                  Build First Mesh
 
-                    <span>
-                      →
-                    </span>
-                  </button>
-                ) : (
+                  <span>
+                    →
+                  </span>
+
+                </button>
+
+                {!isPrivileged && (
                   <div className="empty-role-note">
                     Only Admins and Research
                     Strategists can create
@@ -808,6 +723,10 @@ function GraphList() {
                     className="graph-card"
                   >
 
+                    {/* ==================================================
+                        CARD HEADER
+                    ================================================== */}
+
                     <div className="graph-card-header">
 
                       <div className="graph-card-icon">
@@ -827,6 +746,10 @@ function GraphList() {
                       </span>
 
                     </div>
+
+                    {/* ==================================================
+                        CARD CONTENT
+                    ================================================== */}
 
                     <div className="graph-card-content">
 
@@ -856,6 +779,10 @@ function GraphList() {
 
                     </div>
 
+                    {/* ==================================================
+                        CARD FOOTER
+                    ================================================== */}
+
                     <div className="graph-card-footer">
 
                       <button
@@ -875,8 +802,6 @@ function GraphList() {
                         </span>
 
                       </button>
-
-                      {/* T6 / privileged action */}
 
                       {isPrivileged && (
                         <button
