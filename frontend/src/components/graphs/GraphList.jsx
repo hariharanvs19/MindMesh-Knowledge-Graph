@@ -73,10 +73,9 @@ const GraphList = () => {
   // ============================================================
 
   /*
-   * We are NOT changing the login system.
-   *
-   * We only read the role that already exists in Redux
-   * or localStorage.
+   * IMPORTANT:
+   * Login system is NOT changed.
+   * We only read the role already available.
    */
 
   const reduxRole =
@@ -112,13 +111,9 @@ const GraphList = () => {
   // ============================================================
 
   /*
-   * These roles can create KnowledgeGraphs.
+   * DO NOT CHANGE THIS LOGIC.
    *
-   * ADMIN
-   * RESEARCH_STRATEGIST
-   * KNOWLEDGE_ARCHITECT
-   *
-   * VIEW_ANALYST is intentionally not included.
+   * These roles are allowed to create graphs.
    */
 
   const isPrivileged =
@@ -172,10 +167,9 @@ const GraphList = () => {
   // ============================================================
 
   const filteredGraphs = useMemo(() => {
-    const query =
-      search
-        .trim()
-        .toLowerCase();
+    const query = search
+      .trim()
+      .toLowerCase();
 
     if (!query) {
       return items;
@@ -375,7 +369,6 @@ const GraphList = () => {
           <div className="graph-page-header">
 
             <div>
-
               <div className="graph-eyebrow">
                 <span></span>
                 MINDMESH KNOWLEDGEGRAPH
@@ -388,7 +381,6 @@ const GraphList = () => {
               <p>
                 Explore and manage your connected knowledge.
               </p>
-
             </div>
 
             {isPrivileged && (
@@ -401,16 +393,21 @@ const GraphList = () => {
                   handleOpenCreateForm
                 }
               >
-                <span>
-                  + Create New Mesh
+                <span className="create-icon">
+                  +
                 </span>
+
+                Create New Mesh
               </button>
             )}
 
           </div>
 
-          <div className="graph-loading">
-            Loading knowledge graphs...
+          <div className="graph-loading-card">
+            <div className="loading-spinner"></div>
+            <span>
+              Loading knowledge graphs...
+            </span>
           </div>
 
         </div>
@@ -427,7 +424,6 @@ const GraphList = () => {
       className="graph-page"
       data-testid="graph-list"
     >
-
       <div className="graph-container">
 
         {/* ======================================================
@@ -436,7 +432,7 @@ const GraphList = () => {
 
         <div className="graph-page-header">
 
-          <div>
+          <div className="graph-heading-block">
 
             <div className="graph-eyebrow">
               <span></span>
@@ -454,7 +450,7 @@ const GraphList = () => {
           </div>
 
           {/* ====================================================
-              CREATE NEW MESH BUTTON
+              CREATE BUTTON
           ==================================================== */}
 
           {isPrivileged && (
@@ -467,9 +463,11 @@ const GraphList = () => {
                 handleOpenCreateForm
               }
             >
-              <span>
-                + Create New Mesh
+              <span className="create-icon">
+                +
               </span>
+
+              Create New Mesh
             </button>
           )}
 
@@ -482,20 +480,26 @@ const GraphList = () => {
         {isPrivileged && (
           <div className="role-info">
 
-            <strong>
-              Current role:
-            </strong>
+            <div className="role-info-icon">
+              ✦
+            </div>
 
-            {" "}
+            <div>
+              <strong>
+                Current role
+              </strong>
 
-            {normalizedRole.replace(
-              /_/g,
-              " "
-            )}
+              <span className="role-badge">
+                {normalizedRole.replace(
+                  /_/g,
+                  " "
+                )}
+              </span>
 
-            {" — "}
-
-            You can create KnowledgeGraphs.
+              <span className="role-description">
+                You can create KnowledgeGraphs.
+              </span>
+            </div>
 
           </div>
         )}
@@ -518,7 +522,20 @@ const GraphList = () => {
             }
             role="alert"
           >
-            {feedback}
+            <span className="feedback-icon">
+              {feedback
+                .toLowerCase()
+                .includes("unable") ||
+                feedback
+                  .toLowerCase()
+                  .includes("only")
+                ? "!"
+                : "✓"}
+            </span>
+
+            <span>
+              {feedback}
+            </span>
           </div>
         )}
 
@@ -531,10 +548,16 @@ const GraphList = () => {
             className="error-message"
             role="alert"
           >
-            {typeof error === "string"
-              ? error
-              : error?.message ||
-                "Unable to load KnowledgeGraphs"}
+            <span className="feedback-icon">
+              !
+            </span>
+
+            <span>
+              {typeof error === "string"
+                ? error
+                : error?.message ||
+                  "Unable to load KnowledgeGraphs"}
+            </span>
           </div>
         )}
 
@@ -543,35 +566,104 @@ const GraphList = () => {
         ====================================================== */}
 
         {showForm && isPrivileged && (
-          <GraphForm
-            onSubmit={
-              handleCreateGraph
-            }
-            onClose={() =>
-              setShowForm(false)
-            }
-          />
+          <div className="graph-form-wrapper">
+
+            <div className="graph-form-header">
+
+              <div>
+                <span className="form-eyebrow">
+                  NEW KNOWLEDGE SPACE
+                </span>
+
+                <h2>
+                  Build KnowledgeGraph
+                </h2>
+
+                <p>
+                  Create a connected space for your
+                  ideas, concepts, and relationships.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="form-close-button"
+                aria-label="Close"
+                onClick={() =>
+                  setShowForm(false)
+                }
+              >
+                ×
+              </button>
+
+            </div>
+
+            <div className="graph-form-content">
+              <GraphForm
+                onSubmit={
+                  handleCreateGraph
+                }
+                onClose={() =>
+                  setShowForm(false)
+                }
+              />
+            </div>
+
+          </div>
         )}
 
         {/* ======================================================
             SEARCH
         ====================================================== */}
 
-        <div className="graph-search">
+        <div className="graph-toolbar">
 
-          <input
-            type="text"
-            aria-label="Search knowledge graphs"
-            placeholder="Search knowledge graphs..."
-            value={search}
-            onChange={(event) => {
-              setSearch(
-                event.target.value
-              );
+          <div className="graph-search">
 
-              setPage(0);
-            }}
-          />
+            <span className="search-icon">
+              ⌕
+            </span>
+
+            <input
+              type="text"
+              aria-label="Search knowledge graphs"
+              placeholder="Search knowledge graphs..."
+              value={search}
+              onChange={(event) => {
+                setSearch(
+                  event.target.value
+                );
+
+                setPage(0);
+              }}
+            />
+
+            {search && (
+              <button
+                type="button"
+                className="clear-search"
+                aria-label="Clear search"
+                onClick={() =>
+                  setSearch("")
+                }
+              >
+                ×
+              </button>
+            )}
+
+          </div>
+
+          {totalElements > 0 && (
+            <div className="graph-count">
+              <span>
+                {totalElements}
+              </span>
+
+              {totalElements === 1
+                ? " Knowledge Graph"
+                : " Knowledge Graphs"}
+            </div>
+          )}
 
         </div>
 
@@ -582,11 +674,13 @@ const GraphList = () => {
         {!loading &&
         filteredGraphs.length === 0 ? (
 
-          <EmptyState
-            onAction={
-              handleBuildFirstMesh
-            }
-          />
+          <div className="empty-state-wrapper">
+            <EmptyState
+              onAction={
+                handleBuildFirstMesh
+              }
+            />
+          </div>
 
         ) : (
 
@@ -624,9 +718,7 @@ const GraphList = () => {
                     className="graph-card"
                   >
 
-                    {/* ==================================================
-                        CARD CONTENT
-                    ================================================== */}
+                    {/* CARD CONTENT */}
 
                     <div className="graph-card-content">
 
@@ -636,7 +728,7 @@ const GraphList = () => {
                           M
                         </span>
 
-                        <div>
+                        <div className="graph-card-title">
 
                           <h2>
                             {title}
@@ -656,19 +748,26 @@ const GraphList = () => {
                         {description}
                       </p>
 
-                      {visibility && (
-                        <span className="graph-visibility">
-                          {String(
-                            visibility
-                          ).toUpperCase()}
+                      <div className="graph-card-meta">
+
+                        {visibility && (
+                          <span className="graph-visibility">
+                            {String(
+                              visibility
+                            ).toUpperCase()}
+                          </span>
+                        )}
+
+                        <span className="graph-status">
+                          <span></span>
+                          Active
                         </span>
-                      )}
+
+                      </div>
 
                     </div>
 
-                    {/* ==================================================
-                        CARD ACTIONS
-                    ================================================== */}
+                    {/* CARD ACTIONS */}
 
                     <div className="graph-card-actions">
 
@@ -681,7 +780,13 @@ const GraphList = () => {
                           );
                         }}
                       >
-                        Open Graph
+                        <span>
+                          Open Graph
+                        </span>
+
+                        <span className="button-arrow">
+                          →
+                        </span>
                       </button>
 
                       {isPrivileged && (
@@ -736,12 +841,22 @@ const GraphList = () => {
                 )
               }
             >
-              Previous
+              ← Previous
             </button>
 
-            <span>
-              Page {page + 1} of {totalPages}
-            </span>
+            <div className="pagination-info">
+              <span>
+                Page
+              </span>
+
+              <strong>
+                {page + 1}
+              </strong>
+
+              <span>
+                of {totalPages}
+              </span>
+            </div>
 
             <button
               type="button"
@@ -759,24 +874,13 @@ const GraphList = () => {
                 )
               }
             >
-              Next
+              Next →
             </button>
 
           </div>
         )}
 
-        {/* ======================================================
-            TOTAL GRAPHS
-        ====================================================== */}
-
-        {totalElements > 0 && (
-          <div className="graph-total">
-            Total graphs: {totalElements}
-          </div>
-        )}
-
       </div>
-
     </section>
   );
 };
