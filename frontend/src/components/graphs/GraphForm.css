@@ -1,0 +1,219 @@
+.graph-form-container {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #ead7e8;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(30, 20, 40, 0.06);
+  margin-bottom: 28px;
+}
+
+.graph-form-header {
+  position: relative;
+  padding: 28px 32px;
+  background: linear-gradient(
+    135deg,
+    #fff0fb 0%,
+    #f9efff 100%
+  );
+  border-bottom: 1px solid #eadfea;
+}
+
+.graph-form-eyebrow {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #d90091;
+  text-transform: uppercase;
+}
+
+.graph-form-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #151020;
+}
+
+.graph-form-header p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6d6173;
+}
+
+.graph-form-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #eadfea;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #655b68;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.graph-form-close:hover {
+  background: #faf5fa;
+}
+
+.graph-form {
+  padding: 28px 32px 32px;
+}
+
+.graph-form-field {
+  margin-bottom: 22px;
+}
+
+.graph-form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #17111d;
+}
+
+.graph-form-field input,
+.graph-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dcd0df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #17111d;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 13px 15px;
+  outline: none;
+  transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.graph-form-field input {
+  height: 48px;
+}
+
+.graph-form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.graph-form-field input:focus,
+.graph-form-field textarea:focus {
+  border-color: #d90091;
+  box-shadow: 0 0 0 3px rgba(217, 0, 145, 0.1);
+}
+
+.public-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.public-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #d90091;
+  cursor: pointer;
+}
+
+.public-checkbox label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #17111d;
+  cursor: pointer;
+}
+
+.graph-form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.build-mesh-button,
+.cancel-mesh-button {
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 0 24px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.build-mesh-button {
+  flex: 1;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    #e60091,
+    #a51be8
+  );
+  color: #ffffff;
+}
+
+.build-mesh-button:hover {
+  opacity: 0.92;
+}
+
+.build-mesh-button:disabled,
+.cancel-mesh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancel-mesh-button {
+  border: 1px solid #ddd0df;
+  background: #ffffff;
+  color: #4c4250;
+}
+
+.cancel-mesh-button:hover {
+  background: #faf7fa;
+}
+
+.success-message,
+.error-message {
+  margin: 0 32px 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.success-message {
+  border: 1px solid #b7e4c7;
+  background: #f1fff5;
+  color: #18733b;
+}
+
+.error-message {
+  border: 1px solid #ffb8c8;
+  background: #fff3f6;
+  color: #d41445;
+}
+
+@media (max-width: 700px) {
+  .graph-form-header,
+  .graph-form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .success-message,
+  .error-message {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .graph-form-actions {
+    flex-direction: column;
+  }
+
+  .build-mesh-button,
+  .cancel-mesh-button {
+    width: 100%;
+  }
+}
