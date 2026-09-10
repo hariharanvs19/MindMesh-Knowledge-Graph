@@ -4,10 +4,12 @@ import React, {
   useState,
 } from "react";
 
-import graphService from "../../services/graphService";
+import "./GraphForm.css";
 
 function GraphForm({
   graph,
+  onSubmit,
+  onClose,
   onSuccess,
   onCancel,
 }) {
@@ -39,6 +41,9 @@ function GraphForm({
   const [error, setError] =
     useState("");
 
+  const [submitting, setSubmitting] =
+    useState(false);
+
   useEffect(() => {
     if (titleRef.current) {
       titleRef.current.focus();
@@ -61,6 +66,9 @@ function GraphForm({
     setIsPublic(
       graph?.isPublic || false
     );
+
+    setMessage("");
+    setError("");
   }, [graph]);
 
   const handleSubmit = async (event) => {
@@ -68,74 +76,156 @@ function GraphForm({
 
     setError("");
     setMessage("");
+    setSubmitting(true);
 
     const graphData = {
-      title,
-      description,
-      domain,
+      title: title.trim(),
+      description: description.trim(),
+      domain: domain.trim(),
       isPublic,
     };
 
     try {
-      if (isEditMode) {
-        await graphService.updateGraph(
-          graph.id,
-          graphData
-        );
+      /*
+       * IMPORTANT:
+       * GraphList.jsx provides onSubmit.
+       *
+       * We use it instead of directly calling
+       * graphService.createGraph().
+       *
+       * This keeps the existing Redux createGraph
+       * flow and your GraphList test logic intact.
+       */
 
-        setMessage(
-          "KnowledgeGraph updated successfully."
-        );
-      } else {
-        await graphService.createGraph(
-          graphData
-        );
+      if (onSubmit) {
+        await onSubmit(graphData);
 
-        setMessage(
-          "KnowledgeGraph created successfully."
-        );
-
-        setTitle("");
-        setDescription("");
-        setDomain("");
-        setIsPublic(false);
+        setSubmitting(false);
+        return;
       }
+
+      /*
+       * Backward compatibility:
+       * If GraphForm is used somewhere else without
+       * onSubmit, use the old success callback.
+       */
 
       if (onSuccess) {
-        onSuccess();
+        await onSuccess(graphData);
+
+        setMessage(
+          isEditMode
+            ? "KnowledgeGraph updated successfully."
+            : "KnowledgeGraph created successfully."
+        );
+
+        if (!isEditMode) {
+          setTitle("");
+          setDescription("");
+          setDomain("");
+          setIsPublic(false);
+        }
+
+        setSubmitting(false);
+        return;
       }
-    } catch (err) {
+
       setError(
-        err?.response?.data?.message ||
         "Unable to save KnowledgeGraph."
       );
+
+      setSubmitting(false);
+    } catch (err) {
+      console.error(
+        "KnowledgeGraph save error:",
+        err
+      );
+
+      const backendMessage =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        err?.message ||
+        "Unable to save KnowledgeGraph.";
+
+      setError(
+        String(backendMessage)
+      );
+
+      setSubmitting(false);
+    }
+  };
+
+  const handleCancel = () => {
+    if (onClose) {
+      onClose();
+      return;
+    }
+
+    if (onCancel) {
+      onCancel();
     }
   };
 
   return (
     <div className="graph-form-container">
 
-      <h2>
-        {isEditMode
-          ? "Update KnowledgeGraph"
-          : "Build KnowledgeGraph"}
-      </h2>
+      <div className="graph-form-header">
+
+        <div>
+          <div className="graph-form-eyebrow">
+            NEW KNOWLEDGE SPACE
+          </div>
+
+          <h2>
+            {isEditMode
+              ? "Update KnowledgeGraph"
+              : "Build KnowledgeGraph"}
+          </h2>
+
+          <p>
+            Create a connected space for your ideas,
+            concepts, and relationships.
+          </p>
+        </div>
+
+        {onClose && (
+          <button
+            type="button"
+            className="graph-form-close"
+            onClick={handleCancel}
+            aria-label="Close"
+          >
+            ×
+          </button>
+        )}
+
+      </div>
 
       {message && (
-        <div className="success-message">
+        <div
+          className="success-message"
+          role="alert"
+        >
           {message}
         </div>
       )}
 
       {error && (
-        <div className="error-message">
+        <div
+          className="error-message"
+          role="alert"
+        >
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
+      <form
+        className="graph-form"
+        onSubmit={handleSubmit}
+      >
 
-        <div>
+        <div className="graph-form-field">
+
           <label htmlFor="title">
             Mesh Title
           </label>
@@ -143,6 +233,7 @@ function GraphForm({
           <input
             ref={titleRef}
             id="title"
+            name="title"
             type="text"
             placeholder="Mesh Title"
             value={title}
@@ -151,15 +242,18 @@ function GraphForm({
             }
             required
           />
+
         </div>
 
-        <div>
+        <div className="graph-form-field">
+
           <label htmlFor="domain">
             Domain
           </label>
 
           <input
             id="domain"
+            name="domain"
             type="text"
             placeholder="Enter Domain"
             value={domain}
@@ -167,27 +261,33 @@ function GraphForm({
               setDomain(e.target.value)
             }
           />
+
         </div>
 
-        <div>
+        <div className="graph-form-field">
+
           <label htmlFor="description">
             Description
           </label>
 
           <textarea
             id="description"
+            name="description"
             placeholder="Enter Description"
             value={description}
             onChange={(e) =>
               setDescription(e.target.value)
             }
+            rows="5"
           />
+
         </div>
 
         <div className="public-checkbox">
 
           <input
             id="isPublic"
+            name="isPublic"
             type="checkbox"
             checked={isPublic}
             onChange={(e) =>
@@ -203,22 +303,35 @@ function GraphForm({
 
         </div>
 
-        <button type="submit">
-          {isEditMode
-            ? "Update Mesh"
-            : "Build Mesh"}
-        </button>
+        <div className="graph-form-actions">
 
-        {isEditMode && (
           <button
-            type="button"
-            onClick={onCancel}
+            type="submit"
+            className="build-mesh-button"
+            disabled={submitting}
           >
-            Cancel
+            {submitting
+              ? "Saving..."
+              : isEditMode
+              ? "Update Mesh"
+              : "Build Mesh"}
           </button>
-        )}
+
+          {(onClose || onCancel) && (
+            <button
+              type="button"
+              className="cancel-mesh-button"
+              onClick={handleCancel}
+              disabled={submitting}
+            >
+              Cancel
+            </button>
+          )}
+
+        </div>
 
       </form>
+
     </div>
   );
 }
