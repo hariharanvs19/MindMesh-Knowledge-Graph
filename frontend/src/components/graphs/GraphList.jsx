@@ -51,8 +51,6 @@ const GraphList = () => {
   // ============================================================
   // GRAPH ITEMS
   // ============================================================
-  // useMemo fixes the ESLint exhaustive-deps warning.
-  // ============================================================
 
   const items = useMemo(
     () => graphState.items || [],
@@ -404,10 +402,8 @@ const GraphList = () => {
                 }
               >
                 <span>
-                  +
+                  + Create New Mesh
                 </span>
-
-                Create New Mesh
               </button>
             )}
 
@@ -471,13 +467,9 @@ const GraphList = () => {
                 handleOpenCreateForm
               }
             >
-
               <span>
-                +
+                + Create New Mesh
               </span>
-
-              Create New Mesh
-
             </button>
           )}
 
