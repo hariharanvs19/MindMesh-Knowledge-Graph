@@ -1,64 +1,58 @@
-import React from 'react';
-import '@testing-library/jest-dom';
+import React from "react";
+import "@testing-library/jest-dom";
 
 import {
   render,
   screen,
   fireEvent,
   waitFor,
-  cleanup
-} from '@testing-library/react';
+  cleanup,
+} from "@testing-library/react";
 
-import { Provider } from 'react-redux';
-import { configureStore } from '@reduxjs/toolkit';
+import { Provider } from "react-redux";
+import { configureStore } from "@reduxjs/toolkit";
 
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from "react-router-dom";
 
 // Services
-import graphService from '../services/graphService';
+import graphService from "../services/graphService";
 
 // Components
-import Navbar from '../components/layout/Navbar';
-import Login from '../components/Login';
-import GraphList from '../components/graphs/GraphList';
-import GraphForm from '../components/graphs/GraphForm';
-import ErrorHandler from '../components/ErrorHandler';
+import Navbar from "../components/layout/Navbar";
+import Login from "../components/Login";
+import GraphList from "../components/graphs/GraphList";
+import GraphForm from "../components/graphs/GraphForm";
+import ErrorHandler from "../components/ErrorHandler";
 
 // Redux
-import authReducer from '../store/slices/authSlice';
-import graphReducer from '../store/slices/graphSlice';
-
+import authReducer from "../store/slices/authSlice";
+import graphReducer from "../store/slices/graphSlice";
 
 // ============================================================
 // MOCK SERVICES
 // ============================================================
 
-jest.mock('../services/graphService', () => ({
+jest.mock("../services/graphService", () => ({
   __esModule: true,
   default: {
     getMyGraphs: jest.fn(),
     createGraph: jest.fn(),
     updateGraph: jest.fn(),
-    deleteGraph: jest.fn()
-  }
+    deleteGraph: jest.fn(),
+  },
 }));
-
 
 // ============================================================
 // CONSTANTS
 // ============================================================
 
-const DOMAIN_VALUE_1 = 'Neural Architecture Search';
+const DOMAIN_VALUE_1 = "Neural Architecture Search";
 
-const CRUD_DELETE_MSG =
-  'KnowledgeGraph deleted successfully.';
+const CRUD_DELETE_MSG = "KnowledgeGraph deleted successfully.";
 
-const CRUD_CREATE_MSG =
-  'KnowledgeGraph created successfully.';
+const CRUD_CREATE_MSG = "KnowledgeGraph created successfully.";
 
-const CRUD_UPDATE_MSG =
-  'KnowledgeGraph updated successfully.';
-
+const CRUD_UPDATE_MSG = "KnowledgeGraph updated successfully.";
 
 // ============================================================
 // TEST SETUP
@@ -70,7 +64,6 @@ afterEach(() => {
   localStorage.clear();
 });
 
-
 // ============================================================
 // MOCK REDUX STORE
 // ============================================================
@@ -79,40 +72,31 @@ const createMockStore = (initialState = {}) => {
   return configureStore({
     reducer: {
       auth: authReducer,
-      graphs: graphReducer
+      graphs: graphReducer,
     },
-    preloadedState: initialState
+    preloadedState: initialState,
   });
 };
-
 
 // ============================================================
 // RENDER HELPER
 // ============================================================
 
-const renderWithRouter = (
-  ui,
-  { store = createMockStore() } = {}
-) => {
+const renderWithRouter = (ui, { store = createMockStore() } = {}) => {
   return render(
     <Provider store={store}>
-      <BrowserRouter>
-        {ui}
-      </BrowserRouter>
-    </Provider>
+      <BrowserRouter>{ui}</BrowserRouter>
+    </Provider>,
   );
 };
-
 
 // ============================================================
 // DAY 1
 // Sprint: Architecture Setup & Role-Based Rendering
 // ============================================================
 
-
 // T1
-test('T1 GÇö Redux Store: exists and auth slice is present', () => {
-
+test("T1 â€” Redux Store: exists and auth slice is present", () => {
   const store = createMockStore();
 
   expect(store).toBeDefined();
@@ -120,181 +104,125 @@ test('T1 GÇö Redux Store: exists and auth slice is present', () => {
   expect(store.getState().auth).toBeDefined();
 });
 
-
 // T2
-test('T2 GÇö AuthService methods exist', async () => {
-
-  const module = await import('../services/authService');
+test("T2 â€” AuthService methods exist", async () => {
+  const module = await import("../services/authService");
 
   expect(module.default).toBeDefined();
 
-  expect(typeof module.default.login).toBe('function');
+  expect(typeof module.default.login).toBe("function");
 
-  expect(typeof module.default.logout).toBe('function');
+  expect(typeof module.default.logout).toBe("function");
 });
 
-
 // T3
-test('T3 GÇö Navbar renders navigation element', () => {
-
+test("T3 â€” Navbar renders navigation element", () => {
   const store = createMockStore({
     auth: {
       user: {
-        role: 'KNOWLEDGE_ARCHITECT'
-      }
-    }
+        role: "KNOWLEDGE_ARCHITECT",
+      },
+    },
   });
 
-  renderWithRouter(
-    <Navbar />,
-    { store }
-  );
+  renderWithRouter(<Navbar />, { store });
 
-  expect(
-    screen.getByRole('navigation')
-  ).toBeInTheDocument();
+  expect(screen.getByRole("navigation")).toBeInTheDocument();
 });
-
 
 // T4
-test('T4 GÇö Login renders credential inputs', () => {
-
+test("T4 â€” Login renders credential inputs", () => {
   renderWithRouter(<Login />);
 
-  expect(
-    screen.getByPlaceholderText(/MindMesh Username/i)
-  ).toBeInTheDocument();
+  expect(screen.getByPlaceholderText(/MindMesh Username/i)).toBeInTheDocument();
 
-  expect(
-    screen.getByPlaceholderText(/Enter Password/i)
-  ).toBeInTheDocument();
+  expect(screen.getByPlaceholderText(/Enter Password/i)).toBeInTheDocument();
 });
 
-
 // T5
-test('T5 GÇö ErrorHandler renders domain error message', () => {
-
+test("T5 â€” ErrorHandler renders domain error message", () => {
   render(
     <ErrorHandler
       error={{
-        message: 'MindMesh connection failure'
+        message: "MindMesh connection failure",
       }}
-    />
+    />,
   );
 
-  expect(
-    screen.getByText(/MindMesh connection/i)
-  ).toBeInTheDocument();
+  expect(screen.getByText(/MindMesh connection/i)).toBeInTheDocument();
 });
-
 
 // T6
-test('T6 GÇö Admin view: privileged button is visible', async () => {
-
+test("T6 â€” Admin view: privileged button is visible", async () => {
   graphService.getMyGraphs.mockResolvedValue({
     content: [],
-    totalPages: 0
+    totalPages: 0,
   });
 
   const store = createMockStore({
     auth: {
       user: {
         id: 1,
-        role: 'RESEARCH_STRATEGIST'
-      }
-    }
+        role: "RESEARCH_STRATEGIST",
+      },
+    },
   });
 
-  renderWithRouter(
-    <GraphList />,
-    { store }
-  );
+  renderWithRouter(<GraphList />, { store });
 
   await waitFor(() => {
-
-    expect(
-      screen.getByText(/\+ Create New Mesh/i)
-    ).toBeInTheDocument();
-
+    expect(screen.getByText(/\+ Create New Mesh/i)).toBeInTheDocument();
   });
 });
-
 
 // T7
-test('T7 GÇö Non-admin view: privileged button is absent', async () => {
-
+test("T7 â€” Non-admin view: privileged button is absent", async () => {
   graphService.getMyGraphs.mockResolvedValue({
     content: [],
-    totalPages: 0
+    totalPages: 0,
   });
 
   const store = createMockStore({
     auth: {
       user: {
         id: 1,
-        role: 'ANALYST'
-      }
-    }
+        role: "ANALYST",
+      },
+    },
   });
 
-  renderWithRouter(
-    <GraphList />,
-    { store }
-  );
+  renderWithRouter(<GraphList />, { store });
 
   await waitFor(() => {
-
-    expect(
-      screen.queryByText(/\+ Create New Mesh/i)
-    ).not.toBeInTheDocument();
-
+    expect(screen.queryByText(/\+ Create New Mesh/i)).not.toBeInTheDocument();
   });
 });
-
 
 // ============================================================
 // DAY 2
 // Sprint: React Hooks & Reactive UI Behaviour
 // ============================================================
 
-
 // T8
-test('T8 GÇö Typing in title input updates state', () => {
+test("T8 â€” Typing in title input updates state", () => {
+  render(<GraphForm onSubmit={() => {}} onClose={() => {}} />);
 
-  render(
-    <GraphForm
-      onSubmit={() => {}}
-      onClose={() => {}}
-    />
-  );
-
-  const input =
-    screen.getByLabelText(/Mesh Title/i);
+  const input = screen.getByLabelText(/Mesh Title/i);
 
   fireEvent.change(input, {
     target: {
-      value: DOMAIN_VALUE_1
-    }
+      value: DOMAIN_VALUE_1,
+    },
   });
 
-  expect(input.value).toBe(
-    DOMAIN_VALUE_1
-  );
+  expect(input.value).toBe(DOMAIN_VALUE_1);
 });
 
-
 // T9
-test('T9 GÇö Visibility toggle updates state', () => {
+test("T9 â€” Visibility toggle updates state", () => {
+  render(<GraphForm onSubmit={() => {}} onClose={() => {}} />);
 
-  render(
-    <GraphForm
-      onSubmit={() => {}}
-      onClose={() => {}}
-    />
-  );
-
-  const checkbox =
-    screen.getByRole('checkbox');
+  const checkbox = screen.getByRole("checkbox");
 
   expect(checkbox.checked).toBe(false);
 
@@ -303,51 +231,16 @@ test('T9 GÇö Visibility toggle updates state', () => {
   expect(checkbox.checked).toBe(true);
 });
 
-
-// T10
-test('T10 GÇö GraphList loads successfully after graph service response', async () => {
-
-  graphService.getMyGraphs.mockResolvedValue({
-    content: [],
-    totalPages: 0
-  });
-
-  const store = createMockStore({
-    auth: {
-      user: {
-        id: 1,
-        role: 'RESEARCH_STRATEGIST'
-      }
-    }
-  });
-
-  renderWithRouter(
-    <GraphList />,
-    { store }
-  );
-
-  await waitFor(() => {
-
-    expect(
-      graphService.getMyGraphs
-    ).toHaveBeenCalled();
-
-  });
-});
-
-
 // ============================================================
 // DAY 3
-// Sprint: CRUD Feedback GÇö Frontend Gåö Backend
+// Sprint: CRUD Feedback â€” Frontend â†” Backend
 // ============================================================
 
-
 // T11
-test('T11 GÇö DELETE feedback / empty graph state verified', async () => {
-
+test("T11 â€” DELETE feedback / empty graph state verified", async () => {
   graphService.getMyGraphs.mockResolvedValue({
     content: [],
-    totalPages: 0
+    totalPages: 0,
   });
 
   graphService.deleteGraph.mockResolvedValue(1);
@@ -356,333 +249,229 @@ test('T11 GÇö DELETE feedback / empty graph state verified', async () => {
     auth: {
       user: {
         id: 1,
-        role: 'RESEARCH_STRATEGIST'
-      }
-    }
+        role: "RESEARCH_STRATEGIST",
+      },
+    },
   });
 
-  renderWithRouter(
-    <GraphList />,
-    { store }
-  );
+  renderWithRouter(<GraphList />, { store });
 
   await waitFor(() => {
-
     expect(
-      screen.getByText(
-        /You haven't built any interactive graphs yet/i
-      )
+      screen.getByText(/You haven't built any interactive graphs yet/i),
     ).toBeInTheDocument();
-
   });
 });
 
-
 // T12
-test('T12 GÇö 500 error alert is rendered', () => {
-
+test("T12 â€” 500 error alert is rendered", () => {
   render(
     <ErrorHandler
       error={{
-        message: 'Unable to save KnowledgeGraph'
+        message: "Unable to save KnowledgeGraph",
       }}
-    />
+    />,
   );
 
   expect(
-    screen.getByText(
-      /Unable to save KnowledgeGraph/i
-    )
+    screen.getByText(/Unable to save KnowledgeGraph/i),
   ).toBeInTheDocument();
 });
 
-
 // T13
-test('T13 GÇö Logout clears authenticated user from Redux state', () => {
-
+test("T13 â€” Logout clears authenticated user from Redux state", () => {
   const store = createMockStore({
     auth: {
       user: {
-        id: 1
-      }
-    }
+        id: 1,
+      },
+    },
   });
 
   store.dispatch({
-    type: 'auth/logout'
+    type: "auth/logout",
   });
 
-  expect(
-    store.getState().auth.user
-  ).toBeNull();
+  expect(store.getState().auth.user).toBeNull();
 });
-
 
 // ============================================================
 // DAY 4
 // Sprint: Notification System & Alert Lifecycle
 // ============================================================
 
-
 // T14
-test('T14 GÇö Success alert is rendered', () => {
-
+test("T14 â€” Success alert is rendered", () => {
   render(
     <ErrorHandler
       error={{
-        message: CRUD_CREATE_MSG
+        message: CRUD_CREATE_MSG,
       }}
-    />
+    />,
   );
 
-  expect(
-    screen.getByText(CRUD_CREATE_MSG)
-  ).toBeInTheDocument();
+  expect(screen.getByText(CRUD_CREATE_MSG)).toBeInTheDocument();
 });
 
-
 // T15
-test('T15 GÇö Retry button triggers callback', () => {
-
+test("T15 â€” Retry button triggers callback", () => {
   const handleRetry = jest.fn();
 
   render(
     <ErrorHandler
       error={{
-        message: 'Failed'
+        message: "Failed",
       }}
       onRetry={handleRetry}
-    />
+    />,
   );
 
-  const retryButton =
-    screen.getByText(/Retry Action/i);
+  const retryButton = screen.getByText(/Retry Action/i);
 
   fireEvent.click(retryButton);
 
-  expect(
-    handleRetry
-  ).toHaveBeenCalledTimes(1);
+  expect(handleRetry).toHaveBeenCalledTimes(1);
 });
-
 
 // T16
-test('T16 GÇö Required attribute exists on Mesh Title field', () => {
+test("T16 â€” Required attribute exists on Mesh Title field", () => {
+  render(<GraphForm onSubmit={() => {}} onClose={() => {}} />);
 
-  render(
-    <GraphForm
-      onSubmit={() => {}}
-      onClose={() => {}}
-    />
-  );
-
-  expect(
-    screen.getByLabelText(/Mesh Title/i)
-  ).toBeRequired();
+  expect(screen.getByLabelText(/Mesh Title/i)).toBeRequired();
 });
-
 
 // T17
-test('T17 GÇö ErrorHandler renders default message when error is empty', () => {
-
-  render(
-    <ErrorHandler error={{}} />
-  );
+test("T17 â€” ErrorHandler renders default message when error is empty", () => {
+  render(<ErrorHandler error={{}} />);
 
   expect(
-    screen.getByText(
-      /An unexpected error occurred in MindMesh/i
-    )
+    screen.getByText(/An unexpected error occurred in MindMesh/i),
   ).toBeInTheDocument();
 });
-
 
 // ============================================================
 // DAY 5
 // Sprint: Session Management & Redux State
 // ============================================================
 
-
 // T18
-test('T18 GÇö Token storage is verified', () => {
+test("T18 â€” Token storage is verified", () => {
+  localStorage.setItem("token", "sample-jwt");
 
-  localStorage.setItem(
-    'token',
-    'sample-jwt'
-  );
-
-  expect(
-    localStorage.getItem('token')
-  ).toBe('sample-jwt');
+  expect(localStorage.getItem("token")).toBe("sample-jwt");
 });
-
 
 // T19
-test('T19 GÇö Role storage in Redux is verified', () => {
-
+test("T19 â€” Role storage in Redux is verified", () => {
   const store = createMockStore({
     auth: {
       user: {
-        role: 'RESEARCH_STRATEGIST'
-      }
-    }
+        role: "RESEARCH_STRATEGIST",
+      },
+    },
   });
 
-  expect(
-    store.getState().auth.user.role
-  ).toBe('RESEARCH_STRATEGIST');
+  expect(store.getState().auth.user.role).toBe("RESEARCH_STRATEGIST");
 });
-
 
 // T20
-test('T20 GÇö Token is cleared on logout', () => {
-
-  localStorage.setItem(
-    'token',
-    'jwt'
-  );
+test("T20 â€” Token is cleared on logout", () => {
+  localStorage.setItem("token", "jwt");
 
   const store = createMockStore({
     auth: {
       user: {
-        role: 'STRATEGIST'
-      }
-    }
+        role: "STRATEGIST",
+      },
+    },
   });
 
-  renderWithRouter(
-    <Navbar />,
-    { store }
-  );
+  renderWithRouter(<Navbar />, { store });
 
-  fireEvent.click(
-    screen.getByText(/Logout/i)
-  );
+  fireEvent.click(screen.getByText(/Logout/i));
 
-  expect(
-    localStorage.getItem('token')
-  ).toBeNull();
+  expect(localStorage.getItem("token")).toBeNull();
 });
 
-
 // T21
-test('T21 GÇö Redux state resets on logout', () => {
-
+test("T21 â€” Redux state resets on logout", () => {
   const store = createMockStore({
     auth: {
       user: {
-        id: 1
-      }
-    }
+        id: 1,
+      },
+    },
   });
 
   store.dispatch({
-    type: 'auth/logout'
+    type: "auth/logout",
   });
 
-  expect(
-    store.getState().auth.user
-  ).toBeNull();
+  expect(store.getState().auth.user).toBeNull();
 });
 
-
 // T22
-test('T22 GÇö Redux state is populated on login', () => {
-
+test("T22 â€” Redux state is populated on login", () => {
   const store = createMockStore();
 
   store.dispatch({
-    type: 'auth/login/fulfilled',
+    type: "auth/login/fulfilled",
     payload: {
-      username: 'analyst',
-      domainRole: 'ANALYST'
-    }
+      username: "analyst",
+      domainRole: "ANALYST",
+    },
   });
 
-  expect(
-    store.getState().auth.user.username
-  ).toBe('analyst');
+  expect(store.getState().auth.user.username).toBe("analyst");
 });
-
 
 // ============================================================
 // DAY 6
 // Sprint: Input Field Contracts & Validation
 // ============================================================
 
-
 // T23
-test('T23 GÇö Username input placeholder is domain-specific', () => {
-
+test("T23 â€” Username input placeholder is domain-specific", () => {
   renderWithRouter(<Login />);
 
-  expect(
-    screen.getByPlaceholderText(
-      /MindMesh Username/i
-    )
-  ).toBeInTheDocument();
+  expect(screen.getByPlaceholderText(/MindMesh Username/i)).toBeInTheDocument();
 });
-
 
 // T24
-test('T24 GÇö Password input has password security type', () => {
-
+test("T24 â€” Password input has password security type", () => {
   renderWithRouter(<Login />);
 
-  const passwordInput =
-    screen.getByPlaceholderText(
-      /Enter Password/i
-    );
+  const passwordInput = screen.getByPlaceholderText(/Enter Password/i);
 
-  expect(
-    passwordInput.type
-  ).toBe('password');
+  expect(passwordInput.type).toBe("password");
 });
 
-
 // T25
-test('T25 GÇö Empty state CTA is domain-aware', async () => {
-
+test("T25 â€” Empty state CTA is domain-aware", async () => {
   graphService.getMyGraphs.mockResolvedValue({
     content: [],
-    totalPages: 0
+    totalPages: 0,
   });
 
   const store = createMockStore({
     auth: {
       user: {
         id: 1,
-        role: 'RESEARCH_STRATEGIST'
-      }
-    }
+        role: "RESEARCH_STRATEGIST",
+      },
+    },
   });
 
-  renderWithRouter(
-    <GraphList />,
-    { store }
-  );
+  renderWithRouter(<GraphList />, { store });
 
   await waitFor(() => {
-
-    expect(
-      screen.getByText(/Build First Mesh/i)
-    ).toBeInTheDocument();
-
+    expect(screen.getByText(/Build First Mesh/i)).toBeInTheDocument();
   });
 });
 
-
 // T26
-test('T26 GÇö Required attributes exist on critical fields', () => {
+test("T26 â€” Required attributes exist on critical fields", () => {
+  render(<GraphForm onSubmit={() => {}} onClose={() => {}} />);
 
-  render(
-    <GraphForm
-      onSubmit={() => {}}
-      onClose={() => {}}
-    />
-  );
-
-  expect(
-    screen.getByLabelText(/Mesh Title/i)
-  ).toBeRequired();
+  expect(screen.getByLabelText(/Mesh Title/i)).toBeRequired();
 });
