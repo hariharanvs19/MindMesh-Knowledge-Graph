@@ -1,33 +1,40 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../store/slices/authSlice";
 import "./Account.css";
 
 function Account() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const authUser = useSelector((state) => state.auth?.user);
 
   const username =
-    localStorage.getItem("username") || "User";
+    authUser?.username ||
+    localStorage.getItem("username") ||
+    "User";
 
   const role =
-    localStorage.getItem("role") || "VIEW_ANALYST";
+    authUser?.role ||
+    authUser?.domainRole ||
+    localStorage.getItem("role") ||
+    "VIEW_ANALYST";
 
   const email =
-    localStorage.getItem("email") || "Not available";
+    authUser?.email ||
+    localStorage.getItem("email") ||
+    "Not available";
 
   const formatRole = (value) => {
-    return value
+    return String(value)
       .replace(/_/g, " ")
       .toLowerCase()
       .replace(/\b\w/g, (char) => char.toUpperCase());
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("username");
-    localStorage.removeItem("role");
-    localStorage.removeItem("email");
-    localStorage.removeItem("userId");
-
+    dispatch(logout());
     navigate("/login");
   };
 

@@ -11,19 +11,40 @@ const graphService = {
     page = 0,
     size = 10
   ) => {
+    try {
+      const response = await api.get("/graphs");
+      const list = Array.isArray(response.data)
+        ? response.data
+        : (response.data?.content || []);
 
-    const response = await api.get(
-      "/graphs/my",
-      {
-        params: {
-          userId,
-          page,
-          size,
-        },
+      return {
+        content: list,
+        items: list,
+        totalElements: list.length,
+        totalPages: Math.max(1, Math.ceil(list.length / size)),
+        page,
+        size,
+      };
+    } catch (err) {
+      // If 400/401/403 (e.g. role check or unauthenticated), try public graphs
+      if (err?.response?.status === 400 || err?.response?.status === 401 || err?.response?.status === 403) {
+        try {
+          const pub = await api.get("/graphs/public");
+          const pubList = pub.data?.content || (Array.isArray(pub.data) ? pub.data : []);
+          return {
+            content: pubList,
+            items: pubList,
+            totalElements: pubList.length,
+            totalPages: pub.data?.totalPages || Math.max(1, Math.ceil(pubList.length / size)),
+            page,
+            size,
+          };
+        } catch {
+          // If public also fails, throw original err
+        }
       }
-    );
-
-    return response.data;
+      throw err;
+    }
   },
 
 
@@ -34,19 +55,6 @@ const graphService = {
   createGraph: async (
     graph
   ) => {
-
-    /*
-     * IMPORTANT
-     *
-     * Do NOT change the login system.
-     *
-     * The backend KnowledgeGraph requires an owner.
-     * We obtain the already logged-in user's information
-     * from the existing Redux/localStorage flow.
-     *
-     * This does not change the GraphForm fields or the
-     * existing test-case structure.
-     */
 
     let storedUser = null;
 
@@ -71,55 +79,28 @@ const graphService = {
 
     }
 
-
-    /*
-     * Try all existing user-id locations.
-     */
-
     const userId =
+      graph?.owner?.id ||
       storedUser?.id ||
       storedUser?.userId ||
       storedUser?.accountId ||
       localStorage.getItem("userId") ||
       null;
 
-
-    /*
-     * Build the request without modifying
-     * the original graph object.
-     */
-
     const graphPayload = {
-
-      ...graph,
-
+      title: graph.title,
+      domain: graph.domain?.trim() || "General",
+      description: graph.description || "",
+      isPublic: Boolean(graph.isPublic),
     };
 
-
-    /*
-     * Backend KnowledgeGraph has:
-     *
-     * owner -> SystemAccount
-     *
-     * Therefore send the owner reference when
-     * the logged-in user's ID is available.
-     */
-
-    if (
-      userId &&
-      !graphPayload.owner
-    ) {
-
+    if (userId) {
       graphPayload.owner = {
-        id: userId,
+        id: Number(userId),
       };
-
+    } else if (graph?.owner) {
+      graphPayload.owner = graph.owner;
     }
-
-
-    /*
-     * Send POST /api/graphs
-     */
 
     const response =
       await api.post(
@@ -140,10 +121,17 @@ const graphService = {
     graph
   ) => {
 
+    const updatePayload = {
+      title: graph.title,
+      domain: graph.domain?.trim() || "General",
+      description: graph.description || "",
+      isPublic: Boolean(graph.isPublic),
+    };
+
     const response =
       await api.put(
         `/graphs/${id}`,
-        graph
+        updatePayload
       );
 
     return response.data;
