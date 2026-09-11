@@ -149,7 +149,9 @@ const SemanticSearch = () => {
           }}
         >
           <div style={{ fontSize: "36px", marginBottom: "12px" }}>🔍</div>
-          <h3 style={{ margin: "0 0 8px", fontSize: "18px" }}>No Matching Knowledge Graphs Found</h3>
+          <h3 style={{ margin: "0 0 8px", fontSize: "18px" }}>
+            {searched && query ? `No Matching Results for "${query}"` : "No Matching Knowledge Graphs Found"}
+          </h3>
           <p style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "13px" }}>
             Try refining your query keywords or explore other conceptual domains.
           </p>

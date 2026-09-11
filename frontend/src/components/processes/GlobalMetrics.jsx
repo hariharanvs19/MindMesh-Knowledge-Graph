@@ -44,6 +44,11 @@ const GlobalMetrics = () => {
       </div>
 
       {/* Main Metric Cards */}
+      {loading && !stats && (
+        <div style={{ padding: "8px 0 16px", color: "rgba(244, 114, 182, 0.8)", fontSize: "13px" }}>
+          Refreshing platform telemetry...
+        </div>
+      )}
       <StatCards />
 
       {/* Detailed Diagnostics Panels */}
