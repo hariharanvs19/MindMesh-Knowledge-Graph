@@ -4,6 +4,8 @@ import React, {
   useState,
 } from "react";
 
+import { useNavigate } from "react-router-dom";
+
 import {
   useDispatch,
   useSelector,
@@ -15,12 +17,14 @@ import {
   deleteGraph,
 } from "../../store/slices/graphSlice";
 
+import graphService from "../../services/graphService";
 import EmptyState from "../common/EmptyState";
 import GraphForm from "./GraphForm";
 import "./GraphList.css";
 
 const GraphList = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   // ============================================================
   // REDUX STATE

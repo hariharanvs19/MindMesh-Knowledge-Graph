@@ -213,25 +213,24 @@ const graphSlice =
             const response =
               action.payload || {};
 
+            if (Array.isArray(response)) {
+              state.items = response;
+              state.totalPages = 1;
+              state.totalElements = response.length;
+            } else {
+              state.items =
+                response.content ||
+                response.items ||
+                [];
 
-            /*
-             * Spring Boot Page response
-             */
+              state.totalPages =
+                response.totalPages ||
+                0;
 
-            state.items =
-              response.content ||
-              response.items ||
-              [];
-
-
-            state.totalPages =
-              response.totalPages ||
-              0;
-
-
-            state.totalElements =
-              response.totalElements ??
-              state.items.length;
+              state.totalElements =
+                response.totalElements ??
+                state.items.length;
+            }
 
           }
         )
