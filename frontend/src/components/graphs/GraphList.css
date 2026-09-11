@@ -9,22 +9,22 @@
   padding: 56px 32px 80px;
   background:
     radial-gradient(
-      circle at 10% 15%,
-      rgba(255, 102, 190, 0.13),
+      circle at 15% 45%,
+      rgba(255, 180, 225, 0.28),
       transparent 32%
     ),
     radial-gradient(
-      circle at 90% 35%,
-      rgba(181, 92, 255, 0.13),
+      circle at 82% 55%,
+      rgba(210, 170, 255, 0.28),
       transparent 35%
     ),
     linear-gradient(
-      135deg,
-      #fff8fd 0%,
-      #fffaff 45%,
-      #f9f3ff 100%
+      120deg,
+      #fff7fc 0%,
+      #fdf5fc 48%,
+      #f7efff 100%
     );
-  color: #171321;
+  color: #171322;
 }
 
 .graph-container {
@@ -713,6 +713,25 @@
 .delete-graph-button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.edit-graph-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #eadfea !important;
+  border-radius: 9px;
+  background: #ffffff !important;
+  color: #d11691 !important;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-graph-button:hover {
+  border-color: #d11691 !important;
+  background: #fff6fc !important;
 }
 
 /* ============================================================
