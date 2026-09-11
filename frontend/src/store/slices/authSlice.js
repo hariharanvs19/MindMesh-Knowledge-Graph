@@ -143,7 +143,13 @@ const authSlice = createSlice({
       state.success = false;
 
       localStorage.removeItem("token");
+      localStorage.removeItem("accessToken");
       localStorage.removeItem("user");
+      localStorage.removeItem("role");
+      localStorage.removeItem("domainRole");
+      localStorage.removeItem("userId");
+      localStorage.removeItem("username");
+      localStorage.removeItem("email");
 
     },
 

@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { loginUser } from "../store/slices/authSlice";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -28,86 +31,34 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/auth/login",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify({
-            username: username.trim(),
-            password: password,
-          }),
-        }
+      const resultAction = await dispatch(
+        loginUser({
+          username: username.trim(),
+          password: password,
+        })
       );
 
-      let data = {};
+      if (loginUser.fulfilled.match(resultAction)) {
+        navigate("/account", {
+          replace: true,
+        });
+      } else {
+        const payloadMsg =
+          resultAction.payload?.message ||
+          resultAction.payload ||
+          resultAction.error?.message ||
+          "Invalid username or password";
 
-      try {
-        data = await response.json();
-      } catch {
-        data = {};
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          data.message ||
-            data.error ||
-            "Invalid username or password"
+        setError(
+          typeof payloadMsg === "string"
+            ? payloadMsg
+            : "Invalid username or password"
         );
       }
-
-      /* =====================================================
-         SAVE LOGIN INFORMATION
-      ===================================================== */
-
-      if (data.accessToken) {
-        localStorage.setItem(
-          "accessToken",
-          data.accessToken
-        );
-      }
-
-      localStorage.setItem(
-        "username",
-        data.username || username.trim()
-      );
-
-      if (data.role) {
-        localStorage.setItem(
-          "role",
-          data.role
-        );
-      }
-
-      if (data.id !== undefined && data.id !== null) {
-        localStorage.setItem(
-          "userId",
-          String(data.id)
-        );
-      }
-
-      if (data.email) {
-        localStorage.setItem(
-          "email",
-          data.email
-        );
-      }
-
-      /* =====================================================
-         LOGIN SUCCESS
-         REDIRECT TO ACCOUNT PAGE
-      ===================================================== */
-
-      navigate("/account", {
-        replace: true,
-      });
     } catch (err) {
       setError(
-        err.message ||
+        err?.response?.data?.message ||
+          err?.message ||
           "Unable to connect to server."
       );
     } finally {
