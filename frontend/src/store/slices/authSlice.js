@@ -10,8 +10,24 @@ import authService from "../../services/authService";
 // INITIAL STATE
 // ============================================================
 
+// ============================================================
+// INITIAL STATE
+// ============================================================
+
+const getInitialUser = () => {
+  try {
+    const raw = localStorage.getItem("user");
+    if (raw) {
+      return JSON.parse(raw);
+    }
+  } catch {
+    // Ignore JSON parse errors
+  }
+  return null;
+};
+
 const initialState = {
-  user: null,
+  user: getInitialUser(),
   loading: false,
   error: null,
   success: false
@@ -60,25 +76,30 @@ export const loginUser = createAsyncThunk(
         await authService.login(credentials);
 
       // Backend returns accessToken
-      if (response?.accessToken) {
-
-        localStorage.setItem(
-          "token",
-          response.accessToken
-        );
+      const token = response?.accessToken || "";
+      if (token) {
+        localStorage.setItem("token", token);
+        localStorage.setItem("accessToken", token);
       }
 
       // Store user information
+      const roleName = response?.role || response?.domainRole || "";
       const user = {
         id: response.id,
         username: response.username,
-        role: response.role
+        role: roleName,
+        domainRole: roleName
       };
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify(user)
-      );
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("role", roleName);
+      localStorage.setItem("domainRole", roleName);
+      if (response.id !== undefined && response.id !== null) {
+        localStorage.setItem("userId", String(response.id));
+      }
+      if (response.username) {
+        localStorage.setItem("username", response.username);
+      }
 
       return user;
 
