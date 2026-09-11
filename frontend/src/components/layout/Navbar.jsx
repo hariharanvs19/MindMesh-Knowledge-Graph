@@ -45,8 +45,20 @@ function Navbar() {
           Mind Graphs
         </Link>
 
+        <Link to="/search">
+          Search
+        </Link>
+
+        <Link to="/collaboration">
+          Collaboration
+        </Link>
+
         <Link to="/activity">
           Activity Logs
+        </Link>
+
+        <Link to="/insights">
+          Insights
         </Link>
 
         {/* T6: ADMIN ONLY */}
