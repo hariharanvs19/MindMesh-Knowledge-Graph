@@ -1,0 +1,94 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 36px;
+  background: rgba(18, 10, 27, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(229, 20, 140, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand a {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff41b4, #b24bf3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: #ffffff;
+  background: rgba(229, 20, 140, 0.15);
+}
+
+.navbar-links a.admin-button {
+  background: linear-gradient(135deg, rgba(229, 20, 140, 0.2), rgba(138, 43, 226, 0.25));
+  border: 1px solid rgba(229, 20, 140, 0.4);
+  color: #ff6ec7;
+  font-weight: 600;
+}
+
+.navbar-links a.admin-button:hover {
+  background: linear-gradient(135deg, rgba(229, 20, 140, 0.35), rgba(138, 43, 226, 0.4));
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(229, 20, 140, 0.4);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-user span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-user button {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.navbar-user button:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
