@@ -61,6 +61,29 @@ function Account() {
 
 
         <nav className="mm-account-nav">
+          <Link to="/dashboard">
+            Dashboard
+          </Link>
+
+          <Link to="/graphs">
+            Knowledge Graphs
+          </Link>
+
+          <Link to="/search">
+            Search
+          </Link>
+
+          <Link to="/collaboration">
+            Collaboration
+          </Link>
+
+          <Link to="/activity">
+            Activity Logs
+          </Link>
+
+          <Link to="/insights">
+            Insights
+          </Link>
 
           <Link
             to="/account"
@@ -68,11 +91,6 @@ function Account() {
           >
             Account
           </Link>
-
-          <Link to="/graphs">
-            Knowledge Graphs
-          </Link>
-
         </nav>
 
 

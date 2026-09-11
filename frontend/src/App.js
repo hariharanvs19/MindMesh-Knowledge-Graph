@@ -14,6 +14,14 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import Account from "./components/Account";
 import GraphList from "./components/graphs/GraphList";
+import Navbar from "./components/layout/Navbar";
+import Dashboard from "./components/dashboard/Dashboard";
+import GraphCanvas from "./components/canvas/GraphCanvas";
+import ActivityLog from "./components/processes/ActivityLog";
+import Collaboration from "./components/processes/Collaboration";
+import GlobalMetrics from "./components/processes/GlobalMetrics";
+import SemanticSearch from "./components/processes/SemanticSearch";
+import Discovery from "./components/processes/Discovery";
 
 import "./App.css";
 
@@ -602,19 +610,23 @@ function LandingPage() {
 
 
 /* =========================================================
-   APP ROUTER
+   APP LAYOUT & ROUTER
 ========================================================= */
 
-function App() {
-
+function AppLayout({ children }) {
   return (
+    <div className="mm-app-shell">
+      <Navbar />
+      <div className="mm-app-content">{children}</div>
+    </div>
+  );
+}
 
+function App() {
+  return (
     <Provider store={store}>
-
       <BrowserRouter>
-
         <Routes>
-
           <Route
             path="/"
             element={<LandingPage />}
@@ -637,7 +649,84 @@ function App() {
 
           <Route
             path="/graphs"
-            element={<GraphList />}
+            element={
+              <AppLayout>
+                <GraphList />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/dashboard"
+            element={
+              <AppLayout>
+                <Dashboard />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <AppLayout>
+                <Dashboard />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/activity"
+            element={
+              <AppLayout>
+                <ActivityLog />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/collaboration"
+            element={
+              <AppLayout>
+                <Collaboration />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/insights"
+            element={
+              <AppLayout>
+                <GlobalMetrics />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/search"
+            element={
+              <AppLayout>
+                <SemanticSearch />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/discovery"
+            element={
+              <AppLayout>
+                <Discovery />
+              </AppLayout>
+            }
+          />
+
+          <Route
+            path="/graph/:id"
+            element={<GraphCanvas />}
+          />
+
+          <Route
+            path="/canvas/:id"
+            element={<GraphCanvas />}
           />
 
           <Route
@@ -649,13 +738,9 @@ function App() {
               />
             }
           />
-
         </Routes>
-
       </BrowserRouter>
-
     </Provider>
-
   );
 }
 
