@@ -45,6 +45,7 @@ const NodeElement = ({
       onMouseDown={handleMouseDown}
       style={{ cursor: "grab", userSelect: "none" }}
     >
+      <title>{label}{rawContent ? `: ${rawContent}` : ""}</title>
       {/* Glow filter / halo when selected */}
       {isSelected && (
         <circle

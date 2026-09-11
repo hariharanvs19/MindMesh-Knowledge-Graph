@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import graphService from "../../services/graphService";
 import nodeService from "../../services/nodeService";
@@ -347,7 +347,7 @@ const GraphCanvas = () => {
                 gap: "10px",
               }}
             >
-              {graph?.title || `KnowledgeGraph #${graphId}`}
+              {loading && !graph ? "Loading KnowledgeGraph..." : graph?.title || `KnowledgeGraph #${graphId}`}
               {graph?.domain && (
                 <span
                   style={{
