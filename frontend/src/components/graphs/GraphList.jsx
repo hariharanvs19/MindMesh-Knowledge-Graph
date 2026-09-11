@@ -143,6 +143,9 @@ const GraphList = () => {
   const [showForm, setShowForm] =
     useState(false);
 
+  const [editingGraph, setEditingGraph] =
+    useState(null);
+
   const [feedback, setFeedback] =
     useState("");
 
@@ -154,13 +157,9 @@ const GraphList = () => {
   // ============================================================
 
   useEffect(() => {
-    if (!userId) {
-      return;
-    }
-
     dispatch(
       fetchMyGraphs({
-        userId,
+        userId: userId || null,
         page,
         size: 10,
       })
@@ -233,16 +232,40 @@ const GraphList = () => {
     }
 
     setFeedback("");
+    setEditingGraph(null);
     setShowForm(true);
   };
 
   // ============================================================
-  // CREATE GRAPH
+  // CREATE / UPDATE GRAPH
   // ============================================================
 
   const handleCreateGraph = async (graph) => {
     try {
       setFeedback("");
+
+      if (editingGraph) {
+        await graphService.updateGraph(
+          editingGraph.id,
+          graph
+        );
+
+        setFeedback(
+          "KnowledgeGraph updated successfully."
+        );
+
+        setEditingGraph(null);
+        setShowForm(false);
+
+        dispatch(
+          fetchMyGraphs({
+            userId: userId || null,
+            page,
+            size: 10,
+          })
+        );
+        return;
+      }
 
       // Keep the existing createGraph logic unchanged.
       const result =
@@ -260,18 +283,17 @@ const GraphList = () => {
         );
 
         setShowForm(false);
+        setEditingGraph(null);
 
         setPage(0);
 
-        if (userId) {
-          dispatch(
-            fetchMyGraphs({
-              userId,
-              page: 0,
-              size: 10,
-            })
-          );
-        }
+        dispatch(
+          fetchMyGraphs({
+            userId: userId || null,
+            page: 0,
+            size: 10,
+          })
+        );
       } else {
         /*
          * Improved error extraction only.
@@ -591,17 +613,19 @@ const GraphList = () => {
         )}
 
         {/* ======================================================
-            CREATE FORM
+            CREATE / EDIT FORM
         ====================================================== */}
 
         {showForm && isPrivileged && (
           <GraphForm
+            graph={editingGraph}
             onSubmit={
               handleCreateGraph
             }
-            onClose={() =>
-              setShowForm(false)
-            }
+            onClose={() => {
+              setShowForm(false);
+              setEditingGraph(null);
+            }}
           />
         )}
 
@@ -728,13 +752,37 @@ const GraphList = () => {
                         type="button"
                         className="open-graph-button"
                         onClick={() => {
-                          setFeedback(
-                            "Graph opening is ready to be connected to the GraphCanvas page."
-                          );
+                          if (graphId) {
+                            navigate(`/graph/${graphId}`);
+                          }
                         }}
                       >
                         Open Graph
                       </button>
+
+                      {isPrivileged && (
+                        <button
+                          type="button"
+                          className="edit-graph-button"
+                          style={{
+                            background: "rgba(255, 255, 255, 0.06)",
+                            border: "1px solid rgba(229, 20, 140, 0.4)",
+                            color: "#e5148c",
+                            padding: "8px 16px",
+                            borderRadius: "8px",
+                            cursor: "pointer",
+                            fontWeight: "600",
+                            fontSize: "13px",
+                            transition: "all 0.2s ease"
+                          }}
+                          onClick={() => {
+                            setEditingGraph(graph);
+                            setShowForm(true);
+                          }}
+                        >
+                          Edit
+                        </button>
+                      )}
 
                       {isPrivileged && (
                         <button
