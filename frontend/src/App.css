@@ -2106,3 +2106,544 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   MINDMESH LIGHT THEME — DASHBOARD, WORKSPACE, PROCESSES
+   Soft Light Pink / Light Lavender Glassmorphism Theme
+   Matching Login & Register Pages
+   ========================================================= */
+
+/* App Shell */
+.mm-app-shell {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 15% 45%,
+      rgba(255, 180, 225, 0.28),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 82% 55%,
+      rgba(210, 170, 255, 0.28),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #fff7fc 0%,
+      #fdf5fc 48%,
+      #f7efff 100%
+    );
+  color: #171322;
+}
+
+/* Page Containers */
+.dashboard-page,
+.activity-log-page,
+.collaboration-page,
+.global-metrics-page,
+.semantic-search-page,
+.graph-canvas-page {
+  background:
+    radial-gradient(
+      circle at 15% 45%,
+      rgba(255, 180, 225, 0.28),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 82% 55%,
+      rgba(210, 170, 255, 0.28),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #fff7fc 0%,
+      #fdf5fc 48%,
+      #f7efff 100%
+    ) !important;
+  color: #171322 !important;
+}
+
+/* Headings & Descriptions */
+.dashboard-page h1,
+.activity-log-page h1,
+.collaboration-page h1,
+.global-metrics-page h1,
+.semantic-search-page h1,
+.graph-canvas-page h1 {
+  color: #171322 !important;
+}
+
+.dashboard-page p,
+.activity-log-page p,
+.collaboration-page p,
+.global-metrics-page p,
+.semantic-search-page p,
+.graph-canvas-page p {
+  color: #6e6677 !important;
+}
+
+/* Dashboard Action Buttons */
+.dashboard-page a[href="/search"],
+.dashboard-page a[href="/collaboration"] {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #514758 !important;
+  box-shadow: 0 4px 12px rgba(116, 45, 107, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+.dashboard-page a[href="/search"]:hover,
+.dashboard-page a[href="/collaboration"]:hover {
+  border-color: #d11691 !important;
+  color: #d11691 !important;
+}
+
+/* Stat Cards */
+.stat-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 14px 32px rgba(116, 45, 107, 0.08),
+    0 4px 12px rgba(40, 20, 50, 0.03) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.stat-card > div:nth-child(2) {
+  color: #171322 !important;
+}
+
+.stat-card > div:nth-child(3) {
+  color: #6e6677 !important;
+}
+
+/* Glassmorphism Cards & Panels */
+.recent-activity-card,
+.system-health-panel,
+.ai-orchestrator-panel,
+.export-hub-panel,
+.capacity-bar-container {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 15px 35px rgba(116, 45, 107, 0.08),
+    0 4px 12px rgba(40, 20, 50, 0.03) !important;
+  color: #171322 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.recent-activity-card h3,
+.system-health-panel h3,
+.ai-orchestrator-panel h3,
+.export-hub-panel h3 {
+  color: #171322 !important;
+}
+
+/* Recent Activity List Items */
+.recent-activity-card > div:last-child > div {
+  background: #fdfafd !important;
+  border: 1px solid #f0e6f0 !important;
+  border-radius: 10px !important;
+}
+
+.recent-activity-card > div:last-child > div div {
+  color: #171322 !important;
+}
+
+.recent-activity-card > div:last-child > div div div:last-child,
+.recent-activity-card > div:last-child > div > span:last-child {
+  color: #7d7285 !important;
+}
+
+/* Capacity Bar */
+.capacity-bar-container span {
+  color: #171322 !important;
+}
+
+.capacity-bar-container span:last-child {
+  color: #6e6677 !important;
+}
+
+.capacity-bar-container > div:last-child {
+  background: #eee5ef !important;
+}
+
+/* System Health */
+.system-health-panel span {
+  color: #171322 !important;
+}
+
+.system-health-panel div:last-child {
+  color: #6e6677 !important;
+}
+
+.system-health-panel code {
+  background: rgba(229, 20, 140, 0.08);
+  color: #c01b8d;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.system-health-panel button {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #514758 !important;
+}
+
+.system-health-panel button:hover {
+  border-color: #d11691 !important;
+  color: #d11691 !important;
+}
+
+/* AI Orchestrator & Export Hub */
+.ai-orchestrator-panel p,
+.export-hub-panel p {
+  color: #6e6677 !important;
+}
+
+.ai-orchestrator-panel > div:last-child {
+  background: #fdfafd !important;
+  border: 1px solid rgba(229, 20, 140, 0.2) !important;
+  color: #171322 !important;
+}
+
+.ai-orchestrator-panel > div:last-child span,
+.ai-orchestrator-panel > div:last-child div {
+  color: #25202d !important;
+}
+
+/* Activity Log Page */
+.activity-log-page button {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #514758 !important;
+}
+
+.activity-log-page button:hover {
+  border-color: #d11691 !important;
+  color: #d11691 !important;
+}
+
+.activity-log-page > div:last-child {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  box-shadow: 0 15px 35px rgba(116, 45, 107, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.activity-log-page > div:last-child > div {
+  border-bottom: 1px solid #f0e6f0 !important;
+}
+
+.activity-log-page > div:last-child > div:hover {
+  background: #fdf9fc !important;
+}
+
+.activity-log-page > div:last-child > div div {
+  color: #171322 !important;
+}
+
+.activity-log-page > div:last-child > div div div:last-child,
+.activity-log-page > div:last-child > div > div:last-child {
+  color: #7d7285 !important;
+}
+
+/* Collaboration Page */
+.collaboration-page > div:nth-child(3) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  box-shadow: 0 15px 35px rgba(116, 45, 107, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.collaboration-page > div:nth-child(3) > div {
+  border-bottom: 1px solid #f0e6f0 !important;
+}
+
+.collaboration-page h3 {
+  color: #171322 !important;
+}
+
+.collaboration-page p {
+  color: #6e6677 !important;
+}
+
+.collaboration-page div[style*="position: fixed"],
+.collaboration-page div[style*="position: \"fixed\""] {
+  background: rgba(40, 20, 50, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.collaboration-page div[style*="position: fixed"] > div,
+.collaboration-page div[style*="position: \"fixed\""] > div {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(229, 20, 140, 0.25) !important;
+  box-shadow: 0 25px 60px rgba(116, 45, 107, 0.18), 0 8px 24px rgba(40, 20, 50, 0.06) !important;
+  color: #171322 !important;
+}
+
+.collaboration-page div[style*="position: fixed"] h3,
+.collaboration-page div[style*="position: \"fixed\""] h3 {
+  color: #171322 !important;
+}
+
+.collaboration-page div[style*="position: fixed"] label,
+.collaboration-page div[style*="position: \"fixed\""] label {
+  color: #292332 !important;
+}
+
+.collaboration-page div[style*="position: fixed"] select,
+.collaboration-page div[style*="position: fixed"] input,
+.collaboration-page div[style*="position: \"fixed\""] select,
+.collaboration-page div[style*="position: \"fixed\""] input {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #25202d !important;
+}
+
+.collaboration-page div[style*="position: fixed"] button[type="button"],
+.collaboration-page div[style*="position: \"fixed\""] button[type="button"] {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #514758 !important;
+}
+
+/* Global Metrics Page */
+.global-metrics-page > div:last-child > div {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  box-shadow: 0 15px 35px rgba(116, 45, 107, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.global-metrics-page > div:last-child > div p {
+  color: #6e6677 !important;
+}
+
+.global-metrics-page > div:last-child > div code {
+  background: rgba(229, 20, 140, 0.08);
+  color: #c01b8d;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.global-metrics-page > div:last-child > div > div:last-child {
+  background: #fdfafd !important;
+  border: 1px solid #f0e6f0 !important;
+  color: #171322 !important;
+}
+
+.global-metrics-page > div:last-child > div > div:last-child span {
+  color: #292332 !important;
+}
+
+/* Semantic Search Page */
+.semantic-search-page form {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(216, 26, 143, 0.25) !important;
+  box-shadow: 0 15px 35px rgba(116, 45, 107, 0.1) !important;
+}
+
+.semantic-search-page form input {
+  color: #171322 !important;
+}
+
+.semantic-search-page form input::placeholder {
+  color: #a29aa8 !important;
+}
+
+.semantic-search-page > div:last-child > div {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.28) !important;
+  box-shadow: 0 12px 30px rgba(116, 45, 107, 0.06) !important;
+  color: #171322 !important;
+}
+
+.semantic-search-page > div:last-child > div h3 {
+  color: #171322 !important;
+}
+
+.semantic-search-page > div:last-child > div p {
+  color: #6e6677 !important;
+}
+
+.semantic-search-page a {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #c01b8d !important;
+}
+
+.semantic-search-page a:hover {
+  border-color: #d11691 !important;
+  background: #fff6fc !important;
+}
+
+/* KnowledgeGraph Workspace Canvas Page */
+.graph-canvas-page header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid rgba(216, 26, 143, 0.12) !important;
+  box-shadow: 0 4px 20px rgba(41, 18, 54, 0.04) !important;
+}
+
+.graph-canvas-page header button {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #292332 !important;
+}
+
+.graph-canvas-page header button:hover {
+  border-color: #d11691 !important;
+  color: #d11691 !important;
+}
+
+.graph-canvas-page header button[title] {
+  background: rgba(168, 41, 223, 0.08) !important;
+  border: 1px solid rgba(168, 41, 223, 0.28) !important;
+  color: #8e24aa !important;
+}
+
+.graph-canvas-page header button:nth-last-child(2) {
+  background: rgba(229, 20, 140, 0.08) !important;
+  border: 1px solid rgba(229, 20, 140, 0.28) !important;
+  color: #c01b8d !important;
+}
+
+.graph-canvas-page header button:last-child {
+  background: linear-gradient(135deg, #df1491 0%, #a928e5 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(205, 22, 142, 0.25) !important;
+}
+
+/* Canvas Area & Grid */
+.graph-canvas-page > div:nth-child(2),
+.graph-canvas-page > div:nth-child(3) {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(229, 20, 140, 0.03) 0%,
+      transparent 60%
+    ) !important;
+}
+
+#canvas-grid circle {
+  fill: rgba(168, 41, 223, 0.14) !important;
+}
+
+/* Canvas Legend Box */
+.graph-canvas-page div[style*="bottom: 24px"],
+.graph-canvas-page div[style*="bottom: \"24px\""] {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(190, 160, 190, 0.3) !important;
+  box-shadow: 0 10px 30px rgba(116, 45, 107, 0.1) !important;
+}
+
+.graph-canvas-page div[style*="bottom: 24px"] span,
+.graph-canvas-page div[style*="bottom: \"24px\""] span {
+  color: #3b3246 !important;
+}
+
+/* Canvas Concept Nodes */
+.concept-node-group circle[r="40"] {
+  fill: #ffffff !important;
+  filter: drop-shadow(0 8px 22px rgba(116, 45, 107, 0.16)) !important;
+}
+
+.concept-node-group circle[r="34"] {
+  fill: rgba(253, 245, 252, 0.8) !important;
+}
+
+.concept-node-group text[y="-2"] {
+  fill: #171322 !important;
+  font-weight: 700 !important;
+}
+
+.concept-node-group text[y="14"] {
+  fill: #7d7285 !important;
+  font-weight: 600 !important;
+}
+
+/* Canvas Semantic Edges */
+.semantic-edge-group rect {
+  fill: #ffffff !important;
+  filter: drop-shadow(0 3px 8px rgba(116, 45, 107, 0.15)) !important;
+}
+
+.semantic-edge-group text[y="3"] {
+  fill: #171322 !important;
+  font-weight: 700 !important;
+}
+
+/* Canvas Modals */
+.edge-modal-backdrop,
+.node-modal-backdrop {
+  background: rgba(40, 20, 50, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.edge-modal-backdrop > div,
+.node-modal-backdrop > div,
+.node-modal-content {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(229, 20, 140, 0.25) !important;
+  box-shadow: 0 25px 60px rgba(116, 45, 107, 0.18), 0 8px 24px rgba(40, 20, 50, 0.06) !important;
+  color: #171322 !important;
+}
+
+.edge-modal-backdrop h3,
+.node-modal-backdrop h3 {
+  color: #171322 !important;
+}
+
+.edge-modal-backdrop label,
+.node-modal-backdrop label {
+  color: #292332 !important;
+}
+
+.edge-modal-backdrop select,
+.node-modal-backdrop select,
+.edge-modal-backdrop input,
+.node-modal-backdrop input,
+.node-modal-backdrop textarea {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #25202d !important;
+  border-radius: 9px !important;
+}
+
+.edge-modal-backdrop select:focus,
+.node-modal-backdrop select:focus,
+.edge-modal-backdrop input:focus,
+.node-modal-backdrop input:focus,
+.node-modal-backdrop textarea:focus {
+  border-color: #d21a91 !important;
+  box-shadow: 0 0 0 3px rgba(210, 26, 145, 0.09) !important;
+}
+
+.edge-modal-backdrop button[type="button"],
+.node-modal-backdrop button[type="button"] {
+  background: #ffffff !important;
+  border: 1px solid #ddd4df !important;
+  color: #514758 !important;
+}
+
+.edge-modal-backdrop button[type="button"]:hover,
+.node-modal-backdrop button[type="button"]:hover {
+  border-color: #d11691 !important;
+  color: #d11691 !important;
+}
+
+/* Mesh Preview SVG */
+.mesh-preview-svg {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(229, 20, 140, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(116, 45, 107, 0.06) !important;
+}
+
+.mesh-preview-empty {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(229, 20, 140, 0.15) !important;
+  color: #8e8494 !important;
+}
