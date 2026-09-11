@@ -1,4 +1,5 @@
 import api from "./api";
+import activityService from "./activityService";
 
 const graphService = {
 
@@ -108,6 +109,17 @@ const graphService = {
         graphPayload
       );
 
+    try {
+      activityService.logActivity(
+        "CREATE",
+        response.data?.title || graphPayload.title,
+        userId,
+        storedUser?.username
+      );
+    } catch {
+      // Ignore logging error
+    }
+
     return response.data;
   },
 
@@ -134,6 +146,17 @@ const graphService = {
         updatePayload
       );
 
+    try {
+      activityService.logActivity(
+        "UPDATE",
+        response.data?.title || updatePayload.title,
+        null,
+        null
+      );
+    } catch {
+      // Ignore logging error
+    }
+
     return response.data;
   },
 
@@ -150,6 +173,17 @@ const graphService = {
       await api.delete(
         `/graphs/${id}`
       );
+
+    try {
+      activityService.logActivity(
+        "DELETE",
+        `KnowledgeGraph #${id}`,
+        null,
+        null
+      );
+    } catch {
+      // Ignore logging error
+    }
 
     return response.data;
   },
