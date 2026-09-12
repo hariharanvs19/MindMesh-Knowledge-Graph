@@ -52,7 +52,7 @@ const Register = () => {
 
   return (
     <div className="register-page">
-
+    
       {/* Header */}
       <header className="register-header">
         <div className="brand">
